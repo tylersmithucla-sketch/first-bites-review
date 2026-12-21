@@ -243,12 +243,13 @@ function whyFor(f){
 function prepFlags(f){return f.prep?{text:f.prep,s:[f.prepSrc]}:null}
 
 /* ============ STATE & STORAGE ============ */
-const KEY="firstbites.v1";
+const KEY="firstbites.review.v2",OLDKEY="firstbites.v1";
 let mem=null; let storageOK=true;
-function defaultBirth(){const d=new Date();d.setMonth(d.getMonth()-6);return d.toISOString().slice(0,10)}
-function blank(){return {profile:{name:"",birth:defaultBirth(),shellfishFamily:false},entries:[],experiments:[],feedback:[]}}
+function blank(){return {profile:{name:"",birth:"",shellfishFamily:false},entries:[],experiments:[],feedback:[]}}
 function load(){
- try{const raw=localStorage.getItem(KEY);return raw?Object.assign(blank(),JSON.parse(raw)):blank()}
+ try{const raw=localStorage.getItem(KEY);if(raw)return Object.assign(blank(),JSON.parse(raw));
+  const old=localStorage.getItem(OLDKEY);if(old){const o=JSON.parse(old),b=blank();b.entries=o.entries||[];b.experiments=o.experiments||[];b.feedback=o.feedback||[];if(o.profile){b.profile.name=o.profile.name||"";b.profile.shellfishFamily=!!o.profile.shellfishFamily}return b}
+  return blank()}
  catch(e){storageOK=false;return mem||blank()}
 }
 let S=load();
@@ -304,7 +305,7 @@ const ACC={enjoyed:{e:"😍",l:"Enjoyed",n:3},okay:{e:"🙂",l:"Okay",n:2},meh:{
 const SERVED=["Puree","Mashed","Soft finger food","Roasted","Steamed","Raw or grated","Mixed with a familiar food","Other"];
 function foodKey(e){return e.foodId||("c:"+e.name.trim().toLowerCase())}
 function foodOf(key){if(FOOD[key])return FOOD[key];const n=S.entries.find(e=>foodKey(e)===key);return {id:key,name:n?n.name:key,emoji:"🍽️",color:null,kind:"Custom",tags:[],prep:""}}
-function ageText(){const b=new Date(S.profile.birth+"T00:00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return (S.profile.name?esc(S.profile.name)+", ":"")+Math.max(m,0)+" months old"}
+function ageText(){if(!S.profile.birth)return '<a href="#" data-act="opensettings" style="color:var(--blue)">set her birthday in Settings</a>';const b=new Date(S.profile.birth+"T00:00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return (S.profile.name?esc(S.profile.name)+", ":"")+Math.max(m,0)+" months old"}
 function fmt(d){return new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 function daysAgo(d){return Math.round((new Date(today()+"T00:00:00")-new Date(d+"T00:00:00"))/864e5)}
 function byFood(){const m={};S.entries.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.ts-b.ts).forEach(e=>{(m[foodKey(e)]??=[]).push(e)});return m}
@@ -336,7 +337,7 @@ function render(){
 }
 function viewTried(){
  const m=byFood();
- const hello=REVIEW?`<div class="banner" style="border-color:var(--sky);background:#eef7fd"><b>Hi! This is a review copy.</b> Look around every tab. Tap <b>💬</b> on any food, or the <b>💬 Feedback</b> button, to jot a note. Then tap <b>Copy notes</b> and paste them into a message back to the sender. Nothing leaves this device.</div>`:"";
+ const hello=REVIEW?`<div class="banner" style="border-color:var(--sky);background:#eef7fd"><b>Hi! This is a review copy.</b> ${S.profile.birth?"":`First, <a href="#" data-act="opensettings" style="color:var(--blue)"><b>set her birthday</b></a> so her age and the Map are right.`}  Look around every tab. Tap <b>💬</b> on any food, or the <b>💬 Feedback</b> button, to jot a note. Then tap <b>Copy notes</b> and paste them into a message back to the sender. Nothing leaves this device.</div>`:"";
 const keys=Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date));
  if(!keys.length){return hello+`<div class="empty">Nothing logged yet. Tap <b>🍴 Log a bite</b>, or add a few examples.<br><br><button class="btn" data-act="quickstart">Add a few example entries (pumpkin, squash, peas, banana, blueberry, apple)</button><div class="sub" style="margin-top:6px">This adds examples with today's date so you can see how the tabs fill in. You can edit or delete any entry.</div></div>`}
  const rb=rainbowHTML(m);
@@ -383,7 +384,7 @@ const BANDS=[
   groups:[
    ["Family-meal foods to keep widening","Eating together and sharing family foods is the app's focus. The sources describe the goal and not a schedule.",["CDCGOOD"],f=>f.kind!=="Allergen"],
    ["Iron-rich foods","Iron-rich foods matter once formula stops.",["KIDS12"],f=>f.tags.includes("iron")]]}];
-function ageMonths(){const b=new Date(S.profile.birth+"T00:00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return Math.max(m,0)}
+function ageMonths(){if(!S.profile.birth)return 6;const b=new Date(S.profile.birth+"T00:00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return Math.max(m,0)}
 function viewMap(){
  const cur=ageMonths()<9?1:ageMonths()<12?2:3;const m=byFood();
  const intro=`<div class="card"><h3>🗺️ The map</h3><div class="why">These are <b>typical ranges, not deadlines</b>. Babies vary a lot. The sources don't give a strict food order by age. What changes is <i>texture</i>, <i>self-feeding</i> and <i>drinks</i>, while iron, zinc and variety stay the focus. Each stage lists milestones, then foods grouped by what the evidence supports. Tap a food to log it.</div></div>`;
@@ -574,6 +575,7 @@ document.addEventListener("click",async ev=>{
  if(ev.target.id==="modal"){closeModal();return}
  const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,d=b.dataset;
  if(a==="close")closeModal();
+ else if(a==="opensettings"){ev.preventDefault();settings()}
  else if(a==="fb")fbModal(d.ctx)
  else if(a==="fbadd"){const t=$("#fbtext").value.trim();if(!t){notify("Type a note first.");return}(S.feedback??=[]).push({id:uid(),ctx:$("#fbctx").value.trim()||"General",text:t,ts:Date.now()});save();fbModal($("#fbctx").value)}
  else if(a==="fbdel"){S.feedback=(S.feedback||[]).filter(x=>x.id!==d.id);save();fbModal("General")}
