@@ -123,6 +123,15 @@ input[type=text],input[type=date],select,textarea{border:1.5px solid var(--line)
 .fa{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
 .em{font-size:46px;line-height:1;vertical-align:-8px;margin-right:6px}
 .fchip .fa,.chip .fa{width:1.15em;height:1.15em}
+
+.bed{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:8px}
+.gt{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:10px 4px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink)}
+.gt:active{transform:scale(.97)}
+.gt.bloom{background:#F3F7E8;border-color:#CFE0B4}
+.gw{position:relative;width:64px;height:64px;display:block}.gw svg{position:absolute;inset:0;width:100%;height:100%}
+.gem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px}
+.gt.seed .gem{font-size:26px}.gt.sprout .gem{font-size:30px}.gt.grown .gem{font-size:34px}.gt.bloom .gem{font-size:38px}
+.gl{font-weight:800;font-size:14px;line-height:1.2}.gs{font-size:12px;color:var(--muted)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
 </head>
@@ -382,6 +391,8 @@ const UI={
  "\u{1F4CF}":'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3"/>',
  "\u{1F34B}":'<ellipse cx="12" cy="12" rx="9" ry="6.500"/><path d="M3 12H1.500M22.500 12H21"/>',
  "\u{1F500}":'<path d="M3 7h4c5 0 5 10 10 10h4M3 17h4c2 0 3-1 4-2M14 8c1-1 2-1 3-1h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+ "\u{1F4A1}":'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.6.6 1 1.500 1 2.500h6c0-1 .4-1.900 1-2.500A6 6 0 0 0 12 3z"/>',
+ "\u{1F331}":'<path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
  "\u{1F6D2}":'<path d="M3 4h3l2 12h10l2-8H7"/><circle cx="10" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/>'
 };
 const FACE=(m)=>`<circle cx="12" cy="12" r="10" fill="#F7D36B" stroke="#D9AE2E" stroke-width="1"/>${m}`;
@@ -510,8 +521,8 @@ function isAskFirst(f){return f.tags.includes("shellfish")&&S.profile.shellfishF
 
 /* ============ VIEWS ============ */
 let slideDir="";
-const TABS=[["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","🍲 Meals"],["plan","📅 Plan"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
-let tab=(location.hash||"#tried").slice(1);if(!TABS.some(t=>t[0]===tab))tab="tried";
+const TABS=[["today","🌱 Today"],["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","🍲 Meals"],["plan","📅 Plan"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
+let tab=(location.hash||"#today").slice(1);if(!TABS.some(t=>t[0]===tab))tab="today";
 function render(){
  tokFix();
  $("#agebit").innerHTML=ageText();
@@ -521,7 +532,7 @@ function render(){
  const n=Object.keys(byFood()).length;
  const ms=[5,10,20,30,50,75,100].filter(x=>n>=x).pop();
  $("#milestone").innerHTML=ms?`<div class="milestone">🎉 ${n} different foods tried so far. Look at you go!</div>`:"";
- const v={tried:viewTried,trying:viewTrying,ideas:viewIdeas,plan:viewPlan,map:viewMap,allergens:viewAllergens,lab:viewLab,sources:viewSources}[tab]();
+ const v={today:viewToday,tried:viewTried,trying:viewTrying,ideas:viewIdeas,plan:viewPlan,map:viewMap,allergens:viewAllergens,lab:viewLab,sources:viewSources}[tab]();
  $("#view").innerHTML=syncBanner()+(storageOK?"":`<div class="banner">Browser storage isn't available here, so entries only last until you close this page. Use Export in Settings, or open the file directly from your computer.</div>`)+v;
  if(slideDir){const v=$("#view");v.className="";void v.offsetWidth;v.className="slide-"+slideDir;slideDir=""}
  if(tab==="sources"&&window.__goSrc){const el=document.getElementById("src-"+window.__goSrc);if(el){el.scrollIntoView({block:"center"});el.open=true}window.__goSrc=null}
@@ -532,10 +543,11 @@ function viewTried(){
 const keys=Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date));
  if(!keys.length){return hello+`<div class="empty">Nothing logged yet. Tap <b>🍴 Log a bite</b>, or add a few examples.<br><br><button class="btn" data-act="quickstart">Add a few example entries (pumpkin, squash, peas, banana, blueberry, apple)</button><div class="sub" style="margin-top:6px">This adds examples with today's date so you can see how the tabs fill in. You can edit or delete any entry.</div></div>`}
  const rb=rainbowHTML(m);
- return hello+rb+`<div class="grid">`+keys.map(k=>{const f=foodOf(k),l=m[k],last=l.at(-1);
+ const listHTML=`<div class="grid">`+keys.map(k=>{const f=foodOf(k),l=m[k],last=l.at(-1);
   return `<div class="card"><div class="row spread"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3><span title="${ACC[last.acc].l}" style="font-size:22px">${ACC[last.acc].e}</span></div>
   <div class="sub">${l.length} ${l.length===1?"time":"times"} &middot; last ${fmt(last.date)}${last.served?" &middot; "+esc(last.served):""}${amtText(last)?" &middot; "+esc(amtText(last)):""}</div>${chips(f)}
   <div class="row" style="margin-top:8px"><button class="btn alt sm" data-act="detail" data-k="${esc(k)}">Details &amp; why</button><button class="btn sm" data-act="log" data-k="${esc(k)}">Log again</button></div></div>`}).join("")+`</div>`;
+ return hello+viewToggle()+(gardenOn?gardenHTML(m,keys):rb+listHTML);
 }
 function rainbowHTML(m){
  const cnt={};Object.keys(m).forEach(k=>{const c=foodOf(k).color;if(c)cnt[c]=(cnt[c]||0)+1});
@@ -576,9 +588,88 @@ const BANDS=[
    ["Family-meal foods to keep widening","Eating together and sharing family foods is the app's focus. The sources describe the goal and not a schedule.",["CDCGOOD"],f=>f.kind!=="Allergen"],
    ["Iron-rich foods","Iron-rich foods matter once formula stops.",["KIDS12"],f=>f.tags.includes("iron")]]}];
 function ageMonths(){if(!S.profile.birth)return 6;const b=new Date(S.profile.birth+"T00:00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return Math.max(m,0)}
+/* ============ TODAY, ROTATING FACTS, WEEKLY FOCUS, GARDEN ============ */
+const FACTS=[
+ {id:"rep1",t:"In a review of 21 studies, offering one fruit or vegetable once a day for 8 to 10 or more days tended to make babies accept it more.",s:["EXPO"],a:[4,24]},
+ {id:"rep2",t:"A frown on try one isn't a verdict. The studies tracked acceptance over 8 to 10 tries, and fewer can be enough for some babies. Some children never do come to like a food.",s:["EXPO"],a:[4,24]},
+ {id:"flav",t:"In one small experiment, carrot flavor exposure through breast milk changed how babies took to carrot, but it didn't carry over to a new flavor, broccoli. Suggestive, not advice.",s:["FLAVOR"],a:[4,12]},
+ {id:"pea1",t:"In a trial of 640 high-risk infants (severe eczema, egg allergy, or both), regular peanut eating cut peanut allergy by about 81% by age 5, as NIH reported. Lower-risk babies weren't the group studied, so ask your pediatrician what applies to her.",s:["LEAP"],a:[4,11]},
+ {id:"pea2",t:"For babies with mild-to-moderate eczema, NIAID guidance suggests introducing peanut foods around 4 to 6 months, once other solids are going well. Details depend on risk level.",s:["NIAID"],a:[4,8]},
+ {id:"egg1",t:"In a trial of babies with eczema, stepwise heated egg was linked to egg allergy in 9% versus 38% on placebo. The trial was stopped early, which can inflate results.",s:["EGG"],a:[4,12]},
+ {id:"eat1",t:"In the general population, the big EAT trial's headline result on early allergen introduction wasn't significant. Only a per-protocol look showed less egg allergy (1.4% versus 5.5%), and those can be biased.",s:["EAT"],a:[4,12]},
+ {id:"iron1",t:"The US Dietary Guidelines point to iron-rich foods at about 6 months: meats and seafood, and iron-fortified cereals.",s:["DGA"],a:[5,12]},
+ {id:"iron2",t:"Most newborns have enough stored iron for about the first 6 months. After that it has to come from iron-rich foods, fortified cereal, or iron drops.",s:["CDCIRON"],a:[4,9]},
+ {id:"iron3",t:"The AAP notes that many babies' complementary foods don't meet iron needs, which is why it stresses iron sources at the 6-month visit.",s:["AAP6"],a:[5,9]},
+ {id:"zinc1",t:"Zinc is in meats, beans and fortified cereals. The guidelines say it matters especially for babies fed mostly human milk.",s:["DGA"],a:[5,12]},
+ {id:"nhs1",t:"The NHS says meat, fish, eggs and beans supply iron and zinc, and not to add salt to baby's food.",s:["NHS6"],a:[5,12]},
+ {id:"choke1",t:"The CDC lists whole grapes, uncut cherry tomatoes, whole berries, whole beans and corn kernels as choking risks. Cutting food smaller and mashing helps.",s:["CHOKE"],a:[5,24]},
+ {id:"honey",t:"No honey before 12 months. It carries a risk of infant botulism, per the CDC.",s:["AVOID"],a:[0,12]},
+ {id:"juice",t:"The CDC says to skip fruit and vegetable juice before 12 months.",s:["AVOID"],a:[0,12]},
+ {id:"start",t:"Most babies can start solids at about 6 months. The CDC advises against starting before 4 months.",s:["CDCSOLID"],a:[3,8]},
+ {id:"ready",t:"Signs she may be ready for solids: she sits with good head control and brings her hands or objects to her mouth.",s:["AAPSTART"],a:[4,8]},
+ {id:"water",t:"Once solids start, the AAP suggests limiting water to about 1 cup (8 oz) a day.",s:["AAPSTART"],a:[5,12]},
+ {id:"cup",t:"The CDC says open-cup practice can start around 9 months, and most babies use a spoon by themselves around 10 to 12 months.",s:["CDCUTENSIL"],a:[7,13]},
+ {id:"fine",t:"Sources disagree on timing. Illinois Extension puts the pincer grasp at 6 to 8 months, and Arizona DHS puts self-feeding with fingers nearer 9 months. Both are typical ranges.",s:["ILLINOIS","AZDHS"],a:[5,12]},
+ {id:"tex1",t:"Textures typically move from purée to mashed, then lumpy or finely chopped, between about 8 and 12 months.",s:["ILLINOIS"],a:[6,13]},
+ {id:"tex2",t:"One UK study linked feeding difficulties at 15 months to lumpy foods first offered at 10 months or later. It shows a link, not cause.",s:["LUMPY"],a:[6,13]},
+ {id:"tex3",t:"Refusing lumps, spitting them out and gagging on them are a normal part of learning to eat.",s:["QLD"],a:[6,15]},
+ {id:"nhs2",t:"The NHS suggests moving from purée to mashed, lumpy or finger foods as soon as baby can manage them.",s:["NHS6"],a:[5,12]},
+ {id:"bl1",t:"In the BLISS trial, babies fed the baby-led way gagged more at 6 months and less by 8 months. Choking rates matched spoon-fed babies.",s:["BLISSC"],a:[5,10]},
+ {id:"bl2",t:"A modified baby-led approach didn't change BMI compared with spoon-feeding in the BLISS trial. Parents reported less food fussiness.",s:["BLISSG"],a:[5,12]},
+ {id:"bl3",t:"In BLISS, parents were coached to offer an iron-rich food at every meal, and baby-led babies didn't look more likely to be iron deficient. (The link goes to a PubMed search, not the paper.)",s:["BLISSI"],a:[5,12]},
+ {id:"milk",t:"At 12 months, pasteurized whole cow's milk can start, and children shouldn't have added sugars, per the CDC.",s:["CDCGOOD"],a:[10,24]},
+ {id:"milk2",t:"Too much milk can fill toddlers up and leave less room for iron-rich foods. KidsHealth suggests about 16 oz a day for ages 1 to 2.",s:["KIDS12"],a:[11,24]}
+];
+const THEMES=[
+ {n:"Why we repeat foods",d:"Why a food she turned down last week is worth another go.",f:["rep1","rep2","flav"]},
+ {n:"Iron and zinc",d:"The two nutrients the guidelines keep coming back to.",f:["iron2","iron1","iron3","zinc1"]},
+ {n:"Allergen introduction",d:"What the big trials found, and where they disagree.",f:["pea1","pea2","egg1","eat1"]},
+ {n:"Textures",d:"Purée, mash, lumps, and why gagging isn't failure.",f:["nhs2","tex1","tex3","tex2"]},
+ {n:"Purée or strips?",d:"What the baby-led trials did and didn't show.",f:["bl1","bl2","bl3","fine"]},
+ {n:"Safety basics",d:"Short list of things to skip or cut up.",f:["choke1","honey","juice"]},
+ {n:"Skills and gear",d:"Readiness, cups, spoons and fingers.",f:["start","ready","cup","water"]},
+ {n:"After her first birthday",d:"Milk, sugar and the toddler plate.",f:["milk","milk2","nhs1"]}
+];
+function dayNum(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function factPool(){const a=S.profile.birth?ageMonths():null;const p=FACTS.filter(f=>a===null||(a>=f.a[0]&&a<=f.a[1]));return (p.length?p:FACTS).slice().sort((x,y)=>hashStr(x.id)-hashStr(y.id))}
+function factOfDay(off){const p=factPool();return p[(dayNum()+(off||0))%p.length]}
+function evBadge(id){const s=SOURCES[id];return `<span class="ev ${s.ev}">${esc(EVLABEL[s.ev]||s.ev)}</span>`}
+function factLine(f){return `<div class="why">${esc(f.t)}${srcLinks(f.s)} ${evBadge(f.s[0])}</div>`}
+function factCard(title){const f=factOfDay(window.__factOff||0);return `<div class="card"><div class="row spread"><h3>${title||"💡 Did you know?"}</h3><button class="btn alt sm" data-act="morefact">🔄 Another</button></div>${factLine(f)}<div class="sub">A new one each day, drawn from the sources tab. Nothing here is advice.</div></div>`}
+function themeOfWeek(){return THEMES[Math.floor(dayNum()/7)%THEMES.length]}
+function focusCard(){const t=themeOfWeek();return `<div class="card"><h3>🌱 This week's focus: ${esc(t.n)}</h3><div class="sub">${esc(t.d)} A new topic every week, always with sources.</div>${t.f.map(id=>factLine(FACTS.find(x=>x.id===id))).join("")}</div>`}
+function tryThisWeek(n){
+ const tried=new Set(Object.keys(byFood()));const r=rng(hashStr("try"+Math.floor(dayNum()/7)));
+ const c=FOODS.filter(f=>!tried.has(f.id)&&!isAskFirst(f)&&!f.tags.includes("shellfish"));
+ const sc=c.map(f=>({f,s:(f.tags.includes("iron")||f.tags.includes("zinc")?2:0)+r()*3})).sort((a,b)=>b.s-a.s);
+ return sc.slice(0,n||3).map(x=>x.f);
+}
+function tryCard(n){const l=tryThisWeek(n);if(!l.length)return "";
+ return `<div class="card"><h3>🆕 Try this week</h3><div class="sub">A few foods she hasn't had yet. The list changes every week, and iron- and zinc-rich foods come up first.</div>${l.map(f=>{const w=whyFor(f)[0];return `<div class="row spread" style="margin-top:10px"><div style="flex:1;min-width:180px"><b><span class="em" style="font-size:26px">${f.emoji}</span>${esc(f.name)}</b>${w?`<div class="why">${esc(w.x)}${srcLinks(w.s)}</div>`:""}</div><button class="btn sm" data-act="log" data-k="${esc(f.id)}">Log it</button></div>`}).join("")}</div>`}
+function ensurePlan(){if((!S.plan||S.plan.week!==mondayOf())&&(!DB||syncState==="synced"))genPlan(0,S.plan&&S.plan.allergens);return !!S.plan}
+function viewToday(){
+ const m=byFood();const tried=new Set(Object.keys(m));const n=tried.size;
+ const hi=`<div class="card"><h2 style="margin:0 0 4px">Today</h2><div class="sub">${ageText()}${n?` &middot; ${n} ${n===1?"food":"foods"} tried so far`:""}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="newlog">🍴 Log a bite</button>${n?`<button class="btn alt" data-tab="tried">🌱 See her garden</button>`:""}</div></div>`;
+ let meal="";if(ensurePlan()){const ti=(new Date().getDay()+6)%7;const mm=MEALS.find(x=>x.id===S.plan.ids[ti]);if(mm)meal=`<h2>Today's meal idea</h2><div class="grid">${mealCard(mm,tried)}</div><div class="sub" style="margin-top:6px">See the whole week and shopping list in <a href="#plan" data-tab="plan" style="color:var(--blue)">Plan</a>.</div>`}
+ const recent=n?`<h2>Her garden lately</h2><div class="bed">${Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date)).slice(0,6).map(k=>gardenTile(k,m)).join("")}</div>`:"";
+ return hi+factCard()+meal+tryCard(1)+recent;
+}
+function gardenTile(k,m){
+ const f=foodOf(k),n=m[k].length,st=n>=8?["bloom","in bloom"]:n>=5?["grown","growing"]:n>=2?["sprout","sprouting"]:["seed","just planted"];
+ const C=138.2,dash=Math.min(n,8)/8*C;
+ return `<button class="gt ${st[0]}" data-act="detail" data-k="${esc(k)}"><span class="gw"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="#EADBC0" stroke-width="4"/><circle cx="26" cy="26" r="22" fill="none" stroke="${n>=8?"#7FA865":"#F2C46D"}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${C}" transform="rotate(-90 26 26)"/></svg><span class="gem">${f.emoji}</span></span><span class="gl">${esc(f.name)}</span><span class="gs">${n}\u00d7 &middot; ${st[1]}</span></button>`;
+}
+function gardenHTML(m,keys){
+ const G=[["red","Reds"],["orange","Oranges"],["yellow","Yellows"],["green","Greens"],["purple","Purples"],["neutral","Creams and browns"]];
+ return `<div class="card"><h3>🌱 Her garden</h3><div class="sub">Each food grows as she tries it. A full ring is 8 tries, the low end of what studies of repeated exposure tracked ${srcLinks(["EXPO"])}. The garden is our own visual idea, not a score ${srcLinks(["APP"])}. Tap any food for its history.</div></div>`
+ +G.map(([c,l])=>{const ks=keys.filter(k=>{const col=foodOf(k).color;return col===c||(c==="neutral"&&!["red","orange","yellow","green","purple"].includes(col))});if(!ks.length)return "";
+  return `<h3 style="margin-top:14px">${l}</h3><div class="bed">${ks.map(k=>gardenTile(k,m)).join("")}</div>`}).join("");
+}
+let gardenOn=(()=>{try{return localStorage.getItem("firstbites.garden")!=="0"}catch(e){return true}})();
+function viewToggle(){return `<div class="seg" style="max-width:260px"><button data-act="gview" data-v="garden" class="${gardenOn?"on":""}">🌱 Garden</button><button data-act="gview" data-v="list" class="${gardenOn?"":"on"}">List</button></div>`}
 function viewMap(){
  const cur=ageMonths()<9?1:ageMonths()<12?2:3;const m=byFood();
- const intro=`<div class="card"><h3>🗺️ The map</h3><div class="why">These are <b>typical ranges, not deadlines</b>. Babies vary a lot. The sources don't give a strict food order by age. What changes is <i>texture</i>, <i>self-feeding</i> and <i>drinks</i>, while iron, zinc and variety stay the focus. Each stage lists milestones, then foods grouped by what the evidence supports. Tap a food to log it.</div></div>`;
+ const intro=factCard()+tryCard(3)+`<div class="card"><h3>🗺️ The map</h3><div class="why">These are <b>typical ranges, not deadlines</b>. Babies vary a lot. The sources don't give a strict food order by age. What changes is <i>texture</i>, <i>self-feeding</i> and <i>drinks</i>, while iron, zinc and variety stay the focus. Each stage lists milestones, then foods grouped by what the evidence supports. Tap a food to log it.</div></div>`;
  return intro+BANDS.map(b=>{
   const ms=b.ms.map(x=>`<div class="ms"><div class="when">${esc(x[0])}</div><div class="what">${esc(x[1])}${srcLinks(x[2])}</div></div>`).join("");
   const gr=b.groups.map(g=>{
@@ -822,7 +913,7 @@ function viewPlan(){
  const tried=new Set(Object.keys(byFood()));const p=S.plan;const ti=(new Date().getDay()+6)%7;
  const meals=p.ids.map(id=>MEALS.find(m=>m.id===id)).filter(Boolean);
  const todayM=meals[ti];
- const intro=`<div class="card"><h3>📅 Ideas, not a schedule</h3><div class="why">One meal idea a day, picked to include foods she hasn't tried yet and iron-rich foods first ${srcLinks(["DGA"])}. Skip, swap or ignore any day. Shellfish never shows up here.</div>
+ const intro=focusCard()+`<div class="card"><h3>📅 Ideas, not a schedule</h3><div class="why">One meal idea a day, picked to include foods she hasn't tried yet and iron-rich foods first ${srcLinks(["DGA"])}. Skip, swap or ignore any day. Shellfish never shows up here.</div>
  <label style="color:var(--ink)"><input type="checkbox" data-act="planopt" ${p.allergens?"checked":""}> Include meals with common allergens (talk to your pediatrician about timing first)</label>
  <div class="row" style="margin-top:8px"><button class="btn alt sm" data-act="shuffle">🔀 Shuffle the week</button></div></div>`;
  const today=todayM?`<h2>Today's idea</h2><div class="grid">${mealCard(todayM,tried)}</div>`:"";
@@ -1008,6 +1099,9 @@ document.addEventListener("click",async ev=>{
  else if(a==="mform"){MF[d.id]=d.f;render()}
  else if(a==="logmeal")mealLog(d.id)
  else if(a==="savemeal")await saveMeal(d.id)
+ else if(a==="morefact"){window.__factOff=(window.__factOff||0)+1;render()}
+ else if(a==="gview"){gardenOn=d.v==="garden";try{localStorage.setItem("firstbites.garden",gardenOn?"1":"0")}catch(e){}render()}
+ else if(a==="newlog")logForm();
  else if(a==="planopt"){genPlan((S.plan.shuffle||0),b.checked);render()}
  else if(a==="shuffle"){genPlan((S.plan.shuffle||0)+1,S.plan.allergens);render()}
  else if(a==="swap"){editPlan(pl=>{const pool=planPool(pl.allergens).filter(m=>!pl.ids.includes(m.id));if(pool.length)pl.ids[+d.i]=pool[Math.floor(Math.random()*pool.length)].id});render()}
