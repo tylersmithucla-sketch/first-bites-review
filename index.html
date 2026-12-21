@@ -132,6 +132,30 @@ input[type=text],input[type=date],select,textarea{border:1.5px solid var(--line)
 .gem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px}
 .gt.seed .gem{font-size:26px}.gt.sprout .gem{font-size:30px}.gt.grown .gem{font-size:34px}.gt.bloom .gem{font-size:38px}
 .gl{font-weight:800;font-size:14px;line-height:1.2}.gs{font-size:12px;color:var(--muted)}
+
+/* ---- airy, photo-led ---- */
+.wrap{padding:0 20px 130px}
+.card{padding:22px 24px;margin:20px 0}
+.grid{gap:22px}.grid>.card{margin:0}
+h2{margin:44px 0 14px;font-size:24px}
+.kick{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.3px;margin-bottom:8px}
+.hl{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-size:22px;line-height:1.3;font-weight:600}
+.how{margin:14px 0 0;font-size:16px;line-height:1.55}
+.ings{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 6px}
+.ing{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.nw{width:8px;height:8px;border-radius:50%;background:var(--coral);display:inline-block}
+.seg{margin:16px 0 8px}
+.btn{min-height:44px;padding:10px 22px}.btn.sm{min-height:40px;padding:8px 18px}
+nav button{min-height:44px;padding:8px 18px}
+img.fa{width:1em;height:1em;object-fit:cover;border-radius:22%;background:#EADFC9}
+.ft{display:inline-block;border-radius:22%;background:#EADFC9}
+.ft-red{background:#F3C9C1}.ft-orange{background:#F6D9B8}.ft-yellow{background:#F7E7A9}.ft-green{background:#D5E5C0}.ft-purple{background:#D9CCE6}
+.gem .fa{border-radius:50%}
+.gt.seed .gem{font-size:38px}.gt.sprout .gem{font-size:42px}.gt.grown .gem{font-size:46px}.gt.bloom .gem{font-size:50px}
+.mc .em{font-size:64px}
+.bed{gap:14px}
+.lm{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:inherit;color:var(--ink);margin:0}
+.ic.face{width:1.3em;height:1.3em;stroke-width:1.6}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
 </head>
@@ -308,6 +332,7 @@ const FOODS=[
 const LT={"pumpkin": ["Mild, a little sweet, and soft once cooked.", "Roast it and mash it, or stir a spoonful into oatmeal."], "squash": ["Smooth and creamy when cooked.", "Blend it into a thick soup she can eat off a spoon."], "peas": ["Small, sweet and easy to squish.", "Mash them flat, or blend with a little mint."], "sweetpotato": ["Naturally sweet and soft, often an easy yes.", "Bake, scoop out the flesh and mash. A pinch of cinnamon is nice."], "carrot": ["Sweet once it's cooked soft.", "Steam until very soft, then mash or blend."], "broccoli": ["A little bitter, so a funny face is normal.", "Steam the soft florets, or blend a few into a puree she already likes."], "spinach": ["Earthy but mild once it's cooked down.", "Stir a little into a sweeter puree."], "kale": ["Strong and a bit bitter. Good practice for brave eating.", "Cook it very soft and blend it with sweet potato or apple."], "zucchini": ["Very mild and soft.", "Steam and mash, or blend into a puree."], "cauliflower": ["Mild and a little nutty.", "Steam until soft and mash it with a splash of milk or formula."], "beet": ["Earthy, sweet and very colorful.", "Roast and blend it. Wear an apron."], "parsnip": ["Like a sweeter, nuttier carrot.", "Roast or steam until soft, then mash."], "asparagus": ["Grassy and slightly bitter.", "Cook the tips very soft and blend into a puree."], "cherrytom": ["Tangy and juicy.", "Cook them down into a sauce, or cut small after cooking."], "corn": ["Sweet. Whole kernels aren't safe yet, but a puree is fine.", "Blend into a smooth puree or soup."], "avocado": ["Creamy, and no cooking needed.", "Mash it with a fork. It's lovely mixed with banana."], "banana": ["Naturally sweet and easy to mash.", "Mash it into oatmeal or yogurt."], "blueberry": ["Sweet-tart and easy to squish.", "Mash it and stir into oatmeal."], "apple": ["Sweet-tart. Cooked soft is best at this age.", "Cook it down into applesauce with a little cinnamon."], "pear": ["Soft, juicy and mild.", "Peel, cook until soft, then mash."], "mango": ["Very sweet and soft when ripe.", "Mash a very ripe one, or blend it with yogurt."], "peach": ["Soft, juicy and fragrant.", "Peel, cook gently and mash."], "strawberry": ["Sweet-tart and juicy.", "Mash well and swirl into yogurt."], "raspberry": ["Tart and seedy, so a fun change of flavor.", "Mash it, and strain out the seeds if you like."], "grape": ["Sweet and juicy, but never whole.", "Cut small or mash."], "kiwi": ["Tangy and bright.", "Mash a ripe one, or stir a little into yogurt."], "melon": ["Sweet and watery.", "Mash it or cut it small."], "beef": ["Meat is one of the iron and zinc foods the guidelines point to.", "Slow cook it and blend with a veggie she likes."], "chicken": ["Mild, so it takes on the flavor of whatever it's mixed with.", "Blend into a puree with squash or carrot."], "lamb": ["Richer and stronger than chicken, with lots of flavor to explore.", "Slow cook it and blend with sweet potato."], "salmon": ["Seafood counts as an iron food too, and it has a rich flavor.", "Flake it carefully, check for bones, and mash with avocado."], "cereal": ["A classic first iron food that mixes with almost anything.", "Stir into a fruit puree, or mix with breast milk or formula."], "blackbeans": ["Beans are on the guidelines' list for zinc. Soft and a little earthy.", "Mash them well and mix with sweet potato."], "lentils": ["Soft, earthy and quick to cook.", "Cook until very soft, then mash or blend into soup."], "oats": ["Mild and warm. A comforting one.", "Cook until very soft and stir in fruit."], "yogurt": ["Tangy, creamy and cool.", "Pick plain, and stir in mashed fruit to sweeten it."], "peanut": ["One of the big allergens, so it's worth planning with your pediatrician.", "Stir a little thinned peanut butter or peanut powder into a puree she already likes."], "egg": ["Another big allergen to plan with your pediatrician.", "Cook it fully, then mash into a puree or oatmeal."], "almond": ["Nut butters are thick and sticky, so thin them out.", "Stir a small amount into oatmeal or yogurt."], "tofu": ["Soft, mild and soaks up flavor.", "Mash it, or blend into a fruit puree."], "potato": ["Soft, mild and filling once cooked.", "Boil or bake, then mash with a splash of breast milk or formula."], "quinoa": ["Tiny, nutty grains that cook up soft.", "Cook until very soft and blend into a porridge with fruit."], "chickpeas": ["Beans are on the guidelines' list for zinc. Creamy once mashed.", "Mash very well, or blend with sweet potato."], "shrimp": ["A common allergen. Ask your pediatrician or allergist about timing, especially if shellfish allergy runs in a family.", ""]};
 FOODS.forEach(f=>{const x=LT[f.id]||["",""];f.lead=x[0];f.tip=x[1]});
 /* ============ ART: drawn food and UI icons (replaces emoji) ============ */
+/*PHOTOS*/const PHOTOS={"pumpkin":{"t":"Fruits and Vegetables (20161021-AMS-LSC-0159).jpg","a":"USDAgov","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Fruits_and_Vegetables_(20161021-AMS-LSC-0159).jpg"},"squash":{"t":"Cucurbita moschata Butternut 2012 G2.jpg","a":"George Chernilevsky","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg"},"peas":{"t":"Pisum sativum Early Onward (garden pea), harvested pods (SaatPilot).jpg","a":"Steffen Bauer SaatPilot","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Pisum_sativum_Early_Onward_(garden_pea),_harvested_pods_(SaatPilot).jpg"},"sweetpotato":{"t":"Sweet Potatos.jpg","a":"စာကလေး SarKaLay","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Sweet_Potatos.jpg"},"carrot":{"t":"Carrots at Ljubljana Central Market.JPG","a":"domdomegg","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Carrots_at_Ljubljana_Central_Market.JPG"},"broccoli":{"t":"Basket of broccoli in Singapore market.jpg","a":"David","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Basket_of_broccoli_in_Singapore_market.jpg"},"spinach":{"t":"Spinach leaves.jpg","a":"Nillerdk","l":"CC BY 3.0","u":"https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"},"kale":{"t":"Kale-Bundle.jpg","a":"Evan-Amos","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Kale-Bundle.jpg"},"zucchini":{"t":"Cucurbita pepo zucchine and tondo.jpg","a":"nociveglia from Appennino Emiliano, Italy","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Cucurbita_pepo_zucchine_and_tondo.jpg"},"cauliflower":{"t":"Silver necklace and cauliflower by ASQ.jpg","a":"W.carter","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Silver_necklace_and_cauliflower_by_ASQ.jpg"},"beet":{"t":"Beets-Bundle.jpg","a":"Evan-Amos","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Beets-Bundle.jpg"},"parsnip":{"t":"Parsnips with greens.jpg","a":"Jeffery Martin","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Parsnips_with_greens.jpg"},"asparagus":{"t":"Fresh asparagus spears for pickling.jpg","a":"Nutrition, Food Safety &amp; Health","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Fresh_asparagus_spears_for_pickling.jpg"},"cherrytom":{"t":"Cherry-Tomatoes-in-Pack.jpg","a":"Evan-Amos","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Cherry-Tomatoes-in-Pack.jpg"},"corn":{"t":"Corn on the cob - Massachusetts.jpg","a":"Daderot","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Corn_on_the_cob_-_Massachusetts.jpg"},"avocado":{"t":"Avocado cut into two.jpg","a":"Denis kasozi","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Avocado_cut_into_two.jpg"},"banana":{"t":"Bananas on black background 02.jpg","a":"Krzysztof Golik","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg"},"blueberry":{"t":"Dish of blueberries.jpg","a":"Petar Milošević","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Dish_of_blueberries.jpg"},"apple":{"t":"Red Apple.jpg","a":"Abhijit Tembhekar from Mumbai, India","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"},"pear":{"t":"D'anjou pear.jpg","a":"Rhododendrites","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg"},"mango":{"t":"Mangos - single and halved.jpg","a":"Ivar Leidus","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"},"peach":{"t":"Autumn Red peaches.jpg","a":"Jack Dykinga, USDA","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg"},"strawberry":{"t":"Strawberries photographed at a framers' marketplace in Serbia.jpg","a":"flowcomm","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Strawberries_photographed_at_a_framers%27_marketplace_in_Serbia.jpg"},"raspberry":{"t":"Raspberry - whole (Rubus idaeus).jpg","a":"Ivar Leidus","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Raspberry_-_whole_(Rubus_idaeus).jpg"},"grape":{"t":"Green Grape 3.jpg","a":"Martin Kozák","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Green_Grape_3.jpg"},"kiwi":{"t":"Kiwifruit varieties 20250621 205608.jpg","a":"Prosperosity","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Kiwifruit_varieties_20250621_205608.jpg"},"melon":{"t":"Cucumis melo var. reticulatus (photo by Scott Bauer).jpg","a":"USDA photo by Scott Bauer. Image Number K7355-11.","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Cucumis_melo_var._reticulatus_(photo_by_Scott_Bauer).jpg"},"beef":{"t":"Raw beef steak, 2011.jpg","a":"Jellaluna","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Raw_beef_steak,_2011.jpg"},"chicken":{"t":"Raw chicken slices.jpg","a":"kakyusei","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg"},"lamb":{"t":"Lamb chops on hummus - San Francisco, CA.jpg","a":"Daderot","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Lamb_chops_on_hummus_-_San_Francisco,_CA.jpg"},"salmon":{"t":"Raw salmon fillets.jpg","a":"FULVIO_TOGNON","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Raw_salmon_fillets.jpg"},"cereal":{"t":"Oatmeal porridge with fruits.jpg","a":"Shisma","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Oatmeal_porridge_with_fruits.jpg"},"blackbeans":{"t":"Black beans, cheese, tortilla.jpg","a":"UserTwoSix","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Black_beans,_cheese,_tortilla.jpg"},"lentils":{"t":"3 types of lentil.jpg","a":"User:Justinc","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg"},"oats":{"t":"Rolled oats 2.jpg","a":"Yonygg","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Rolled_oats_2.jpg"},"yogurt":{"t":"Yoghurt in bowl 011715.jpg","a":"Susan Slater","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg"},"peanut":{"t":"Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg","a":"Ivar Leidus","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg"},"egg":{"t":"6-Pack-Chicken-Eggs.jpg","a":"Evan-Amos","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg"},"almond":{"t":"20220601 shelled almonds.jpg","a":"Abraham","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:20220601_shelled_almonds.jpg"},"tofu":{"t":"초.jpg","a":"사랑  Licensing   Public domainPublic domainfalsefalse      I, the copyr","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:%EC%B4%88.jpg"},"shrimp":{"t":"Shrimp head served at Japanese food restaurant in Shinbashi.jpg","a":"Syced","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Shrimp_head_served_at_Japanese_food_restaurant_in_Shinbashi.jpg"},"potato":{"t":"Patates.jpg","a":"Scott Bauer, USDA ARS","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Patates.jpg"},"quinoa":{"t":"Quinua.JPG","a":"Maurice Chédel","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Quinua.JPG"},"chickpeas":{"t":"Ordinary chickpeas in a ceramic bowl.jpg","a":"AlixSaz","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Ordinary_chickpeas_in_a_ceramic_bowl.jpg"}};/*ENDPHOTOS*/
 const ART=(()=>{
 const K="#5a3a26";
 const face=(x,y,s=1)=>`<circle cx="${x-3.2*s}" cy="${y}" r="${s}" fill="${K}"/><circle cx="${x+3.2*s}" cy="${y}" r="${s}" fill="${K}"/><path d="M${x-1.6*s} ${y+2.2*s}q${1.6*s} ${1.5*s} ${3.2*s} 0" fill="none" stroke="${K}" stroke-width="${.9*s}" stroke-linecap="round"/><circle cx="${x-5.8*s}" cy="${y+2*s}" r="${1.4*s}" fill="#f4a58a" opacity=".65"/><circle cx="${x+5.8*s}" cy="${y+2*s}" r="${1.4*s}" fill="#f4a58a" opacity=".65"/>`;
@@ -392,17 +417,19 @@ const UI={
  "\u{1F34B}":'<ellipse cx="12" cy="12" rx="9" ry="6.500"/><path d="M3 12H1.500M22.500 12H21"/>',
  "\u{1F500}":'<path d="M3 7h4c5 0 5 10 10 10h4M3 17h4c2 0 3-1 4-2M14 8c1-1 2-1 3-1h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
  "\u{1F4A1}":'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.6.6 1 1.500 1 2.500h6c0-1 .4-1.900 1-2.500A6 6 0 0 0 12 3z"/>',
+ "\u{1F33F}":'<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l8-8"/>',
+ "\u{1F4D6}":'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
  "\u{1F331}":'<path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
  "\u{1F6D2}":'<path d="M3 4h3l2 12h10l2-8H7"/><circle cx="10" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/>'
 };
-const FACE=(m)=>`<circle cx="12" cy="12" r="10" fill="#F7D36B" stroke="#D9AE2E" stroke-width="1"/>${m}`;
+const FACE=(m)=>`<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/>${m}</g>`;
 const FACES={
- "\u{1F60D}":FACE('<path d="M6 9.500q1.500-2.500 3 0q1.500 2.500-3 5.500M18 9.500q-1.500-2.500-3 0q-1.500 2.500 3 5.500" fill="#E5645A" stroke="#E5645A" stroke-width="1.200" transform="translate(0 -1) scale(1)"/><path d="M8 15q4 4 8 0" fill="none" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/>'),
- "\u{1F642}":FACE('<circle cx="8.500" cy="10" r="1.300" fill="#5a3a26"/><circle cx="15.500" cy="10" r="1.300" fill="#5a3a26"/><path d="M8 14.500q4 3.500 8 0" fill="none" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/>'),
- "\u{1F610}":FACE('<circle cx="8.500" cy="10" r="1.300" fill="#5a3a26"/><circle cx="15.500" cy="10" r="1.300" fill="#5a3a26"/><path d="M8.500 15.500h7" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/>'),
- "\u{1F61D}":FACE('<path d="M6.500 9.500l3 1-3 1M17.500 9.500l-3 1 3 1" fill="none" stroke="#5a3a26" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14.500h8" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/><path d="M10 14.500v3a2 2 0 0 0 4 0v-3z" fill="#F08AA0"/>')
+ "\u{1F60D}":FACE('<path d="M7.500 10q1.500-2 3 0M13.500 10q1.500-2 3 0"/><path d="M7.500 14q4.500 5 9 0z"/>'),
+ "\u{1F642}":FACE('<path d="M8.500 10v.5M15.500 10v.5"/><path d="M8 14.500q4 3.500 8 0"/>'),
+ "\u{1F610}":FACE('<path d="M8.500 10v.5M15.500 10v.5"/><path d="M8.500 15.500h7"/>'),
+ "\u{1F61D}":FACE('<path d="M7.500 9.500l2.500 1-2.500 1M16.500 9.500l-2.500 1 2.500 1"/><path d="M8 15h8"/><path d="M10.500 15v2a1.500 1.500 0 0 0 3 0v-2"/>')
 };
-const svgFood=id=>{const f=D[alias[id]||id];return f?`<svg class="fa" viewBox="0 0 32 32" aria-hidden="true">${f()}</svg>`:""};
+const svgFood=id=>{const p=PHOTOS[id];if(p)return '<img class="fa fp" src="img/'+id+'.jpg" alt="" loading="lazy">';const f=(typeof FOOD!=="undefined")&&FOOD[id];return '<span class="fa ft ft-'+((f&&f.color)||"neutral")+'"></span>'};
 const svgUI=ch=>UI[ch]?`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI[ch]}</svg>`:FACES[ch]?`<svg class="ic face" viewBox="0 0 24 24" aria-hidden="true">${FACES[ch]}</svg>`:ch==="\u{1F195}"?`<svg class="ic new" viewBox="0 0 28 16" aria-hidden="true"><rect x="0" y="1" width="28" height="14" rx="7" fill="#E07B5F"/><text x="14" y="11.500" font-size="8.500" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">new</text></svg>`:null;
 const chars=Object.keys(UI).concat(Object.keys(FACES),["\u{1F195}"]).map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
 const RE=new RegExp("\\u27E6(\\w+)\\u27E7|"+chars,"g");
@@ -521,8 +548,10 @@ function isAskFirst(f){return f.tags.includes("shellfish")&&S.profile.shellfishF
 
 /* ============ VIEWS ============ */
 let slideDir="";
-const TABS=[["today","🌱 Today"],["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","🍲 Meals"],["plan","📅 Plan"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
-let tab=(location.hash||"#today").slice(1);if(!TABS.some(t=>t[0]===tab))tab="today";
+const TABS=[["today","🌱 Today"],["tried","🌿 Garden"],["ideas","🍲 Meals"],["plan","📅 Plan"],["learn","📖 Learn"]];
+var sub=null,gmode="garden";try{gmode=localStorage.getItem("firstbites.gmode")||"garden"}catch(e){}
+function normTab(t){if(["map","allergens","lab","sources"].includes(t)){sub=t;return "learn"}if(t==="trying"){gmode="trying";return "tried"}return TABS.some(x=>x[0]===t)?t:"today"}
+let tab=normTab((location.hash||"#today").slice(1));
 function render(){
  tokFix();
  $("#agebit").innerHTML=ageText();
@@ -532,14 +561,14 @@ function render(){
  const n=Object.keys(byFood()).length;
  const ms=[5,10,20,30,50,75,100].filter(x=>n>=x).pop();
  $("#milestone").innerHTML=ms?`<div class="milestone">🎉 ${n} different foods tried so far. Look at you go!</div>`:"";
- const v={today:viewToday,tried:viewTried,trying:viewTrying,ideas:viewIdeas,plan:viewPlan,map:viewMap,allergens:viewAllergens,lab:viewLab,sources:viewSources}[tab]();
+ const v={today:viewToday,tried:viewTried,ideas:viewIdeas,plan:viewPlan,learn:viewLearn}[tab]();
  $("#view").innerHTML=syncBanner()+(storageOK?"":`<div class="banner">Browser storage isn't available here, so entries only last until you close this page. Use Export in Settings, or open the file directly from your computer.</div>`)+v;
  if(slideDir){const v=$("#view");v.className="";void v.offsetWidth;v.className="slide-"+slideDir;slideDir=""}
- if(tab==="sources"&&window.__goSrc){const el=document.getElementById("src-"+window.__goSrc);if(el){el.scrollIntoView({block:"center"});el.open=true}window.__goSrc=null}
+ if(tab==="learn"&&sub==="sources"&&window.__goSrc){const el=document.getElementById("src-"+window.__goSrc);if(el){el.scrollIntoView({block:"center"});el.open=true}window.__goSrc=null}
 }
 function viewTried(){
  const m=byFood();
- const hello=REVIEW?`<div class="banner" style="border-color:var(--sky);background:#eef7fd"><b>Hi! This is a review copy.</b> ${S.profile.birth?"":`First, <a href="#" data-act="opensettings" style="color:var(--blue)"><b>set her birthday</b></a> so her age and the Map are right.`}  Look around every tab. Tap <b>💬</b> on any meal or food, or the <b>💬 Feedback</b> button, to jot a note. Then tap <b>Copy notes</b> and paste them into a message back to the sender. Nothing leaves this device.</div>`:"";
+ const hello=REVIEW?`<div class="banner" style="border-color:var(--sky);background:#eef7fd"><b>Hi! This is a review copy.</b> ${S.profile.birth?"":`First, <a href="#" data-act="opensettings" style="color:var(--blue)"><b>set her birthday</b></a> so her age and the Map are right.`}  Tap <b>Feedback</b> to jot a note, then <b>Copy notes</b> and send them back.</div>`:"";
 const keys=Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date));
  if(!keys.length){return hello+`<div class="empty">Nothing logged yet. Tap <b>🍴 Log a bite</b>, or add a few examples.<br><br><button class="btn" data-act="quickstart">Add a few example entries (pumpkin, squash, peas, banana, blueberry, apple)</button><div class="sub" style="margin-top:6px">This adds examples with today's date so you can see how the tabs fill in. You can edit or delete any entry.</div></div>`}
  const rb=rainbowHTML(m);
@@ -547,7 +576,7 @@ const keys=Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1)
   return `<div class="card"><div class="row spread"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3><span title="${ACC[last.acc].l}" style="font-size:22px">${ACC[last.acc].e}</span></div>
   <div class="sub">${l.length} ${l.length===1?"time":"times"} &middot; last ${fmt(last.date)}${last.served?" &middot; "+esc(last.served):""}${amtText(last)?" &middot; "+esc(amtText(last)):""}</div>${chips(f)}
   <div class="row" style="margin-top:8px"><button class="btn alt sm" data-act="detail" data-k="${esc(k)}">Details &amp; why</button><button class="btn sm" data-act="log" data-k="${esc(k)}">Log again</button></div></div>`}).join("")+`</div>`;
- return hello+viewToggle()+(gardenOn?gardenHTML(m,keys):rb+listHTML);
+ return hello+viewToggle()+(gmode==="trying"?viewTrying():gmode==="garden"?gardenHTML(m,keys):rb+listHTML);
 }
 function rainbowHTML(m){
  const cnt={};Object.keys(m).forEach(k=>{const c=foodOf(k).color;if(c)cnt[c]=(cnt[c]||0)+1});
@@ -669,7 +698,7 @@ let gardenOn=(()=>{try{return localStorage.getItem("firstbites.garden")!=="0"}ca
 function viewToggle(){return `<div class="seg" style="max-width:260px"><button data-act="gview" data-v="garden" class="${gardenOn?"on":""}">🌱 Garden</button><button data-act="gview" data-v="list" class="${gardenOn?"":"on"}">List</button></div>`}
 function viewMap(){
  const cur=ageMonths()<9?1:ageMonths()<12?2:3;const m=byFood();
- const intro=factCard()+tryCard(3)+`<div class="card"><h3>🗺️ The map</h3><div class="why">These are <b>typical ranges, not deadlines</b>. Babies vary a lot. The sources don't give a strict food order by age. What changes is <i>texture</i>, <i>self-feeding</i> and <i>drinks</i>, while iron, zinc and variety stay the focus. Each stage lists milestones, then foods grouped by what the evidence supports. Tap a food to log it.</div></div>`;
+ const intro=`<div class="card"><h3>🗺️ The map</h3><div class="why">These are <b>typical ranges, not deadlines</b>. Babies vary a lot. The sources don't give a strict food order by age. What changes is <i>texture</i>, <i>self-feeding</i> and <i>drinks</i>, while iron, zinc and variety stay the focus. Each stage lists milestones, then foods grouped by what the evidence supports. Tap a food to log it.</div></div>`;
  return intro+BANDS.map(b=>{
   const ms=b.ms.map(x=>`<div class="ms"><div class="when">${esc(x[0])}</div><div class="what">${esc(x[1])}${srcLinks(x[2])}</div></div>`).join("");
   const gr=b.groups.map(g=>{
@@ -700,7 +729,7 @@ function viewFoods(){
  const used=new Set([...iron,...allerg,...ask].map(f=>f.id));
  const variety=cand.filter(f=>!used.has(f.id)).sort((a,b)=>lowColors.indexOf(a.color)-lowColors.indexOf(b.color));
  const sec=(t,sub,list)=>list.length?`<h2>${t}</h2><div class="sub">${sub}</div><div class="grid">${list.map(ideaCard).join("")}</div>`:"";
- return `<div class="banner"><b>Safety basics.</b> No honey and no juice before 12 months, and cow's milk waits until 12 months as a drink ${srcLinks(["AVOID"])}. Cut food small or mash it to lower the choking risk ${srcLinks(["CHOKE"])}. This list doesn't cover every allergen, so ask your pediatrician about milk, wheat, sesame and fish too. Not medical advice.</div>`
+ return `<div class="banner">No honey or juice before 12 months. Soft foods, cut small, no added salt ${srcLinks(["AVOID","CHOKE","NHS6"])}.</div>`
   +sec("Iron &amp; zinc","Worth putting first from about 6 months "+srcLinks(["DGA","AAP6","CDCIRON"]),iron)
   +sec("Allergens to plan","Fine to start alongside other foods. Ask your pediatrician about her risk level "+srcLinks(["DGA","NIAID"]),allerg)
   +sec("Widen the rainbow","Ordered to favour the colours you've tried least (the app's own idea) "+srcLinks(["APP"]),variety)
@@ -849,20 +878,18 @@ function viewIdeas(){
  const list=MEALS.filter(x=>(IF.form==="all"||x[IF.form])&&(IF.meal==="all"||x.meal===IF.meal)&&needOk(x))
   .sort((a,b)=>b.foods.filter(id=>!tried.has(id)).length-a.foods.filter(id=>!tried.has(id)).length);
  const row=(g,label,opts)=>`<div class="row" style="margin:6px 0"><b class="sub" style="min-width:62px">${label}</b>${opts.map(([v,t])=>`<button class="fchip ${IF[g]===v?"done":""}" data-act="idf" data-g="${g}" data-v="${v}">${t}</button>`).join("")}</div>`;
- const methods=`<div class="card"><h3>🍲 Purée or strips?</h3>
- <div class="why"><b>The honest answer: the research doesn't crown a winner</b>, and lots of families do both. So every meal here has a purée, a mash and a strips version where it works. Pick whichever she's ready for.</div>
- <details><summary>What the evidence says</summary>
+ const methods=`<details class="card"><summary style="font-size:18px;color:var(--ink)"><b>Purée or strips?</b> <span class="sub">No clear winner. See why.</span></summary>
   <div class="meth"><b>🥄 Purée &amp; mash (spoon-fed).</b> Smooth to start, then mashed, lumpy and finger foods as soon as she can manage them ${srcLinks(["NHS6"])}.</div>
   <div class="meth"><b>🖐️ Strips (self-feeding, "baby-led").</b> She holds finger-sized pieces and feeds herself ${srcLinks(["NHS6"])}. In a trial of a modified baby-led approach, babies gagged more at 6 months and less by 8, and choking didn't differ from spoon-feeding ${srcLinks(["BLISSC"])}. It didn't give a healthier BMI than spoon-feeding either ${srcLinks(["BLISSG"])}.</div>
   <div class="meth"><b>🤝 A mix.</b> A combination is common ${srcLinks(["NCT"])}. The trial above coached parents to offer an iron-rich food at every meal, and iron deficiency wasn't more likely ${srcLinks(["BLISSI"])}. The trial can't speak for baby-led weaning done without that coaching, and a systematic review found major questions still open ${srcLinks(["BLWREV"])}.</div>
   <div class="meth"><b>⚠️ Gagging isn't choking.</b> Gagging is a protective reflex. If she gags, slow down and offer smoother foods or smaller amounts ${srcLinks(["SEATTLE"])}.</div>
   <div class="meth"><b>📏 Shape.</b> The AAP advises finger-shaped pieces and avoiding coin-shaped slices ${srcLinks(["HCBLW"])}. A parenting site argues bigger strips are safer than small bites at first ${srcLinks(["SOLIDST"])}. The sources disagree, so ask your pediatrician.</div>
   <div class="meth"><b>🍋 Iron absorption.</b> Pair iron foods with some fruit or veg for vitamin C ${srcLinks(["NCT"])}.</div>
- </details></div>`;
+ </details>`;
  const filters=`<div class="card" style="padding:8px 12px">${row("form","Style",[["all","All"],["puree","Purée"],["mash","Mash"],["strips","Strips"]])}${row("meal","Meal",[["all","Any"],["Breakfast","Breakfast"],["Lunch","Lunch"],["Dinner","Dinner"],["Snack","Snack"]])}${row("need","Focus",[["all","Any"],["iron","Iron &amp; zinc"],["allergen","Allergens"],["veg","Veggies"]])}</div>`;
- return `<div class="banner"><b>Safety basics.</b> No honey and no juice before 12 months, and cow's milk waits until 12 months as a drink ${srcLinks(["AVOID"])}. Make sure foods are soft and cut so they can't block the airway ${srcLinks(["CHOKE"])}. Don't add salt ${srcLinks(["NHS6"])}. Not medical advice.</div>`
+ return `<div class="banner">No honey or juice before 12 months. Soft foods, cut small, no added salt ${srcLinks(["AVOID","CHOKE","NHS6"])}.</div>`
   +methods+filters
-  +(list.length?`<div class="sub">🆕 means a food she hasn't tried yet. Meals with the most new foods come first.</div><div class="grid" style="margin-top:8px">${list.map(x=>mealCard(x,tried)).join("")}</div>`:`<div class="empty">No meals match those filters.</div>`)
+  +(list.length?`<div class="sub"><i class="nw"></i> marks a food she hasn't tried yet.</div><div class="grid" style="margin-top:8px">${list.map(x=>mealCard(x,tried)).join("")}</div>`:`<div class="empty">No meals match those filters.</div>`)
   +`<details class="card"><summary style="font-size:17px;color:var(--ink)"><b>Browse single foods</b> <span class="sub">(ingredient by ingredient)</span></summary>${viewFoods()}</details>`;
 }
 function mealLog(id){
@@ -913,14 +940,14 @@ function viewPlan(){
  const tried=new Set(Object.keys(byFood()));const p=S.plan;const ti=(new Date().getDay()+6)%7;
  const meals=p.ids.map(id=>MEALS.find(m=>m.id===id)).filter(Boolean);
  const todayM=meals[ti];
- const intro=focusCard()+`<div class="card"><h3>📅 Ideas, not a schedule</h3><div class="why">One meal idea a day, picked to include foods she hasn't tried yet and iron-rich foods first ${srcLinks(["DGA"])}. Skip, swap or ignore any day. Shellfish never shows up here.</div>
+ const intro=`<div class="card"><div class="kick">Ideas, not a schedule</div><div class="sub">One meal a day. Skip, swap or ignore any day.</div>
  <label style="color:var(--ink)"><input type="checkbox" data-act="planopt" ${p.allergens?"checked":""}> Include meals with common allergens (talk to your pediatrician about timing first)</label>
  <div class="row" style="margin-top:8px"><button class="btn alt sm" data-act="shuffle">🔀 Shuffle the week</button></div></div>`;
  const today=todayM?`<h2>Today's idea</h2><div class="grid">${mealCard(todayM,tried)}</div>`:"";
  const days=`<h2>This week</h2>`+meals.map((m,i)=>`<details class="card"><summary style="color:var(--ink);font-size:16px"><b>${DAYS[i]}${i===ti?" \u00b7 today":""}</b> ${m.emoji} ${esc(m.name)} <span class="sub">${m.foods.filter(id=>!tried.has(id)).length} new</span></summary>${mealCard(m,tried)}<div style="margin-top:6px"><button class="btn alt sm" data-act="swap" data-i="${i}">🔄 Swap this one</button></div></details>`).join("");
  const need=shopNeed();
  const groups=AISLES.map(a=>[a,Object.keys(need).filter(id=>aisleOf(FOOD[id])===a)]).filter(g=>g[1].length);
- const shop=`<h2>🛒 Shopping list</h2><div class="card"><div class="sub">Everything for this week's meals. Tick things off as you buy them${DB&&syncState==="synced"?", and it syncs between you two":""}.</div>
+ const shop=`<h2>🛒 Shopping list</h2><div class="card"><div class="sub">Tick items off as you shop${DB&&syncState==="synced"?", and it syncs between you two":""}.</div>
  ${groups.map(([a,ids])=>`<h3 style="margin-top:12px">${a}</h3>`+ids.map(id=>`<label class="shop"><input type="checkbox" data-act="chk" data-id="${id}" ${p.checked&&p.checked[id]?"checked":""}><span><b>${esc(FOOD[id].name)}</b> <span class="sub">for ${esc(need[id].join(", "))}</span></span></label>`).join("")).join("")}
  <div class="row" style="margin-top:12px"><button class="btn sm" data-act="copylist">Copy list</button><button class="btn alt sm" data-act="clearchk">Clear ticks</button><span class="sub" id="shopmsg"></span></div>
  <div class="sub" style="margin-top:6px">Seasonings, oils and the usual staples aren't listed.</div></div>`;
@@ -1090,8 +1117,8 @@ function fbModal(ctx){
 /* ============ EVENTS ============ */
 document.addEventListener("click",async ev=>{
  const sl=ev.target.closest("[data-src]");
- if(sl){ev.preventDefault();closeModal();window.__goSrc=sl.dataset.src;tab="sources";location.hash="sources";render();return}
- const tb=ev.target.closest("[data-tab]");if(tb){tab=tb.dataset.tab;location.hash=tab;render();window.scrollTo(0,0);return}
+ if(sl){ev.preventDefault();closeModal();window.__goSrc=sl.dataset.src;tab="learn";sub="sources";location.hash="learn";render();return}
+ const tb=ev.target.closest("[data-tab]");if(tb){tab=normTab(tb.dataset.tab);location.hash=tab;render();window.scrollTo(0,0);return}
  if(ev.target.id==="modal"){closeModal();return}
  const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,d=b.dataset;
  if(a==="close")closeModal();
@@ -1100,7 +1127,12 @@ document.addEventListener("click",async ev=>{
  else if(a==="logmeal")mealLog(d.id)
  else if(a==="savemeal")await saveMeal(d.id)
  else if(a==="morefact"){window.__factOff=(window.__factOff||0)+1;render()}
- else if(a==="gview"){gardenOn=d.v==="garden";try{localStorage.setItem("firstbites.garden",gardenOn?"1":"0")}catch(e){}render()}
+ else if(a==="gview"){gmode=d.v;try{localStorage.setItem("firstbites.gmode",gmode)}catch(e){}render()}
+ else if(a==="sub"){sub=d.v||null;render();window.scrollTo(0,0)}
+ else if(a==="factwhy")factWhy(d.id)
+ else if(a==="focuswhy")focusWhy()
+ else if(a==="mealwhy")mealWhy(d.id)
+ else if(a==="gardenwhy")openModal(`<div class="row spread"><h3>Why 8?</h3><button class="btn alt sm" data-act="close">Close</button></div><div class="why" style="font-size:16px">A review of 21 studies found acceptance tended to rise after 8 to 10 or more daily tastes of one food ${srcLinks(["EXPO"])}. Some babies need fewer, and some never come to like a food. The rings are our own visual idea, not a score ${srcLinks(["APP"])}.</div>`)
  else if(a==="newlog")logForm();
  else if(a==="planopt"){genPlan((S.plan.shuffle||0),b.checked);render()}
  else if(a==="shuffle"){genPlan((S.plan.shuffle||0)+1,S.plan.allergens);render()}
@@ -1142,6 +1174,53 @@ $("#openSettings").onclick=settings;
   const i=TABS.findIndex(x=>x[0]===tab),n=i+(e.key==="ArrowRight"?1:-1);if(n<0||n>=TABS.length)return;slideDir=e.key==="ArrowRight"?"r":"l";tab=TABS[n][0];location.hash=tab;render()});
 })();
 window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==tab){tab=t;render()}});
+/* ---- v2 overrides: shorter, airier, photo-led ---- */
+const FH={"rep1": "Eight to ten tries is where acceptance tends to grow.", "rep2": "A frown on try one isn't a verdict.", "flav": "Early flavor exposure helped carrot, not broccoli.", "pea1": "Early peanut cut allergy in high-risk babies.", "pea2": "Mild eczema? Peanut foods around 4 to 6 months.", "egg1": "Stepwise egg helped in one eczema trial.", "eat1": "For most babies, early allergens weren't a clear win.", "iron1": "Iron-rich foods matter from about 6 months.", "iron2": "Iron stores run low around 6 months.", "iron3": "Many baby foods fall short on iron.", "zinc1": "Zinc matters most for babies on mostly breast milk.", "nhs1": "Meat, fish, eggs and beans carry iron and zinc.", "choke1": "Cut round foods and mash whole beans.", "honey": "No honey before 12 months.", "juice": "Skip juice before 12 months.", "start": "Most babies start solids around 6 months.", "ready": "Readiness: sitting up, head control, hands to mouth.", "water": "About a cup of water a day once solids start.", "cup": "Open-cup practice can start around 9 months.", "fine": "Sources disagree on when fingers take over.", "tex1": "Textures step up from purée to lumps by about 12 months.", "tex2": "Lumps offered very late were linked to fussier eating.", "tex3": "Spitting out lumps is normal learning.", "nhs2": "Move to mash and finger foods when she's ready.", "bl1": "Baby-led babies gagged more early, less by 8 months.", "bl2": "Baby-led didn't change BMI in one trial.", "bl3": "Offer iron at every meal either way.", "milk": "Whole milk can start at 12 months.", "milk2": "Too much milk can crowd out iron foods."};FACTS.forEach(f=>{f.h=FH[f.id]||f.t});
+const LEARN=[["map","\u{1F5FA}\uFE0F","Map","What to expect by age"],["allergens","\u{1F95C}","Allergens","What she's had, and when"],["lab","\u{1F9EA}","Lab","Tiny experiments"],["sources","\u{1F4DA}","Sources","Every claim, cited"]];
+function factCard(title){const f=factOfDay(window.__factOff||0);return `<div class="card"><div class="kick">${title||"Did you know?"}</div><div class="hl">${esc(f.h)}</div><div class="row" style="margin-top:16px"><button class="btn alt sm" data-act="factwhy" data-id="${f.id}">Why</button><button class="btn alt sm" data-act="morefact">Another</button></div></div>`}
+function focusCard(){const t=themeOfWeek();return `<div class="card"><div class="kick">This week's focus</div><div class="hl">${esc(t.n)}</div><div class="sub" style="margin-top:6px">${esc(t.d)}</div><div class="row" style="margin-top:16px"><button class="btn alt sm" data-act="focuswhy">Read ${t.f.length} facts</button></div></div>`}
+function tryCard(n){const l=tryThisWeek(n);if(!l.length)return "";
+ return `<div class="card"><div class="kick">Try this week</div>${l.map(f=>`<div class="row spread" style="margin-top:12px;flex-wrap:nowrap"><div style="display:flex;gap:12px;align-items:center;min-width:0"><span class="em" style="font-size:44px;margin:0">${f.emoji}</span><div style="min-width:0"><b>${esc(f.name)}</b><div class="sub">${esc(f.lead||"")}</div></div></div><button class="btn sm" data-act="log" data-k="${esc(f.id)}">Log</button></div>`).join("")}</div>`}
+function viewToday(){
+ const m=byFood();const tried=new Set(Object.keys(m));const n=tried.size;
+ const hi=`<div style="margin:6px 0 4px"><h2 style="margin:0">Today</h2><div class="sub">${ageText()}${n?` &middot; ${n} ${n===1?"food":"foods"} tried`:""}</div></div>`;
+ let meal="";if(ensurePlan()){const ti=(new Date().getDay()+6)%7;const mm=MEALS.find(x=>x.id===S.plan.ids[ti]);if(mm)meal=`<div class="kick" style="margin-top:24px">Today's meal idea</div><div class="grid">${mealCard(mm,tried)}</div>`}
+ const recent=n?`<h2>Her garden lately</h2><div class="bed">${Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date)).slice(0,6).map(k=>gardenTile(k,m)).join("")}</div>`:"";
+ return hi+meal+factCard()+tryCard(1)+recent;
+}
+function viewLearn(){
+ if(!sub)return factCard()+focusCard()+`<h2>Explore</h2><div class="grid">${LEARN.map(x=>`<button class="card lm" data-act="sub" data-v="${x[0]}"><b>${x[1]} ${x[2]}</b><span class="sub">${x[3]}</span></button>`).join("")}</div>`;
+ const fn={map:viewMap,allergens:viewAllergens,lab:viewLab,sources:()=>viewSources()+creditsHTML()}[sub]||viewMap;
+ return `<button class="btn alt sm" data-act="sub" data-v="">\u2190 Learn</button>`+fn();
+}
+function creditsHTML(){return `<details class="card"><summary style="font-size:17px;color:var(--ink)"><b>Photo credits</b> <span class="sub">${Object.keys(PHOTOS).length} photos</span></summary><div class="sub" style="margin:8px 0">Photos from Wikimedia Commons, cropped to squares. Each keeps its own licence.</div>${Object.keys(PHOTOS).map(id=>{const p=PHOTOS[id];return `<div class="why"><b>${esc(FOOD[id]?FOOD[id].name:id)}</b>: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a> by ${esc(p.a)}, ${esc(p.l)}</div>`}).join("")}</details>`}
+function factWhy(id){const f=FACTS.find(x=>x.id===id);openModal(`<div class="row spread"><h3>Why</h3><button class="btn alt sm" data-act="close">Close</button></div><div class="why" style="font-size:16px">${esc(f.t)}</div>${f.s.map(s=>{const S2=SOURCES[s];return `<div class="meth"><div class="row spread"><b>${esc(S2.title)}</b>${evBadge(s)}</div><div class="sub" style="margin-top:6px"><b>Caveat:</b> ${esc(S2.caveat)}</div>${S2.url?`<div class="why"><a href="${esc(S2.url)}" target="_blank" rel="noopener">Open the source &rarr;</a> <a href="#sources" data-src="${s}">See in Sources</a></div>`:""}</div>`}).join("")}<div class="sub">Not medical advice.</div>`)}
+function focusWhy(){const t=themeOfWeek();openModal(`<div class="row spread"><h3>${esc(t.n)}</h3><button class="btn alt sm" data-act="close">Close</button></div>${t.f.map(id=>factLine(FACTS.find(x=>x.id===id))).join("")}<div class="sub">Not medical advice.</div>`)}
+function mealWhy(id){const m=MEALS.find(x=>x.id===id);const fs=m.foods.map(i=>FOOD[i]);const forms=mealForms(m);const cur=(MF[m.id]&&forms.includes(MF[m.id]))?MF[m.id]:forms[0];const choke=fs.filter(f=>f.prep);const al=mealAllergens(m).length>0;
+ const whys=[];const seen=new Set();fs.forEach(f=>whyFor(f).forEach(w=>{if(w.s[0]==="APP"||seen.has(w.x))return;seen.add(w.x);whys.push(w)}));
+ openModal(`<div class="row spread"><h3>${esc(m.name)}</h3><button class="btn alt sm" data-act="close">Close</button></div>
+ <div class="why">${esc(FORMNOTE[cur][0])}${srcLinks(FORMNOTE[cur][1])}</div>
+ ${choke.map(f=>`<div class="why"><b>Prep:</b> ${esc(f.prep)}${srcLinks([f.prepSrc])}</div>`).join("")}
+ ${al?`<div class="why">Contains ${[...new Set(mealAllergens(m).map(f=>f.name))].join(", ").toLowerCase()}. Talk to your pediatrician about timing.</div>`:""}
+ <h3 style="margin-top:14px">Why this meal</h3>${whys.map(w=>`<div class="why">${esc(w.x)}${srcLinks(w.s)}</div>`).join("")}<div class="sub">The recipes are our suggestions, not research.</div>`)}
+function mealCard(m,tried){
+ const fs=m.foods.map(id=>FOOD[id]);const forms=mealForms(m);
+ const cur=(MF[m.id]&&forms.includes(MF[m.id]))?MF[m.id]:(IF.form!=="all"&&forms.includes(IF.form)?IF.form:forms[0]);
+ const iron=fs.some(f=>f.tags.includes("iron")||f.tags.includes("zinc")),al=mealAllergens(m).length>0;
+ const fb=(typeof REVIEW!=="undefined"&&REVIEW)?`<button class="btn alt sm" data-act="fb" data-ctx="${esc(m.name)}" aria-label="Leave a note">\u{1F4AC}</button>`:"";
+ return `<div class="card mc"><div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap"><span class="em" style="margin:0">${m.emoji}</span><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(m.name)}</h3><div class="sub">${m.meal}${iron?" &middot; iron / zinc":""}${al?" &middot; allergen":""}</div></div></div>
+ <div class="ings">${fs.map(f=>`<span class="ing">${tried.has(f.id)?"":'<i class="nw"></i>'}${esc(f.name)}</span>`).join("")}</div>
+ ${forms.length>1?`<div class="seg">${forms.map(k=>`<button class="${k===cur?"on":""}" data-act="mform" data-id="${m.id}" data-f="${k}">${FORMLABEL[k]}</button>`).join("")}</div>`:""}
+ <div class="how">${esc(m[cur])}</div>
+ <div class="row" style="margin-top:16px"><button class="btn sm" data-act="logmeal" data-id="${m.id}">Log this meal</button><button class="btn alt sm" data-act="mealwhy" data-id="${m.id}">Why</button>${fb}</div></div>`;
+}
+function gardenHTML(m,keys){
+ const G=[["red","Reds"],["orange","Oranges"],["yellow","Yellows"],["green","Greens"],["purple","Purples"],["neutral","Creams and browns"]];
+ return `<div class="row spread" style="margin:14px 0 0"><span class="sub">A full ring is 8 tries.</span><button class="btn alt sm" data-act="gardenwhy">Why 8?</button></div>`
+ +G.map(([c,l])=>{const ks=keys.filter(k=>{const col=foodOf(k).color;return col===c||(c==="neutral"&&!["red","orange","yellow","green","purple"].includes(col))});if(!ks.length)return "";
+  return `<h3 style="margin-top:28px">${l}</h3><div class="bed">${ks.map(k=>gardenTile(k,m)).join("")}</div>`}).join("");
+}
+function viewToggle(){return `<div class="seg" style="max-width:340px"><button data-act="gview" data-v="garden" class="${gmode==="garden"?"on":""}">Garden</button><button data-act="gview" data-v="list" class="${gmode==="list"?"on":""}">List</button><button data-act="gview" data-v="trying" class="${gmode==="trying"?"on":""}">Trying</button></div>`}
 openDB().then(render);
 render();
 ART.start();
