@@ -749,15 +749,42 @@ function logForm(prefKey,editId){
  const upd=()=>{const v=$("#lf").value.trim().toLowerCase();const hit=FOODS.find(x=>x.name.toLowerCase()===v);
   let h="";if(hit){h+=chips(hit);if(hit.prep)h+=`<div class="banner">${esc(hit.prep)} ${srcLinks([hit.prepSrc])}</div>`}
   if(hit&&isAskFirst(hit))h=`<div class="banner"><b>Ask first.</b> The family-history setting is on, so please talk with your pediatrician or allergist before offering this.</div>`+h;
+  if(!e&&!hit&&v){const pi=parseIngredients($("#lf").value);if(pi.list.length>1||(pi.list.length===1&&pi.list[0].food))h=`<div class="banner">We'll log each ingredient separately: <b>${pi.list.map(x=>esc(x.food?x.food.name:x.name)).join(", ")}</b>${pi.form?" (served as "+pi.form.toLowerCase()+")":""}. Not right? Type the foods one at a time, separated by commas.</div>`+h}
   $("#foodnote").innerHTML=h;
   const al=hit&&hit.tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t));
   $("#unusualbox").innerHTML=al?`<label style="color:var(--ink)"><input type="checkbox" id="lu" ${e&&e.unusual?"checked":""}> I noticed something unusual afterward (describe it in the note)</label><div class="sub">If she has hives, swelling, repeated vomiting or trouble breathing, seek medical care now.</div>`:"";
  };
  $("#lf").addEventListener("input",upd);upd();
 }
+/* ---- split a typed title into ingredients ---- */
+const FORMWORDS=[["puree","Puree"],["purée","Puree"],["pureed","Puree"],["mash","Mashed"],["mashed","Mashed"]];
+const NOISE=/\b(pureed|puree|purée|mashed|mash|blended|blend|baby food|homemade|soup|mix|mixed|medley|smoothie|stew|cooked|steamed|roasted|boiled|of|a|the|some|my)\b/g;
+function aliasIndex(){const m=[];FOODS.forEach(f=>{const n=f.name.toLowerCase().replace(/\s*\(.*?\)\s*/g,"").trim();[n,f.id.toLowerCase()].forEach(a=>m.push([a,f]));if(n.endsWith("s"))m.push([n.slice(0,-1),f]);else{m.push([n+"s",f]);m.push([n+"es",f])}});return m.sort((a,b)=>b[0].length-a[0].length)}
+function titleCase(s){return s.replace(/\b\w/g,c=>c.toUpperCase())}
+function parseIngredients(raw){
+ const low=raw.toLowerCase();let form="";for(const [w,l] of FORMWORDS)if(new RegExp("\\b"+w+"\\b").test(low))form=l;
+ const pieces=low.replace(NOISE," ").split(/,|&|\+|\/|\band\b|\bwith\b/).map(s=>s.replace(/[^a-z\u00e0-\u00ff' -]/g,"").replace(/\s+/g," ").trim()).filter(Boolean);
+ const idx=aliasIndex();const out=[];const seen=new Set();
+ const push=(food,name)=>{const k=food?food.id:"c:"+name;if(seen.has(k))return;seen.add(k);out.push(food?{food}:{name:titleCase(name)})};
+ pieces.forEach(p=>{
+  const ex=idx.find(a=>a[0]===p);if(ex){push(ex[1]);return}
+  // several known foods run together with spaces, e.g. "spinach pear"
+  let rest=" "+p+" ",hits=[];
+  for(const [a,f] of idx){const re=new RegExp("(^|\\s)"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=\\s|$)");const mt=rest.match(re);if(mt){hits.push([rest.indexOf(a),f]);rest=rest.replace(re," ")}}
+  const left=(hits.some(h=>["peanut","almond"].includes(h[1].id))?rest.replace(/\bbutter\b/g," "):rest).trim();
+  if(hits.length){hits.sort((a,b)=>a[0]-b[0]).forEach(h=>push(h[1]));if(left)push(null,left)}
+  else push(null,p)});
+ return {list:out,form};
+}
 async function saveEntry(id){
  const name=$("#lf").value.trim();if(!name){notify("Please enter a food.");return}
  const hit=FOODS.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ if(!id&&!hit){const pi=parseIngredients(name);
+  if(pi.list.length>1||(pi.list.length===1&&pi.list[0].food)){
+   const acc=(document.querySelector("input[name=acc]:checked")||{}).value||"okay";const date=$("#ld").value||today(),served=$("#ls").value||pi.form,note=$("#ln").value.trim(),amt=$("#la").value,amtNote=$("#lan").value.trim(),unusual=!!($("#lu")&&$("#lu").checked);
+   const fresh=pi.list.map(x=>({id:uid(),ts:Date.now(),name:x.food?x.food.name:x.name,foodId:x.food?x.food.id:null,date,acc,served,amt,amtNote,note:(note?note+" \u00b7 ":"")+"Meal: "+name,unusual:unusual&&!!x.food&&x.food.tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t))}));
+   const file=$("#lp").files[0];if(file){const d=await compress(file);if(d){await putPhoto(fresh[0].id,d);fresh[0].photo=true}}
+   fresh.forEach(x=>S.entries.push(x));save();closeModal();render();for(const x of fresh)await cloudEntry(x);return}}
  const acc=(document.querySelector("input[name=acc]:checked")||{}).value||"okay";
  const rec={name:hit?hit.name:name,foodId:hit?hit.id:null,date:$("#ld").value||today(),acc,served:$("#ls").value,amt:$("#la").value,amtNote:$("#lan").value.trim(),note:$("#ln").value.trim(),unusual:!!($("#lu")&&$("#lu").checked)};
  let e=id?S.entries.find(x=>x.id===id):null;
