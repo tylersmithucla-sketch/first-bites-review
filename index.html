@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Bites: Review Copy</title>
+<meta name="claude:search" content="A review copy of a playful baby-food journal, with a built-in feedback notes box. Log which foods a baby has tried and how it went. Shows foods in rotation with exposure counts, an allergen tracker, food ideas with evidence-labelled why cards and cited sources, and tiny serving experiments. Bright, rounded, kid-friendly look; a baby feeding log or first-foods tracker.">
+<style>
+:root{
+  --bg:#fff4e0; --card:#ffffff; --ink:#34261f; --muted:#7a6a5f; --line:#f0dcc0;
+  --coral:#ff6b57; --sun:#ffc83d; --leaf:#4fb36b; --sky:#3fa3e0; --plum:#8a5cc7;
+  --accent:#e0452f; --gold:#c98a00; --blue:#2a7fc0; --paper2:#fffaf0;
+  --shadow:0 4px 0 rgba(52,38,31,.10),0 10px 24px rgba(52,38,31,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 "Nunito","Trebuchet MS","Segoe UI Rounded","Segoe UI",system-ui,sans-serif;
+  background:var(--bg);
+  background-image:radial-gradient(circle at 8% 4%,#ffd9a8 0,transparent 26%),radial-gradient(circle at 96% 10%,#cfeccf 0,transparent 24%),radial-gradient(circle at 50% 100%,#d4e8fb 0,transparent 30%);
+  background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px 100px}
+header{padding:22px 0 6px}
+h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-.5px;color:var(--coral);text-shadow:2px 2px 0 #fff,3px 3px 0 var(--sun)}
+h1 small{display:block;font-size:14px;font-weight:700;color:var(--muted);text-shadow:none;margin-top:4px;letter-spacing:0}
+h2{font-size:22px;margin:30px 0 4px;font-weight:900}
+h3{font-size:18px;margin:0 0 4px;font-weight:800}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sub{color:var(--muted);font-size:14px}
+.milestone{background:linear-gradient(90deg,#fff0b8,#ffe0d6);border:2px solid var(--sun);padding:10px 14px;border-radius:16px;margin:12px 0;font-weight:800}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:12px;position:sticky;top:0;background:linear-gradient(var(--bg) 75%,transparent);z-index:5;padding:8px 2px 12px}
+nav button{background:#fff;border:2px solid var(--line);padding:8px 14px;cursor:pointer;white-space:nowrap;border-radius:999px;color:var(--muted);font-weight:800}
+nav button.on{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 3px 0 #c9402f}
+.card{background:var(--card);border:2px solid var(--line);border-top:7px solid var(--sun);border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.grid>.card:nth-child(4n+1){border-top-color:var(--coral)}.grid>.card:nth-child(4n+2){border-top-color:var(--leaf)}
+.grid>.card:nth-child(4n+3){border-top-color:var(--sky)}.grid>.card:nth-child(4n+4){border-top-color:var(--plum)}
+.grid .card{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.em{font-size:34px;vertical-align:-5px;margin-right:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.btn{background:var(--coral);color:#fff;border:none;border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:800;box-shadow:0 3px 0 #c9402f}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c9402f}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn.sm{padding:5px 13px;font-size:14px}
+.btn.danger{background:#b3261e;box-shadow:0 3px 0 #7a1914}
+.fab{position:fixed;right:18px;bottom:18px;z-index:8;padding:14px 24px;font-size:18px;background:var(--leaf);box-shadow:0 5px 0 #348a4d,0 12px 24px rgba(0,0,0,.2)}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:#f6efe6;color:var(--muted)}
+.chip.iron{background:#ffe1dc;color:#b3261e}.chip.allergen{background:#fff0bd;color:#8a5a00}
+.chip.ask{background:var(--accent);color:#fff}.chip.choke{background:#dbeefc;color:#1d6aa3}
+.ev{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:999px;color:#fff}
+.ev.strong{background:#2f8f4e}.ev.moderate{background:#5f9a2e}.ev.mixed{background:#d49a00}.ev.guideline{background:#2a7fc0}.ev.emerging{background:#8a5cc7}.ev.app{background:#8a8078}.ev.review{background:#6b7a8f}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.dot.l3{background:var(--leaf)}.dot.l2{background:#b9e08a}.dot.l1{background:var(--sun)}.dot.l0{background:#ff9d8a}.dot.empty{border-style:dashed;border-color:#d8c6aa}
+details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:800;font-size:14px}
+.why{margin:6px 0;font-size:15px}.why sup a{color:var(--blue);text-decoration:none;font-size:11px;margin-left:2px;font-weight:800}
+.banner{border:2px dashed var(--coral);background:#fff3ee;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:14px}
+.rainbow{display:flex;height:22px;border-radius:999px;overflow:hidden;border:2px solid var(--ink);margin:8px 0}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #0003;vertical-align:-1px;margin-right:4px}
+.modal{position:fixed;inset:0;background:#34261f99;z-index:20;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px}
+.modal.open{display:flex}
+.sheet{background:var(--paper2);border:3px solid var(--ink);border-radius:24px;max-width:520px;width:100%;padding:18px;box-shadow:0 8px 0 var(--ink)}
+label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 4px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+input[type=text]:focus,input[type=date]:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky)}
+.acc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.acc label{margin:0;border:2px solid var(--line);border-radius:16px;padding:10px 2px;text-align:center;cursor:pointer;color:var(--ink);font-size:13px;background:#fff}
+.acc label span{font-size:12px}
+.acc input{display:none}.acc input:checked+span{font-weight:800}
+.acc label:has(input:checked){background:var(--sun);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:2px solid var(--line);vertical-align:top}
+img.ph{max-width:100%;border-radius:14px;border:2px solid var(--line);margin-top:6px}
+.ms{display:flex;gap:10px;margin:10px 0;align-items:flex-start}.ms .when{flex:0 0 108px;font-weight:800;color:var(--coral);font-size:14px}.ms .what{flex:1;font-size:15px}
+.foodrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fchip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:14px;cursor:pointer;font-weight:700}.fchip.done{background:#e6f5ea;border-color:var(--leaf)}
+.fab2{position:fixed;left:18px;bottom:18px;z-index:8;background:#fff;box-shadow:0 5px 0 var(--ink)}
+textarea.big{min-height:150px;font:12px/1.3 monospace}
+@keyframes inR{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}@keyframes inL{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
+.slide-r{animation:inR .22s ease-out}.slide-l{animation:inL .22s ease-out}
+.empty{color:var(--muted);padding:24px 6px;text-align:center}
+.foot{color:var(--muted);font-size:12px;margin-top:34px}
+@media(max-width:520px){h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <h1>🥄 First Bites<small>review copy &middot; tiny tasters, big adventures &middot; <span id="agebit"></span></small></h1>
+      <div class="row"><span class="chip" id="syncpill"></span><button class="btn alt sm" id="openSettings">Settings</button></div>
+    </div>
+    <div id="milestone"></div>
+  </header>
+  <nav id="nav"></nav>
+  <main id="view"></main>
+  <p class="foot">Not medical advice. Notes here are observations from a curious family, and the cited sources are for reading, not diagnosing. Talk with your pediatrician about your baby's specific risks. This is a review copy. Nothing is shared or sent anywhere: whatever you enter, including feedback notes, stays on this device.</p>
+</div>
+<button class="btn alt fab2" id="fbfab">💬 Feedback</button>
+<button class="btn fab" id="fab">🍴 Log a bite</button>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="dlg" style="z-index:40;align-items:center"><div class="sheet" style="max-width:380px"><div id="dlgmsg" style="margin-bottom:14px"></div><div class="row spread"><span></span><div class="row" id="dlgbtns"></div></div></div></div>
+
+<script>
+"use strict";
+const REVIEW=true;
+const $=s=>document.querySelector(s);
+/* ============ SOURCES (every claim in the app points here) ============ */
+const SOURCES = {
+ EXPO:{ev:"moderate",title:"Repeated exposure to food and food acceptability in infants and toddlers: a systematic review",url:"https://pubmed.ncbi.nlm.nih.gov/30982874/",
+  finding:"A review of 21 studies found moderate evidence that tasting a single fruit or vegetable once a day for 8\u201310 or more days tends to raise acceptance in infants and toddlers aged 4\u201324 months.",
+  caveat:"Most included studies were not designed to find the minimum number of tries. Fewer than 8 may be enough for some babies, and some children never come to like a given food. Daily tasting in a study is not the same as occasional family meals."},
+ VARIETY:{ev:"review",title:"Variety is the spice of life: strategies for promoting fruit and vegetable acceptance during infancy",url:"https://pubmed.ncbi.nlm.nih.gov/18222499/",
+  finding:"A review article on strategies for promoting fruit and vegetable acceptance in infancy, including repeated exposure and variety.",
+  caveat:"We have only used the title and topic of this review. Check the paper before treating anything beyond that as established."},
+ FLAVOR:{ev:"emerging",title:"Mennella et al., trial of vegetable flavors in breast milk and later acceptance (PMC5486194)",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5486194",
+  finding:"Mothers were randomized to flavor their milk with vegetables. The timing of exposure changed infants' acceptance of the familiar carrot flavor, but that effect did not carry over to a novel broccoli flavor.",
+  caveat:"A small experimental study of flavor exposure through milk, not a feeding-advice trial. Treat it as suggestive."},
+ LEAP:{ev:"strong",title:"Randomized trial of peanut consumption in infants at risk for peanut allergy (LEAP), NEJM 2015",url:"https://pubmed.ncbi.nlm.nih.gov/25705822/",
+  finding:"640 UK infants aged 4\u201311 months with severe eczema, egg allergy, or both were randomized to regular peanut consumption or avoidance. NIH reported an 81% relative reduction in peanut allergy by age 5 in the consumption group.",
+  caveat:"This was a HIGH-RISK group. The result does not automatically transfer to lower-risk babies. Whole peanuts were not used because of choking risk. The 81% figure is as reported in the NIH news release (https://www.nih.gov/node/10196), so check the paper for exact outcome data. Ask your pediatrician which risk group your baby is in."},
+ NIAID:{ev:"guideline",title:"Addendum guidelines for the prevention of peanut allergy in the United States (NIAID, 2017)",url:"https://pubmed.ncbi.nlm.nih.gov/28054718/",
+  finding:"Gives separate guidance for infants at different risk levels. For mild-to-moderate eczema it advises introducing peanut-containing foods around 4\u20136 months, after other solid foods have shown the baby is developmentally ready.",
+  caveat:"Based largely on LEAP. The details depend on the baby's risk level, so this is a conversation to have with a pediatrician or allergist. See also the clinician summary at https://www.niaid.nih.gov/sites/default/files/peanut-allergy-prevention-guidelines-clinician-summary.pdf"},
+ EGG:{ev:"mixed",title:"PETIT trial: two-step egg introduction in infants with eczema (Natsume et al., Lancet 2017), via a secondary summary",url:"https://www.egginfo.co.uk/research/two-step-egg-introduction-prevention-egg-allergy-high-risk-infants-eczema-petit-randomised",
+  finding:"In infants with eczema, stepwise introduction of heated egg was linked to egg allergy in 9% (4 of 47) vs 38% (18 of 47) in the placebo group.",
+  caveat:"The trial was stopped early at an interim analysis of 100 participants, which tends to inflate effects. It also involved aggressive eczema treatment. This link is a secondary summary, not the paper. A separate trial in infants with hereditary risk but no eczema found no significant difference."},
+ EAT:{ev:"mixed",title:"Randomized trial of introduction of allergenic foods in breast-fed infants (EAT study)",url:"https://pubmed.ncbi.nlm.nih.gov/26943128/",
+  finding:"In the general population, early introduction of allergenic foods did not show efficacy in the intention-to-treat analysis. In a per-protocol analysis, egg allergy was lower (1.4% vs 5.5%).",
+  caveat:"Per-protocol results compare only the families who stuck to the plan, which can bias them. The headline result was not significant."},
+ DGA:{ev:"guideline",title:"Dietary Guidelines for Americans, 2020\u20132025 (first edition covering birth to 24 months)",url:"https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf",
+  finding:"At about 6 months, include iron-rich foods (meats and seafood, iron-fortified cereals) and zinc-rich foods (meats, beans, fortified cereals), especially for human-milk-fed infants. Allergenic foods such as peanuts, tree nuts, egg, soy and shellfish can be introduced alongside other complementary foods, and the guidelines found no evidence that delaying them prevents allergy. Cow's milk is not a safe replacement for human milk or formula before 12 months.",
+  caveat:"A population-level guideline, not individualized advice. A commentary notes the committee could not establish full iron-rich dietary patterns for 6\u201312 months."},
+ AAP6:{ev:"guideline",title:"AAP: health supervision visit at 6 months",url:"https://www.aap.org/en/patient-care/newborn-infant-and-early-childhood-nutrition/newborn-and-infant-health-assessment-and-promotion/health-supervision-visit-6-months/",
+  finding:"Advises starting complementary foods from all food groups with an emphasis on iron sources, and notes that many infants' complementary foods do not meet iron requirements.",
+  caveat:"A clinical visit guide. Older AAP iron documents also discuss supplements for breastfed infants, which is a question for your pediatrician."},
+ CDCIRON:{ev:"guideline",title:"CDC: iron and breastfeeding",url:"https://cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/iron.html",
+  finding:"Most newborns have enough stored iron for about the first 6 months. By about 6 months infants need an external iron source, met through iron-rich foods, iron-fortified cereals, or iron drops.",
+  caveat:"Whether your baby needs drops is a question for your pediatrician."},
+ CHOKE:{ev:"guideline",title:"CDC: choking hazards",url:"https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html",
+  finding:"Lists as hazards: whole corn kernels, uncut cherry or grape tomatoes, uncut grapes, berries, cherries or melon balls, whole beans, bones in meat or fish, and hard or sticky candy. Cutting food smaller and mashing helps reduce risk.",
+  caveat:"CDC states the list may not include every food that can cause choking."},
+ AVOID:{ev:"guideline",title:"CDC: foods and drinks to avoid or limit",url:"https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+  finding:"No honey before 12 months (risk of infant botulism). No fruit or vegetable juice before 12 months. Cow's milk is discouraged before 12 months.",
+  caveat:"General guidance. Your pediatrician can tailor it."},
+ CDCSOLID:{ev:"guideline",title:"CDC: when, what, and how to introduce solid foods",url:"https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+  finding:"Babies can typically start solid foods at about 6 months. Introducing foods before 4 months is not recommended.",
+  caveat:"I could not retrieve this page's full readiness checklist, so the readiness signs on the Map come from the AAP page below. Check with your provider if she was born early or has any feeding concerns."},
+ AAPSTART:{ev:"guideline",title:"AAP HealthyChildren: starting solid foods",url:"https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx",
+  finding:"A baby who can sit in a high chair or feeding seat with good head control, and who brings hands or objects to the mouth, is showing readiness for solids and can be offered finger foods. A cup can be offered around when solids start (usually about 6 months). Limit water to about 1 cup (8 oz) a day and give no juice before 12 months.",
+  caveat:"Summarised from search results; the page is the thing to trust. Readiness varies by child."},
+ CDCUTENSIL:{ev:"guideline",title:"CDC: fingers, spoons, forks and cups",url:"https://www.cdc.gov/infant-toddler-nutrition/mealtime/fingers-spoons-forks-and-cups.html",
+  finding:"Finger foods should be small enough to pick up and soft enough to chew, and by 12 months babies should be able to feed themselves easily with their fingers. Cup practice (open, no lid) can start around 9 months; babies can start using a spoon by themselves around 10\u201312 months; by about 12 months a child can hold a cup with two hands.",
+  caveat:"Typical ranges, not deadlines. Self-feeding skill develops at different speeds."},
+ ILLINOIS:{ev:"guideline",title:"University of Illinois Extension: knowing when to advance textures",url:"https://extension.illinois.edu/food/baby/knowing-when-advance-textures",
+  finding:"Describes a progression from purees to mashed foods, then lumpy, ground or finely chopped foods between about 8 and 12 months, and puts the pincer grasp at around 6\u20138 months.",
+  caveat:"A university extension service, not a clinical guideline. Another source (Arizona DHS) puts fine-motor self-feeding nearer 9 months, so timings differ between sources."},
+ AZDHS:{ev:"guideline",title:"Arizona DHS: infant feeding, 6\u201312 months",url:"https://www.azdhs.gov/documents/prevention/nutrition-physical-activity/empower/home-visiting/standard-3-infant-feeding-6-12-months.pdf",
+  finding:"Finger foods can be introduced when the baby can pick up small objects between thumb and index finger, with fine motor skills for self-feeding developing around 9 months.",
+  caveat:"A state health-department document. Its timing is more conservative than the Illinois source."},
+ LUMPY:{ev:"mixed",title:"The effect of age of introduction to lumpy solids on foods eaten and reported feeding difficulties at 6 and 15 months",url:"https://pubmed.ncbi.nlm.nih.gov/11301932/",
+  finding:"A 2001 UK study found feeding difficulties at 15 months were more likely when lumpy foods were introduced at or after 10 months of age.",
+  caveat:"Observational, so it shows an association and not cause. Other guidance variously puts lumpy foods anywhere from 6 to 10 months."},
+ QLD:{ev:"guideline",title:"Queensland Government: fun not fuss with food, food textures",url:"https://qld.gov.au/health/condition/child-health/diet-and-eating/fun-not-fuss-with-food-food-textures",
+  finding:"Refusing lumpy foods, spitting out lumps and gagging on lumpy foods are a normal part of a child's development.",
+  caveat:"Gagging is different from choking, so know the signs and your safety steps. Ask your pediatrician if you are unsure."},
+ CDCGOOD:{ev:"guideline",title:"CDC: good nutrition starts early",url:"https://www.cdc.gov/nccdphp/dnpao/features/nutrition-month/",
+  finding:"At 12 months, families can start offering pasteurized whole cow's milk (or fortified alternatives). By 2 years a child can eat most of the same foods as the family. Children should not have added sugars in their diet.",
+  caveat:"General guidance."},
+ KIDS12:{ev:"guideline",title:"KidsHealth (Nemours): toddler food",url:"https://kidshealth.org/en/parents/toddler-food.html",
+  finding:"Suggests limiting milk to about 16 oz a day for 12\u201324 months, because too much milk can fill toddlers up and leave less room for iron-rich foods. Lists fruits, vegetables, beans, whole grains and lean proteins as key foods.",
+  caveat:"A reputable children's-health site, but not a clinical guideline. Another KidsHealth page gives a 16\u201324 oz range, so the number is approximate. Your pediatrician can tailor it."},
+ APP:{ev:"app",title:"App rule (not a study claim)",url:"",finding:"A choice built into this app, not a finding from the research.",caveat:"Questions about it are welcome. Edit the code if you disagree."}
+};
+const EVLABEL={strong:"Strong (RCT)",moderate:"Moderate",mixed:"Mixed",guideline:"Guideline",emerging:"Emerging",app:"App rule",review:"Review (title only)"};
+
+/* ============ FOOD LIBRARY ============
+ [id,name,emoji,color,kind,tags,prepNote]
+ tags: iron zinc peanut egg treenut soy shellfish choke bitter veg fruit */
+const COLORS={red:"#c0392b",orange:"#e08a2c",yellow:"#e6c229",green:"#5e8f3d",purple:"#7b4b94",neutral:"#c9b99a"};
+const F=(id,name,emoji,color,kind,tags,prep)=>({id,name,emoji,color,kind,tags,prep,prepSrc:id==="peanut"?"LEAP":"CHOKE"});
+const FOODS=[
+ F("pumpkin","Pumpkin","🎃","orange","Vegetable",["veg"],""),
+ F("squash","Butternut squash","🥣","orange","Vegetable",["veg"],""),
+ F("peas","Peas","🟢","green","Vegetable",["veg"],""),
+ F("sweetpotato","Sweet potato","🍠","orange","Vegetable",["veg"],""),
+ F("carrot","Carrot","🥕","orange","Vegetable",["veg"],""),
+ F("broccoli","Broccoli","🥦","green","Vegetable",["veg","bitter"],""),
+ F("spinach","Spinach","🥬","green","Vegetable",["veg","bitter"],""),
+ F("kale","Kale","🥬","green","Vegetable",["veg","bitter"],""),
+ F("zucchini","Zucchini","🥒","green","Vegetable",["veg"],""),
+ F("cauliflower","Cauliflower","🤍","neutral","Vegetable",["veg"],""),
+ F("beet","Beet","🟣","purple","Vegetable",["veg"],""),
+ F("parsnip","Parsnip","🥖","neutral","Vegetable",["veg"],""),
+ F("asparagus","Asparagus","🌱","green","Vegetable",["veg","bitter"],""),
+ F("cherrytom","Cherry tomato","🍅","red","Vegetable",["veg","choke"],"CDC lists uncut cherry or grape tomatoes as a choking hazard. Cook, then cut small or mash."),
+ F("corn","Corn","🌽","yellow","Vegetable",["veg","choke"],"CDC lists whole corn kernels as a choking hazard. Use a puree or mash."),
+ F("avocado","Avocado","🥑","green","Fruit",["fruit"],""),
+ F("banana","Banana","🍌","yellow","Fruit",["fruit"],""),
+ F("blueberry","Blueberry","🫐","purple","Fruit",["fruit","choke"],"CDC lists whole berries as a choking hazard. Mash or cut smaller."),
+ F("apple","Apple","🍎","red","Fruit",["fruit"],""),
+ F("pear","Pear","🍐","green","Fruit",["fruit"],""),
+ F("mango","Mango","🥭","orange","Fruit",["fruit"],""),
+ F("peach","Peach","🍑","orange","Fruit",["fruit"],""),
+ F("strawberry","Strawberry","🍓","red","Fruit",["fruit","choke"],"CDC lists whole berries as a choking hazard. Mash or cut smaller."),
+ F("raspberry","Raspberry","🫐","red","Fruit",["fruit","choke"],"CDC lists whole berries as a choking hazard. Mash or cut smaller."),
+ F("grape","Grape","🍇","purple","Fruit",["fruit","choke"],"CDC lists uncut grapes as a choking hazard. Cut smaller or mash."),
+ F("kiwi","Kiwi","🥝","green","Fruit",["fruit"],""),
+ F("melon","Melon","🍈","green","Fruit",["fruit","choke"],"CDC lists melon balls as a choking hazard. Cut smaller or mash."),
+ F("beef","Beef","🥩","red","Iron & zinc",["iron","zinc"],""),
+ F("chicken","Chicken","🍗","neutral","Iron & zinc",["iron","zinc"],""),
+ F("lamb","Lamb","🍖","red","Iron & zinc",["iron","zinc"],""),
+ F("salmon","Salmon","🐟","orange","Iron & zinc",["iron","choke"],"CDC lists bones in meat or fish as a choking hazard. Check for bones carefully."),
+ F("cereal","Iron-fortified infant cereal","🥣","neutral","Iron & zinc",["iron","zinc"],""),
+ F("blackbeans","Black beans","🫘","neutral","Iron & zinc",["zinc","choke"],"CDC lists whole beans as a choking hazard. Mash well."),
+ F("lentils","Lentils","🫘","orange","Legume",["veg"],""),
+ F("oats","Oats","🌾","neutral","Grain",[],""),
+ F("yogurt","Plain yogurt","🥛","neutral","Dairy",[],""),
+ F("peanut","Peanut","🥜","neutral","Allergen",["peanut","choke"],"The LEAP trial did not use whole peanuts because of choking risk. Ask your pediatrician about suitable forms."),
+ F("egg","Egg","🥚","yellow","Allergen",["egg"],""),
+ F("almond","Almond butter","🌰","neutral","Allergen",["treenut"],""),
+ F("tofu","Tofu","🧈","neutral","Allergen",["soy"],""),
+ F("shrimp","Shrimp","🦐","red","Allergen",["shellfish","iron","zinc"],"")
+];
+const LT={"pumpkin": ["Mild, a little sweet, and soft once cooked.", "Roast it and mash it, or stir a spoonful into oatmeal."], "squash": ["Smooth and creamy when cooked.", "Blend it into a thick soup she can eat off a spoon."], "peas": ["Small, sweet and easy to squish.", "Mash them flat, or blend with a little mint."], "sweetpotato": ["Naturally sweet and soft, often an easy yes.", "Bake, scoop out the flesh and mash. A pinch of cinnamon is nice."], "carrot": ["Sweet once it's cooked soft.", "Steam until very soft, then mash or blend."], "broccoli": ["A little bitter, so a funny face is normal.", "Steam the soft florets, or blend a few into a puree she already likes."], "spinach": ["Earthy but mild once it's cooked down.", "Stir a little into a sweeter puree."], "kale": ["Strong and a bit bitter. Good practice for brave eating.", "Cook it very soft and blend it with sweet potato or apple."], "zucchini": ["Very mild and soft.", "Steam and mash, or blend into a puree."], "cauliflower": ["Mild and a little nutty.", "Steam until soft and mash it with a splash of milk or formula."], "beet": ["Earthy, sweet and very colorful.", "Roast and blend it. Wear an apron."], "parsnip": ["Like a sweeter, nuttier carrot.", "Roast or steam until soft, then mash."], "asparagus": ["Grassy and slightly bitter.", "Cook the tips very soft and blend into a puree."], "cherrytom": ["Tangy and juicy.", "Cook them down into a sauce, or cut small after cooking."], "corn": ["Sweet. Whole kernels aren't safe yet, but a puree is fine.", "Blend into a smooth puree or soup."], "avocado": ["Creamy, and no cooking needed.", "Mash it with a fork. It's lovely mixed with banana."], "banana": ["Naturally sweet and easy to mash.", "Mash it into oatmeal or yogurt."], "blueberry": ["Sweet-tart and easy to squish.", "Mash it and stir into oatmeal."], "apple": ["Sweet-tart. Cooked soft is best at this age.", "Cook it down into applesauce with a little cinnamon."], "pear": ["Soft, juicy and mild.", "Peel, cook until soft, then mash."], "mango": ["Very sweet and soft when ripe.", "Mash a very ripe one, or blend it with yogurt."], "peach": ["Soft, juicy and fragrant.", "Peel, cook gently and mash."], "strawberry": ["Sweet-tart and juicy.", "Mash well and swirl into yogurt."], "raspberry": ["Tart and seedy, so a fun change of flavor.", "Mash it, and strain out the seeds if you like."], "grape": ["Sweet and juicy, but never whole.", "Cut small or mash."], "kiwi": ["Tangy and bright.", "Mash a ripe one, or stir a little into yogurt."], "melon": ["Sweet and watery.", "Mash it or cut it small."], "beef": ["Meat is one of the iron and zinc foods the guidelines point to.", "Slow cook it and blend with a veggie she likes."], "chicken": ["Mild, so it takes on the flavor of whatever it's mixed with.", "Blend into a puree with squash or carrot."], "lamb": ["Richer and stronger than chicken, with lots of flavor to explore.", "Slow cook it and blend with sweet potato."], "salmon": ["Seafood counts as an iron food too, and it has a rich flavor.", "Flake it carefully, check for bones, and mash with avocado."], "cereal": ["A classic first iron food that mixes with almost anything.", "Stir into a fruit puree, or mix with breast milk or formula."], "blackbeans": ["Beans are on the guidelines' list for zinc. Soft and a little earthy.", "Mash them well and mix with sweet potato."], "lentils": ["Soft, earthy and quick to cook.", "Cook until very soft, then mash or blend into soup."], "oats": ["Mild and warm. A comforting one.", "Cook until very soft and stir in fruit."], "yogurt": ["Tangy, creamy and cool.", "Pick plain, and stir in mashed fruit to sweeten it."], "peanut": ["One of the big allergens, so it's worth planning with your pediatrician.", "Stir a little thinned peanut butter or peanut powder into a puree she already likes."], "egg": ["Another big allergen to plan with your pediatrician.", "Cook it fully, then mash into a puree or oatmeal."], "almond": ["Nut butters are thick and sticky, so thin them out.", "Stir a small amount into oatmeal or yogurt."], "tofu": ["Soft, mild and soaks up flavor.", "Mash it, or blend into a fruit puree."], "shrimp": ["A common allergen. Ask your pediatrician or allergist about timing, especially if shellfish allergy runs in a family.", ""]};
+FOODS.forEach(f=>{const x=LT[f.id]||["",""];f.lead=x[0];f.tip=x[1]});
+const FOOD=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+const ALLERGENS=[["peanut","Peanut"],["egg","Egg"],["treenut","Tree nuts"],["soy","Soy"],["shellfish","Shellfish"]];
+
+/* ============ WHY CARDS: built from tags, each tied to sources ============ */
+function whyFor(f){
+ const w=[];
+ const t=f.tags;
+ if(t.includes("iron")) w.push({k:"ev",x:"The iron she was born with runs low around 6 months, so food needs to start supplying it.",s:["DGA","AAP6","CDCIRON"]});
+ if(t.includes("zinc")) w.push({k:"ev",x:"Zinc is the other one to get from food now. Meat, beans and fortified cereals are the main sources.",s:["DGA"]});
+ if(t.includes("peanut")) w.push({k:"ev",x:"In a big trial of high-risk babies, eating peanut regularly cut peanut allergy a lot. Her own risk level decides the timing, so ask your pediatrician.",s:["LEAP","NIAID","DGA"]});
+ if(t.includes("egg")) w.push({k:"ev",x:"Studies on early egg are mixed. A trial in babies with eczema looked promising but stopped early, and a bigger general trial didn't show a clear benefit overall.",s:["EGG","EAT","DGA"]});
+ if((t.includes("treenut")||t.includes("soy"))) w.push({k:"ev",x:"Guidelines say these can start alongside other foods. They found no sign that waiting prevents allergy.",s:["DGA"]});
+ if(t.includes("shellfish")) w.push({k:"app",x:"If shellfish allergy runs in a family, the Settings switch keeps shellfish in an ask-first list and the app never suggests it. Guidelines say allergens can usually start alongside other foods, but family history is a question for a pediatrician or allergist.",s:["DGA","APP"]});
+ if(t.includes("veg")||t.includes("bitter")||t.includes("fruit")) w.push({k:"ev",x:"Babies often need many tries to accept a new food. Studies of tasting a food daily ran 8 to 10 days or more, so one no isn't final.",s:["EXPO","VARIETY"]});
+ if(t.includes("bitter")) w.push({k:"ev",x:"Bitter greens often get a frown at first, and that's expected. The flavor studies in babies are small, so take them as hints.",s:["EXPO","FLAVOR"]});
+ if(f.color) w.push({k:"app",x:"Colour group: "+f.color+". We track colour as an easy way to spot variety. It's this app's own idea, not a research finding.",s:["APP"]});
+ return w;
+}
+function prepFlags(f){return f.prep?{text:f.prep,s:[f.prepSrc]}:null}
+
+/* ============ STATE & STORAGE ============ */
+const KEY="firstbites.v1";
+let mem=null; let storageOK=true;
+function defaultBirth(){const d=new Date();d.setMonth(d.getMonth()-6);return d.toISOString().slice(0,10)}
+function blank(){return {profile:{name:"",birth:defaultBirth(),shellfishFamily:false},entries:[],experiments:[],feedback:[]}}
+function load(){
+ try{const raw=localStorage.getItem(KEY);return raw?Object.assign(blank(),JSON.parse(raw)):blank()}
+ catch(e){storageOK=false;return mem||blank()}
+}
+let S=load();
+initLegacy();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOK=false;mem=S;render()}}
+/* photos in IndexedDB */
+let idb=null;
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open("firstbites-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>{idb=r.result;res(idb)};r.onerror=()=>res(null)}catch(e){res(null)}})}
+function putPhoto(id,data){return new Promise(res=>{if(!idb)return res(false);const tx=idb.transaction("p","readwrite");tx.objectStore("p").put(data,id);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)})}
+function getPhoto(id){return new Promise(res=>{if(!idb)return res(null);const r=idb.transaction("p").objectStore("p").get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
+function delPhoto(id){if(!idb)return;idb.transaction("p","readwrite").objectStore("p").delete(id)}
+function compress(file){return new Promise(res=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=800,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.7))};img.onerror=()=>res(null);img.src=u})}
+
+/* ============ SHARED SYNC (falls back to this device if unavailable) ============ */
+let DB=null,syncState="local",legacy=[],legacyDismissed=false,cwWarned=false,syncTimer=null;
+const LEGACY="firstbites.legacy";
+const clean=o=>JSON.parse(JSON.stringify(o));
+function initLegacy(){try{const raw=localStorage.getItem(LEGACY);if(raw)legacy=JSON.parse(raw);else if(!S.migrated&&S.entries.length){legacy=S.entries.slice();localStorage.setItem(LEGACY,JSON.stringify(legacy))}}catch(e){}}
+function pendingLegacy(){return legacy.filter(e=>!S.entries.some(x=>x.id===e.id))}
+async function cw(fn){if(!DB)return true;try{await fn();return true}catch(err){if(!cwWarned){cwWarned=true;notify("Couldn't save to the shared journal ("+((err&&err.code)||"error")+"). If you were invited as a Viewer, ask for Contributor access. Your change is only on this device for now.")}return false}}
+const cloudEntry=e=>cw(()=>DB.collection("entries").doc(e.id).set(clean(e)));
+async function addLegacy(){const p=pendingLegacy();for(const e of p)await cloudEntry(e);S.migrated=true;legacy=[];try{localStorage.removeItem(LEGACY)}catch(e){}save();render()}
+async function initSync(){
+ let db=null;
+ try{db=(window.claude&&window.claude.use)?await window.claude.use("db"):null}catch(e){}
+ if(!db)return;
+ DB=db;syncState="connecting";render();
+ syncTimer=setTimeout(()=>{if(syncState==="connecting"){syncState="slow";render()}},10000);
+ const fail=()=>{DB=null;syncState="local";render()};
+ try{
+  DB.collection("entries").onSnapshot(snap=>{
+   if(snap.metadata.fromCache&&snap.size===0)return;
+   S.entries=snap.docs.map(d=>({...d.data()}));
+   if(!snap.metadata.fromCache){clearTimeout(syncTimer);syncState="synced";if(!S.migrated&&!pendingLegacy().length){S.migrated=true;try{localStorage.removeItem(LEGACY)}catch(e){}}}
+   save();render();
+  },fail);
+  DB.collection("experiments").onSnapshot(snap=>{if(snap.metadata.fromCache&&snap.size===0)return;S.experiments=snap.docs.map(d=>({...d.data()}));save();render()},fail);
+  DB.doc("profile/main").onSnapshot(snap=>{if(snap.exists){S.profile=Object.assign(blank().profile,snap.data());save();render()}},fail);
+ }catch(e){fail()}
+}
+function syncBanner(){
+ if(syncState!=="synced"||S.migrated||legacyDismissed)return "";const n=pendingLegacy().length;if(!n)return "";
+ return `<div class="banner"><b>${n} entr${n===1?"y":"ies"} on this device aren't in the shared journal yet.</b> Add them so everyone sees them.<div class="row" style="margin-top:8px"><button class="btn sm" data-act="addlegacy">Add them</button><button class="btn alt sm" data-act="skiplegacy">Not now</button></div></div>`}
+
+/* ============ HELPERS ============ */
+function dlgShow(msg,buttons){return new Promise(res=>{$("#dlgmsg").textContent=msg;const b=$("#dlgbtns");b.innerHTML="";buttons.forEach(([label,val,cls])=>{const x=document.createElement("button");x.className="btn "+(cls||"");x.textContent=label;x.onclick=()=>{$("#dlg").classList.remove("open");res(val)};b.appendChild(x)});$("#dlg").classList.add("open")})}
+function notify(m){return dlgShow(m,[["OK",true]])}
+function ask(m,danger){return dlgShow(m,[["Cancel",false,"alt"],["Yes",true,danger?"danger":""]])}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const ACC={enjoyed:{e:"😍",l:"Enjoyed",n:3},okay:{e:"🙂",l:"Okay",n:2},meh:{e:"😐",l:"Not interested",n:1},spat:{e:"😝",l:"Spat out",n:0}};
+const SERVED=["Puree","Mashed","Soft finger food","Roasted","Steamed","Raw or grated","Mixed with a familiar food","Other"];
+function foodKey(e){return e.foodId||("c:"+e.name.trim().toLowerCase())}
+function foodOf(key){if(FOOD[key])return FOOD[key];const n=S.entries.find(e=>foodKey(e)===key);return {id:key,name:n?n.name:key,emoji:"🍽️",color:null,kind:"Custom",tags:[],prep:""}}
+function ageText(){const b=new Date(S.profile.birth+"T00:00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return (S.profile.name?esc(S.profile.name)+", ":"")+Math.max(m,0)+" months old"}
+function fmt(d){return new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+function daysAgo(d){return Math.round((new Date(today()+"T00:00:00")-new Date(d+"T00:00:00"))/864e5)}
+function byFood(){const m={};S.entries.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.ts-b.ts).forEach(e=>{(m[foodKey(e)]??=[]).push(e)});return m}
+function settled(list){const l=list.slice(-3);return l.length>=3&&l.every(e=>ACC[e.acc].n>=2)}
+function srcLinks(ids){return ids.map(i=>`<sup><a href="#sources" data-src="${i}">[${i}]</a></sup>`).join("")}
+function dotsHTML(list,min=10){let h="";list.forEach(e=>h+=`<span class="dot l${ACC[e.acc].n}" title="${fmt(e.date)}: ${ACC[e.acc].l}"></span>`);for(let i=list.length;i<min;i++)h+=`<span class="dot empty"></span>`;return `<div class="dots">${h}</div>`}
+function chips(f){let h="";if(f.tags.includes("iron"))h+=`<span class="chip iron">iron</span> `;if(f.tags.includes("zinc"))h+=`<span class="chip">zinc</span> `;
+ if(f.tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t)))h+=`<span class="chip allergen">allergen</span> `;
+ if(isAskFirst(f))h+=`<span class="chip ask">ask pediatrician first</span> `;
+ if(f.tags.includes("choke"))h+=`<span class="chip choke">prep matters</span> `;return h}
+function isAskFirst(f){return f.tags.includes("shellfish")&&S.profile.shellfishFamily}
+
+/* ============ VIEWS ============ */
+let slideDir="";
+const TABS=[["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","💡 Ideas"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
+let tab=(location.hash||"#tried").slice(1);if(!TABS.some(t=>t[0]===tab))tab="tried";
+function render(){
+ $("#agebit").innerHTML=ageText();
+ $("#syncpill").textContent={local:"👀 review copy",connecting:"☁️ connecting…",slow:"☁️ can't reach shared journal yet",synced:"☁️ synced"}[syncState];
+ $("#nav").innerHTML=TABS.map(t=>`<button class="${t[0]===tab?"on":""}" data-tab="${t[0]}">${t[1]}</button>`).join("");
+ {const on=$("#nav .on");if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"})}
+ const n=Object.keys(byFood()).length;
+ const ms=[5,10,20,30,50,75,100].filter(x=>n>=x).pop();
+ $("#milestone").innerHTML=ms?`<div class="milestone">🎉 ${n} different foods tried so far. Look at you go!</div>`:"";
+ const v={tried:viewTried,trying:viewTrying,ideas:viewIdeas,map:viewMap,allergens:viewAllergens,lab:viewLab,sources:viewSources}[tab]();
+ $("#view").innerHTML=syncBanner()+(storageOK?"":`<div class="banner">Browser storage isn't available here, so entries only last until you close this page. Use Export in Settings, or open the file directly from your computer.</div>`)+v;
+ if(slideDir){const v=$("#view");v.className="";void v.offsetWidth;v.className="slide-"+slideDir;slideDir=""}
+ if(tab==="sources"&&window.__goSrc){const el=document.getElementById("src-"+window.__goSrc);if(el){el.scrollIntoView({block:"center"});el.open=true}window.__goSrc=null}
+}
+function viewTried(){
+ const m=byFood();
+ const hello=REVIEW?`<div class="banner" style="border-color:var(--sky);background:#eef7fd"><b>Hi! This is a review copy.</b> Look around every tab. Tap <b>💬</b> on any food, or the <b>💬 Feedback</b> button, to jot a note. Then tap <b>Copy notes</b> and paste them into a message back to the sender. Nothing leaves this device.</div>`:"";
+const keys=Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date));
+ if(!keys.length){return hello+`<div class="empty">Nothing logged yet. Tap <b>🍴 Log a bite</b>, or add a few examples.<br><br><button class="btn" data-act="quickstart">Add a few example entries (pumpkin, squash, peas, banana, blueberry, apple)</button><div class="sub" style="margin-top:6px">This adds examples with today's date so you can see how the tabs fill in. You can edit or delete any entry.</div></div>`}
+ const rb=rainbowHTML(m);
+ return hello+rb+`<div class="grid">`+keys.map(k=>{const f=foodOf(k),l=m[k],last=l.at(-1);
+  return `<div class="card"><div class="row spread"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3><span title="${ACC[last.acc].l}" style="font-size:22px">${ACC[last.acc].e}</span></div>
+  <div class="sub">${l.length} ${l.length===1?"time":"times"} &middot; last ${fmt(last.date)}${last.served?" &middot; "+esc(last.served):""}</div>${chips(f)}
+  <div class="row" style="margin-top:8px"><button class="btn alt sm" data-act="detail" data-k="${esc(k)}">Details &amp; why</button><button class="btn sm" data-act="log" data-k="${esc(k)}">Log again</button></div></div>`}).join("")+`</div>`;
+}
+function rainbowHTML(m){
+ const cnt={};Object.keys(m).forEach(k=>{const c=foodOf(k).color;if(c)cnt[c]=(cnt[c]||0)+1});
+ const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1;
+ return `<div class="card"><div class="row spread"><b>🌈 Colour variety</b><span class="sub">an organizing idea in this app, not a study claim ${srcLinks(["APP"])}</span></div><div class="rainbow">${Object.keys(COLORS).map(c=>cnt[c]?`<div style="flex:${cnt[c]};background:${COLORS[c]}"></div>`:"").join("")}</div>
+ <div class="sub">${Object.keys(COLORS).map(c=>`<span class="swatch" style="background:${COLORS[c]}"></span>${c} ${cnt[c]||0}`).join(" &nbsp; ")}</div></div>`;
+}
+const BANDS=[
+ {id:1,label:"6\u20138 months",tag:"Getting started",
+  tex:"Smooth purees moving toward mashed foods.",
+  ms:[
+   ["About 6 months","Signs she may be ready for solids: sits with support and good head control, brings hands and objects to her mouth, and shows interest in food. About 6 months is typical, and before 4 months is not recommended.",["AAPSTART","CDCSOLID"]],
+   ["About 6 months","A small cup can be offered around when solids start. Water is limited to about 1 cup (8 oz) a day, and no juice before 12 months.",["AAPSTART"]],
+   ["6\u201312 months","Textures usually move from purees to mashed foods, then lumpy, ground or finely chopped foods between about 8 and 12 months.",["ILLINOIS"]],
+   ["6\u20139 months","The thumb-and-finger (pincer) grasp appears around 6\u20138 months in one source and nearer 9 in another. Sources differ, so watch her, not the calendar.",["ILLINOIS","AZDHS"]]],
+  groups:[
+   ["Iron & zinc foods","Iron-rich foods are an emphasis from about 6 months.",["DGA","AAP6","CDCIRON"],f=>(f.tags.includes("iron")||f.tags.includes("zinc"))],
+   ["Vegetables & fruits to get familiar with","Repeated, no-pressure exposure raises acceptance, so a refusal is not a verdict.",["EXPO"],f=>(f.tags.includes("veg")||f.tags.includes("fruit"))&&!f.tags.includes("choke")],
+   ["Allergens to plan with your pediatrician","Can be introduced alongside other foods. Timing depends on her risk level.",["DGA","NIAID"],f=>f.tags.some(t=>["peanut","egg","treenut","soy"].includes(t))]]},
+ {id:2,label:"9\u201311 months",tag:"Lumps and finger foods",
+  tex:"Soft, lumpy or finely chopped foods, plus soft finger foods.",
+  ms:[
+   ["By about 9\u201310 months","Lumpy textures are in the mix. In one UK study, feeding difficulties at 15 months were more likely when lumps came at or after 10 months. Association only, and other guidance puts lumps earlier or a little later.",["LUMPY"]],
+   ["Along the way","Gagging, spitting out lumps and refusing them is a normal part of learning. Gagging is not the same as choking.",["QLD"]],
+   ["About 9 months","Practising with an open cup (no lid) can start.",["CDCUTENSIL"]],
+   ["10\u201312 months","Starts using a spoon by herself, messily.",["CDCUTENSIL"]]],
+  groups:[
+   ["Foods that now need careful prep","Berries, grapes, melon, cherry tomatoes and corn are choking hazards when whole. Mash or cut smaller.",["CHOKE"],f=>f.tags.includes("choke")&&(f.tags.includes("veg")||f.tags.includes("fruit"))],
+   ["Keep iron & zinc going","Still a priority as milk or formula supplies less of her iron.",["DGA","CDCIRON"],f=>(f.tags.includes("iron")||f.tags.includes("zinc"))]]},
+ {id:3,label:"12\u201324 months",tag:"Joining the family table",
+  tex:"Most family foods, cut to a safe size.",
+  ms:[
+   ["About 12 months","Usually feeds herself easily with her fingers and can hold a cup with two hands.",["CDCUTENSIL"]],
+   ["At 12 months","Pasteurized whole cow's milk (or a fortified alternative) can start. No honey and no juice before 12 months.",["CDCGOOD","AVOID"]],
+   ["12\u201324 months","Milk is often kept to about 16 oz a day so there's room for iron-rich foods.",["KIDS12"]],
+   ["By about 24 months","Can eat most of the same foods as the family. No added sugars.",["CDCGOOD"]]],
+  groups:[
+   ["Family-meal foods to keep widening","Eating together and sharing family foods is the app's focus. The sources describe the goal and not a schedule.",["CDCGOOD"],f=>f.kind!=="Allergen"],
+   ["Iron-rich foods","Iron-rich foods matter once formula stops.",["KIDS12"],f=>f.tags.includes("iron")]]}];
+function ageMonths(){const b=new Date(S.profile.birth+"T00:00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return Math.max(m,0)}
+function viewMap(){
+ const cur=ageMonths()<9?1:ageMonths()<12?2:3;const m=byFood();
+ const intro=`<div class="card"><h3>🗺️ The map</h3><div class="why">These are <b>typical ranges, not deadlines</b>. Babies vary a lot. The sources don't give a strict food order by age. What changes is <i>texture</i>, <i>self-feeding</i> and <i>drinks</i>, while iron, zinc and variety stay the focus. Each stage lists milestones, then foods grouped by what the evidence supports. Tap a food to log it.</div></div>`;
+ return intro+BANDS.map(b=>{
+  const ms=b.ms.map(x=>`<div class="ms"><div class="when">${esc(x[0])}</div><div class="what">${esc(x[1])}${srcLinks(x[2])}</div></div>`).join("");
+  const gr=b.groups.map(g=>{
+   const list=FOODS.filter(f=>g[3](f)&&!isAskFirst(f));
+   if(!list.length)return "";
+   return `<h3 style="margin-top:14px">${esc(g[0])}</h3><div class="sub">${esc(g[1])}${srcLinks(g[2])}</div><div class="foodrow">${list.map(f=>{const d=!!m[f.id];return `<button class="fchip ${d?"done":""}" data-act="log" data-k="${esc(f.id)}">${d?"\u2705":f.emoji} ${esc(f.name)}</button>`}).join("")}</div>`}).join("");
+  return `<details class="card" ${b.id===cur?"open":""}><summary style="font-size:18px;color:var(--ink)">${b.id===cur?"📍 ":""}<b>${b.label}</b> <span class="sub">&middot; ${esc(b.tag)}${b.id===cur?" &middot; where she is now":""}</span></summary>
+  <div class="why" style="margin-top:8px"><b>Texture:</b> ${esc(b.tex)}</div>${ms}${gr}</details>`}).join("")
+  +`<div class="banner">If you have any worries about her feeding, such as persistent gagging, no interest in solids, or weight concerns, that's a pediatrician or feeding-therapist conversation. Not medical advice. When the family-history switch in Settings is on, shellfish is left out of every list.</div>`;
+}
+function viewTrying(){
+ const m=byFood();const keys=Object.keys(m).filter(k=>!settled(m[k])).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date));
+ const intro=`<div class="card"><b>Trying</b> means foods she's met that haven't settled yet. A food settles after three tries in a row that were Enjoyed or Okay. The dots fill toward 10 as a reference, not a goal ${srcLinks(["EXPO"])}. In studies babies often needed 8 to 10 tries or more, but some need fewer and some never come around.</div>`;
+ if(!keys.length)return intro+`<div class="empty">Nothing in rotation yet. Foods land here after you log them.</div>`;
+ return intro+`<div class="grid">`+keys.map(k=>{const f=foodOf(k),l=m[k],last=l.at(-1);const d=daysAgo(last.date);
+  return `<div class="card"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3>${dotsHTML(l)}
+  <div class="sub">${l.length} exposure${l.length===1?"":"s"} so far &middot; last offered ${d===0?"today":d+" day"+(d===1?"":"s")+" ago"}</div>
+  <div class="row" style="margin-top:8px"><button class="btn sm" data-act="log" data-k="${esc(k)}">Offer again</button><button class="btn alt sm" data-act="detail" data-k="${esc(k)}">Details</button></div></div>`}).join("")+`</div>`;
+}
+function viewIdeas(){
+ const m=byFood();const tried=new Set(Object.keys(m));
+ const cand=FOODS.filter(f=>!tried.has(f.id));
+ const lowColors=Object.keys(COLORS).sort((a,b)=>count(a)-count(b));
+ function count(c){return Object.keys(m).filter(k=>foodOf(k).color===c).length}
+ const iron=cand.filter(f=>(f.tags.includes("iron")||f.tags.includes("zinc"))&&!isAskFirst(f));
+ const allerg=cand.filter(f=>f.tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t))&&!isAskFirst(f));
+ const ask=cand.filter(isAskFirst);
+ const used=new Set([...iron,...allerg,...ask].map(f=>f.id));
+ const variety=cand.filter(f=>!used.has(f.id)).sort((a,b)=>lowColors.indexOf(a.color)-lowColors.indexOf(b.color));
+ const sec=(t,sub,list)=>list.length?`<h2>${t}</h2><div class="sub">${sub}</div><div class="grid">${list.map(ideaCard).join("")}</div>`:"";
+ return `<div class="banner"><b>Safety basics.</b> No honey and no juice before 12 months, and cow's milk waits until 12 months as a drink ${srcLinks(["AVOID"])}. Cut food small or mash it to lower the choking risk ${srcLinks(["CHOKE"])}. This list doesn't cover every allergen, so ask your pediatrician about milk, wheat, sesame and fish too. Not medical advice.</div>`
+  +sec("Iron &amp; zinc","Worth putting first from about 6 months "+srcLinks(["DGA","AAP6","CDCIRON"]),iron)
+  +sec("Allergens to plan","Fine to start alongside other foods. Ask your pediatrician about her risk level "+srcLinks(["DGA","NIAID"]),allerg)
+  +sec("Widen the rainbow","Ordered to favour the colours you've tried least (the app's own idea) "+srcLinks(["APP"]),variety)
+  +sec("Ask first","Talk to your pediatrician or allergist before offering these.",ask);
+}
+function ideaCard(f){
+ const w=whyFor(f);const pf=prepFlags(f);
+ return `<div class="card"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3>${chips(f)}
+ <div class="why">${esc(f.lead)}</div>
+ ${f.tip?`<div class="why"><b>Try it:</b> ${esc(f.tip)}</div>`:""}
+ ${pf?`<div class="why"><b>Prep:</b> ${esc(pf.text)}${srcLinks(pf.s)}</div>`:""}
+ <details><summary>Why this one</summary>${w.map(x=>`<div class="why">${x.k==="app"?'<span class="ev app">App rule</span> ':""}${esc(x.x)}${srcLinks(x.s)}</div>`).join("")}
+ <div class="sub">Tap a [source] to see what it found and where it falls short.</div></details>
+ <div class="row" style="margin-top:8px"><button class="btn sm" data-act="log" data-k="${esc(f.id)}">Log it</button>${REVIEW?`<button class="btn alt sm" data-act="fb" data-ctx="${esc(f.name)}">💬</button>`:""}</div></div>`;
+}
+function viewAllergens(){
+ const m=byFood();
+ const rows=ALLERGENS.map(([tag,name])=>{
+  const ent=S.entries.filter(e=>FOOD[e.foodId]&&FOOD[e.foodId].tags.includes(tag)).sort((a,b)=>a.date.localeCompare(b.date));
+  const last=ent.at(-1);const unusual=ent.filter(e=>e.unusual).length;
+  const ask=tag==="shellfish"&&S.profile.shellfishFamily;
+  return `<tr><td><b>${name}</b>${ask?` <span class="chip ask">ask first</span>`:""}</td><td>${ent.length?ent.length+" offered":"not yet"}</td><td>${last?fmt(last.date)+" ("+daysAgo(last.date)+"d ago)":"&ndash;"}</td><td>${unusual?`<span style="color:var(--accent)">${unusual} noted</span>`:"&ndash;"}</td></tr>`}).join("");
+ return `<div class="card"><h3>Allergen tracker</h3><div class="sub">Records when each common allergen was last offered. It does not tell you when to offer or how much. That depends on her risk level, so ask your pediatrician.</div>
+ <table><tr><th>Allergen</th><th>Times</th><th>Last offered</th><th>Unusual</th></tr>${rows}</table></div>
+ <div class="card"><b>What the evidence says (briefly)</b>
+ <div class="why">Guidelines say allergenic foods like peanuts, tree nuts, egg, soy and shellfish can be introduced alongside other complementary foods; no evidence was found that delaying prevents allergy ${srcLinks(["DGA"])}.</div>
+ <div class="why">Peanut: in a trial of <i>high-risk</i> infants, regular peanut consumption cut peanut allergy substantially. NIAID guidance varies by risk level ${srcLinks(["LEAP","NIAID"])}.</div>
+ <div class="why">Egg: trials are mixed ${srcLinks(["EGG","EAT"])}.</div>
+ <div class="banner">If shellfish allergy runs in a family, this is a good question for your pediatrician or an allergist, including how to introduce it and whether testing makes sense. If she ever shows hives, swelling, repeated vomiting or trouble breathing after a food, seek medical care.</div></div>`;
+}
+function viewLab(){
+ const m=byFood();
+ const mean=l=>l.length?(l.reduce((a,e)=>a+ACC[e.acc].n,0)/l.length):null;
+ const foods=Object.keys(m);
+ const planner=`<div class="card"><h3>Plan a tiny experiment</h3><div class="sub">Same food, two ways of serving it. This is one baby, so it's a way to notice patterns. It isn't proof. Mood, hunger, teething and time of day all matter, and the results will be noisy.</div>
+ <div class="row" style="margin-top:8px"><select id="xf" style="flex:2">${(foods.length?foods:[]).map(k=>`<option value="${esc(k)}">${esc(foodOf(k).name)}</option>`).join("")||"<option value=''>(log a food first)</option>"}</select>
+ <select id="xa">${SERVED.map(s=>`<option>${s}</option>`).join("")}</select> <span>vs</span> <select id="xb">${SERVED.map((s,i)=>`<option ${i===1?"selected":""}>${s}</option>`).join("")}</select>
+ <button class="btn sm" data-act="mkexp">Start</button></div></div>`;
+ const exps=S.experiments.map(x=>{
+  const l=(m[x.k]||[]).filter(e=>e.date>=x.start);
+  const A=l.filter(e=>e.served===x.a),B=l.filter(e=>e.served===x.b);
+  const enough=A.length>=3&&B.length>=3;
+  const row=(n,arr)=>`<tr><td>${esc(n)}</td><td>${arr.length}</td><td>${arr.length?mean(arr).toFixed(1)+" / 3":"&ndash;"}</td><td>${arr.map(e=>ACC[e.acc].e).join(" ")}</td></tr>`;
+  return `<div class="card"><div class="row spread"><b><span class="em">${foodOf(x.k).emoji}</span>${esc(foodOf(x.k).name)}: ${esc(x.a)} vs ${esc(x.b)}</b><button class="btn alt sm" data-act="delexp" data-id="${x.id}">Remove</button></div>
+  <div class="sub">since ${fmt(x.start)} &middot; log each try with "how served" set to one of these</div>
+  <table><tr><th>Served</th><th>n</th><th>Avg acceptance</th><th>Tries</th></tr>${row(x.a,A)}${row(x.b,B)}</table>
+  <div class="banner" style="border-color:${enough?"var(--gold)":"var(--muted)"}">${enough?"Enough tries to look at a pattern, but with n="+(A.length+B.length)+" from one baby it's still just a pattern, and any difference could be chance.":"Not enough yet. Aim for at least 3 tries of each, alternating the order, before reading anything into it."}</div></div>`}).join("");
+ return planner+(exps||`<div class="empty">No experiments yet.</div>`);
+}
+function viewSources(){
+ const used={};FOODS.forEach(f=>whyFor(f).forEach(w=>w.s.forEach(s=>{(used[s]??=new Set).add(f.name)})));
+ return `<div class="card"><b>Every claim in this app points to a source here.</b> Items marked <span class="ev app">App rule</span> are design choices, not findings. Sources were looked up while building this app. The summaries are short, and the original documents are the thing to trust. If something looks wrong, tell us and we'll fix or remove it.</div>`
+ +Object.entries(SOURCES).map(([id,s])=>`<details class="card" id="src-${id}"><summary><span class="ev ${s.ev}">${EVLABEL[s.ev]}</span> <b>[${id}]</b> ${esc(s.title)}</summary>
+  <div class="why"><b>What it found:</b> ${esc(s.finding)}</div><div class="why"><b>Caveats:</b> ${esc(s.caveat)}</div>
+  ${s.url?`<div class="why"><a href="${esc(s.url)}" target="_blank" rel="noopener">Open the source &rarr;</a></div>`:""}
+  ${used[id]?`<div class="sub">Used on: ${[...used[id]].slice(0,10).map(esc).join(", ")}${used[id].size>10?" &hellip;":""}</div>`:""}</details>`).join("");
+}
+
+/* ============ MODALS ============ */
+function openModal(h){$("#sheet").innerHTML=h;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+function logForm(prefKey,editId){
+ const e=editId?S.entries.find(x=>x.id===editId):null;
+ const f=prefKey?foodOf(prefKey):null;
+ const name=e?e.name:(f?f.name:"");
+ openModal(`<h3>${e?"Edit entry":"🍴 Log a bite"}</h3>
+ <label>Food</label><input type="text" id="lf" list="fl" value="${esc(name)}" placeholder="Start typing, or enter your own"><datalist id="fl">${FOODS.map(x=>`<option value="${esc(x.name)}">`).join("")}</datalist>
+ <div id="foodnote"></div>
+ <label>Date</label><input type="date" id="ld" value="${e?e.date:today()}">
+ <label>How did it go?</label><div class="acc">${Object.entries(ACC).map(([k,a])=>`<label><input type="radio" name="acc" value="${k}" ${(e?e.acc:"okay")===k?"checked":""}><span>${a.e}<br>${a.l}</span></label>`).join("")}</div>
+ <label>How was it served?</label><select id="ls"><option value="">(not specified)</option>${SERVED.map(s=>`<option ${e&&e.served===s?"selected":""}>${s}</option>`).join("")}</select>
+ <label>Note (optional)</label><textarea id="ln" rows="2">${e?esc(e.note||""):""}</textarea>
+ <div id="unusualbox"></div>
+ <label>Photo (optional)</label><input type="file" id="lp" accept="image/*">
+ <div class="row spread" style="margin-top:14px"><div>${e?`<button class="btn danger sm" data-act="delentry" data-id="${e.id}">Delete</button>`:""}</div><div class="row"><button class="btn alt" data-act="close">Cancel</button><button class="btn" data-act="saveentry" data-id="${e?e.id:""}">Save</button></div></div>`);
+ const upd=()=>{const v=$("#lf").value.trim().toLowerCase();const hit=FOODS.find(x=>x.name.toLowerCase()===v);
+  let h="";if(hit){h+=chips(hit);if(hit.prep)h+=`<div class="banner">${esc(hit.prep)} ${srcLinks([hit.prepSrc])}</div>`}
+  if(hit&&isAskFirst(hit))h=`<div class="banner"><b>Ask first.</b> The family-history setting is on, so please talk with your pediatrician or allergist before offering this.</div>`+h;
+  $("#foodnote").innerHTML=h;
+  const al=hit&&hit.tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t));
+  $("#unusualbox").innerHTML=al?`<label style="color:var(--ink)"><input type="checkbox" id="lu" ${e&&e.unusual?"checked":""}> I noticed something unusual afterward (describe it in the note)</label><div class="sub">If she has hives, swelling, repeated vomiting or trouble breathing, seek medical care now.</div>`:"";
+ };
+ $("#lf").addEventListener("input",upd);upd();
+}
+async function saveEntry(id){
+ const name=$("#lf").value.trim();if(!name){notify("Please enter a food.");return}
+ const hit=FOODS.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ const acc=(document.querySelector("input[name=acc]:checked")||{}).value||"okay";
+ const rec={name:hit?hit.name:name,foodId:hit?hit.id:null,date:$("#ld").value||today(),acc,served:$("#ls").value,note:$("#ln").value.trim(),unusual:!!($("#lu")&&$("#lu").checked)};
+ let e=id?S.entries.find(x=>x.id===id):null;
+ if(e)Object.assign(e,rec);else{e=Object.assign({id:uid(),ts:Date.now()},rec);S.entries.push(e)}
+ const file=$("#lp").files[0];if(file){const d=await compress(file);if(d){await putPhoto(e.id,d);e.photo=true}}
+ save();closeModal();render();
+ await cloudEntry(e);
+}
+async function detail(k){
+ const f=foodOf(k);const l=(byFood()[k]||[]).slice().reverse();const w=whyFor(f);const pf=prepFlags(f);
+ const photos={};for(const e of l){if(e.photo)photos[e.id]=await getPhoto(e.id)}
+ openModal(`<div class="row spread"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3><button class="btn alt sm" data-act="close">Close</button></div>${chips(f)}
+ ${w.length?`<h2 style="font-size:17px">Why try it</h2>`+w.map(x=>`<div class="why">${x.k==="app"?'<span class="ev app">App rule</span> ':""}${esc(x.x)}${srcLinks(x.s)}</div>`).join(""):""}
+ ${pf?`<div class="banner"><b>Prep:</b> ${esc(pf.text)} ${srcLinks(pf.s)}</div>`:""}
+ <h2 style="font-size:17px">History</h2>${l.map(e=>`<div class="card"><div class="row spread"><span>${ACC[e.acc].e} <b>${fmt(e.date)}</b> &middot; ${ACC[e.acc].l}${e.served?" &middot; "+esc(e.served):""}</span><button class="btn alt sm" data-act="edit" data-id="${e.id}">Edit</button></div>${e.note?`<div class="sub">${esc(e.note)}</div>`:""}${e.unusual?`<div class="sub" style="color:var(--accent)">Unusual reaction noted</div>`:""}${photos[e.id]?`<img class="ph" src="${photos[e.id]}" alt="">`:""}</div>`).join("")||'<div class="empty">No entries yet.</div>'}`);
+}
+function settings(){
+ openModal(`<h3>Settings</h3>
+ <label>Her name (optional, shown in the header)</label><input type="text" id="sn" value="${esc(S.profile.name)}">
+ <label>Birth date</label><input type="date" id="sb" value="${S.profile.birth}">
+ <label style="color:var(--ink)"><input type="checkbox" id="sf" ${S.profile.shellfishFamily?"checked":""}> Shellfish allergy in the family (mark shellfish ask-first)</label>
+ <h3 style="margin-top:16px">Your data</h3><div class="sub">${DB?"Entries are shared with everyone who has access to this page. Photos stay on the device that took them.":"Saved only in this browser."} Copy a backup to keep it safe or move it to another device (photos included). If your browser clears site data, an un-backed-up log is lost.</div>
+ <div class="row" style="margin-top:6px"><button class="btn alt sm" data-act="data">Back up / restore</button><button class="btn danger sm" data-act="wipe">Delete everything</button></div>
+ <div class="row spread" style="margin-top:14px"><span></span><div class="row"><button class="btn alt" data-act="close">Cancel</button><button class="btn" data-act="savesettings">Save</button></div></div>`);
+}
+async function dataModal(){
+ const photos={};for(const e of S.entries)if(e.photo){const p=await getPhoto(e.id);if(p)photos[e.id]=p}
+ const withP=JSON.stringify({...S,photos});const noP=JSON.stringify(S);
+ openModal(`<h3>Back up / restore</h3>
+ <label>Your backup</label><textarea class="big" id="bk" readonly></textarea>
+ <label style="color:var(--ink)"><input type="checkbox" id="bkp" checked> include photos (larger)</label>
+ <div class="row" style="margin-top:6px"><button class="btn sm" data-act="copybk">Copy backup</button><span class="sub" id="bkmsg"></span></div>
+ <div class="sub">Paste it into a note or message to yourself to keep it.</div>
+ <h3 style="margin-top:18px">Restore</h3>
+ <label>Paste a backup here, or choose a file</label><textarea class="big" id="rs" placeholder="Paste a backup here"></textarea>
+ <div class="row" style="margin-top:6px"><input type="file" id="imp" accept="application/json,.json"><button class="btn sm" data-act="restore">Restore</button></div>
+ <div class="sub">Restoring replaces what is currently saved here.</div>
+ <div class="row spread" style="margin-top:14px"><span></span><button class="btn alt" data-act="close">Close</button></div>`);
+ const fill=()=>{$("#bk").value=$("#bkp").checked?withP:noP};fill();$("#bkp").onchange=fill;
+ $("#imp").addEventListener("change",async ev=>{const f=ev.target.files[0];if(f)$("#rs").value=await f.text()});
+}
+async function doRestore(){
+ try{const j=JSON.parse($("#rs").value);if(!Array.isArray(j.entries))throw 0;
+  if(!await ask(DB?"Add this backup's entries to the shared journal? Existing entries stay.":"Replace everything currently saved with this backup?",true))return;
+  const photos=j.photos||{};delete j.photos;const bk=Object.assign(blank(),j);if(DB){bk.entries=[...S.entries.filter(e=>!bk.entries.some(b=>b.id===e.id)),...bk.entries]}S=bk;for(const [id,d] of Object.entries(photos))await putPhoto(id,d);save();closeModal();render();if(DB){for(const e of S.entries)await cloudEntry(e);for(const x of S.experiments)await cw(()=>DB.collection("experiments").doc(x.id).set(clean(x)))}notify("Restored "+S.entries.length+" entries.")
+ }catch(e){notify("That doesn't look like a First Bites backup.")}
+}
+
+
+/* ============ FEEDBACK (review copy) ============ */
+function fbText(){const l=S.feedback||[];return l.length?"First Bites feedback\n\n"+l.map(x=>"- ["+x.ctx+"] "+x.text).join("\n"):""}
+function fbModal(ctx){
+ const l=S.feedback||[];
+ openModal(`<div class="row spread"><h3>💬 Feedback</h3><button class="btn alt sm" data-act="close">Close</button></div>
+ <label>About (a food, a tab, or "General")</label><input type="text" id="fbctx" value="${esc(ctx||"General")}">
+ <label>Your note</label><textarea id="fbtext" rows="3" placeholder="What's confusing, wrong, missing, or great?"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn sm" data-act="fbadd">Add note</button></div>
+ <h3 style="margin-top:16px">Your notes (${l.length})</h3>
+ ${l.map(x=>`<div class="card" style="margin:6px 0"><div class="row spread"><b>${esc(x.ctx)}</b><button class="btn alt sm" data-act="fbdel" data-id="${x.id}">Delete</button></div><div class="why">${esc(x.text)}</div></div>`).join("")||'<div class="empty">No notes yet.</div>'}
+ ${l.length?`<label>Ready to send</label><textarea class="big" id="fball" readonly>${esc(fbText())}</textarea><div class="row" style="margin-top:6px"><button class="btn sm" data-act="fbcopy">Copy notes</button><span class="sub" id="fbmsg"></span></div>`:""}`);
+}
+/* ============ EVENTS ============ */
+document.addEventListener("click",async ev=>{
+ const sl=ev.target.closest("[data-src]");
+ if(sl){ev.preventDefault();closeModal();window.__goSrc=sl.dataset.src;tab="sources";location.hash="sources";render();return}
+ const tb=ev.target.closest("[data-tab]");if(tb){tab=tb.dataset.tab;location.hash=tab;render();window.scrollTo(0,0);return}
+ if(ev.target.id==="modal"){closeModal();return}
+ const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,d=b.dataset;
+ if(a==="close")closeModal();
+ else if(a==="fb")fbModal(d.ctx)
+ else if(a==="fbadd"){const t=$("#fbtext").value.trim();if(!t){notify("Type a note first.");return}(S.feedback??=[]).push({id:uid(),ctx:$("#fbctx").value.trim()||"General",text:t,ts:Date.now()});save();fbModal($("#fbctx").value)}
+ else if(a==="fbdel"){S.feedback=(S.feedback||[]).filter(x=>x.id!==d.id);save();fbModal("General")}
+ else if(a==="fbcopy"){const t=$("#fball");t.select();try{await navigator.clipboard.writeText(t.value);$("#fbmsg").textContent="Copied! Paste it into a message."}catch(e){$("#fbmsg").textContent="Press Ctrl/Cmd+C to copy the selected text."}}
+ else if(a==="log")logForm(d.k);
+ else if(a==="edit")logForm(null,d.id);
+ else if(a==="saveentry")await saveEntry(d.id);
+ else if(a==="delentry"){if(await ask("Delete this entry?",true)){delPhoto(d.id);S.entries=S.entries.filter(e=>e.id!==d.id);save();closeModal();render();await cw(()=>DB.collection("entries").doc(d.id).delete())}}
+ else if(a==="detail")await detail(d.k);
+ else if(a==="quickstart"){const fresh=["pumpkin","squash","peas","banana","blueberry","apple"].map(id=>({id:uid(),ts:Date.now(),name:FOOD[id].name,foodId:id,date:today(),acc:"enjoyed",served:"",note:"Example entry",unusual:false}));fresh.forEach(e=>S.entries.push(e));save();render();for(const e of fresh)await cloudEntry(e)}
+ else if(a==="mkexp"){const k=$("#xf").value,x=$("#xa").value,y=$("#xb").value;if(!k||x===y){notify("Pick a logged food and two different ways of serving it.");return}const ex={id:uid(),k,a:x,b:y,start:today()};S.experiments.push(ex);save();render();await cw(()=>DB.collection("experiments").doc(ex.id).set(clean(ex)))}
+ else if(a==="delexp"){S.experiments=S.experiments.filter(x=>x.id!==d.id);save();render();await cw(()=>DB.collection("experiments").doc(d.id).delete())}
+ else if(a==="data")await dataModal();
+ else if(a==="restore")await doRestore();
+ else if(a==="copybk"){const t=$("#bk");t.select();try{await navigator.clipboard.writeText(t.value);$("#bkmsg").textContent="Copied!"}catch(e){$("#bkmsg").textContent="Press Ctrl/Cmd+C to copy the selected text."}}
+ else if(a==="wipe"){if(await ask(DB?"Delete ALL entries from the SHARED journal, for everyone, plus photos on this device? This cannot be undone.":"Delete ALL entries and photos from this browser? This cannot be undone.",true)){const gone=S.entries.slice(),goneX=S.experiments.slice();if(DB){for(const e of gone)await cw(()=>DB.collection("entries").doc(e.id).delete());for(const x of goneX)await cw(()=>DB.collection("experiments").doc(x.id).delete())}S=blank();S.migrated=true;save();try{indexedDB.deleteDatabase("firstbites-photos")}catch(e){}idb=null;await openDB();closeModal();render()}}
+ else if(a==="savesettings"){S.profile.name=$("#sn").value.trim();S.profile.birth=$("#sb").value||S.profile.birth;S.profile.shellfishFamily=$("#sf").checked;save();closeModal();render();await cw(()=>DB.doc("profile/main").set(clean(S.profile)))}
+});
+$("#fab").onclick=()=>logForm();
+$("#fbfab").onclick=()=>fbModal("General");
+$("#openSettings").onclick=settings;
+/* swipe left/right to change sections */
+(function(){
+ let sx=0,sy=0,st=0,ok=false;const area=document.querySelector(".wrap");
+ area.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=e.touches.length===1&&!(e.target.closest&&e.target.closest("nav,input,textarea,select,table"))&&!$("#modal").classList.contains("open")},{passive:true});
+ area.addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-st>800)return;
+  const i=TABS.findIndex(x=>x[0]===tab),n=i+(dx<0?1:-1);if(n<0||n>=TABS.length)return;
+  slideDir=dx<0?"r":"l";tab=TABS[n][0];location.hash=tab;render();window.scrollTo(0,0)},{passive:true});
+ addEventListener("keydown",e=>{if((e.key!=="ArrowLeft"&&e.key!=="ArrowRight")||(e.target.closest&&e.target.closest("input,textarea,select"))||$("#modal").classList.contains("open"))return;
+  const i=TABS.findIndex(x=>x[0]===tab),n=i+(e.key==="ArrowRight"?1:-1);if(n<0||n>=TABS.length)return;slideDir=e.key==="ArrowRight"?"r":"l";tab=TABS[n][0];location.hash=tab;render()});
+})();
+window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==tab){tab=t;render()}});
+openDB().then(render);
+render();
+</script>
+</body>
+</html>
