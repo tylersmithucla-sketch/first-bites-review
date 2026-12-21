@@ -86,7 +86,45 @@ textarea.big{min-height:150px;font:12px/1.3 monospace}
 .empty{color:var(--muted);padding:24px 6px;text-align:center}
 .foot{color:var(--muted);font-size:12px;margin-top:34px}
 @media(max-width:520px){h1{font-size:28px}}
+/* ---- clean whimsical skin ---- */
+:root{--bg:#FBF3E4;--card:#FFFDF8;--ink:#4A3220;--muted:#8A6F55;--line:#E9D9BC;--coral:#E07B5F;--sun:#F2C46D;--leaf:#7FA865;--sky:#6FA8C7;--plum:#9A7FB5;--accent:#C9553A;--gold:#B8892B;--blue:#4A86A8;--paper2:#FFF9EE;--shadow:0 1px 2px rgba(74,50,32,.06),0 8px 22px rgba(74,50,32,.07)}
+body{font-family:"Nunito","Segoe UI Rounded",ui-rounded,"SF Pro Rounded","Trebuchet MS",system-ui,sans-serif;background-image:radial-gradient(circle at 8% 0,#F7E3C2 0,transparent 28%),radial-gradient(circle at 100% 8%,#E5EED6 0,transparent 24%)}
+h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;letter-spacing:-.2px}
+h1{font-size:32px;font-weight:700;color:var(--coral);text-shadow:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+h1 .ic{width:32px;height:32px;color:var(--coral);stroke-width:2.2;fill:#F8D9CE}
+h1 small{flex-basis:100%;font-family:"Nunito",system-ui,sans-serif;font-weight:600}
+h2{font-size:22px;font-weight:700}h3{font-weight:700}
+nav button{border:1.5px solid var(--line);background:var(--card);font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:2px}
+nav button.on{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:none}
+.card{border:1.5px solid var(--line);border-top:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.grid>.card:nth-child(n){border-top-color:var(--line)}
+.btn{box-shadow:none;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.danger{background:#B3453A;box-shadow:none}
+.fab{background:var(--leaf);box-shadow:0 8px 20px rgba(74,50,32,.22)}
+.fab2{background:var(--card);box-shadow:0 8px 20px rgba(74,50,32,.16);border:1.5px solid var(--line)}
+.milestone{background:#FFF0CC;border:1.5px solid var(--sun);font-weight:700}
+.sheet{border:1.5px solid var(--line);box-shadow:0 20px 50px rgba(74,50,32,.28);border-radius:26px}
+.modal{background:#4A322099}
+.dot{border:1.5px solid var(--ink);width:17px;height:17px}.dot.empty{border-color:#D9C7A8}
+.rainbow{border:1.5px solid var(--line)}
+.acc label{border:1.5px solid var(--line);border-radius:18px}
+.acc label:has(input:checked){background:#FFF0CC;border-color:var(--sun);box-shadow:none}
+.seg button{border:1.5px solid var(--line)}.seg button.on{background:#FFF0CC;border-color:var(--sun);box-shadow:none}
+.meth{border:1.5px solid var(--line);border-radius:18px}
+input[type=text],input[type=date],select,textarea{border:1.5px solid var(--line);border-radius:14px}
+.fchip{border:1.5px solid var(--line)}
+.banner{border:1.5px dashed var(--coral);background:#FFF4EE}
+.ev{text-transform:none;letter-spacing:0;font-weight:700}
+.ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.26em;flex:0 0 auto}
+.ic.face{width:1.3em;height:1.3em}.ic.new{width:2em;height:1.15em;vertical-align:-.2em}
+.acc .ic{display:block;width:32px;height:32px;margin:0 auto 4px}
+.fa{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
+.em{font-size:46px;line-height:1;vertical-align:-8px;margin-right:6px}
+.fchip .fa,.chip .fa{width:1.15em;height:1.15em}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
 </head>
 <body>
 <div class="wrap">
@@ -260,6 +298,117 @@ const FOODS=[
 ];
 const LT={"pumpkin": ["Mild, a little sweet, and soft once cooked.", "Roast it and mash it, or stir a spoonful into oatmeal."], "squash": ["Smooth and creamy when cooked.", "Blend it into a thick soup she can eat off a spoon."], "peas": ["Small, sweet and easy to squish.", "Mash them flat, or blend with a little mint."], "sweetpotato": ["Naturally sweet and soft, often an easy yes.", "Bake, scoop out the flesh and mash. A pinch of cinnamon is nice."], "carrot": ["Sweet once it's cooked soft.", "Steam until very soft, then mash or blend."], "broccoli": ["A little bitter, so a funny face is normal.", "Steam the soft florets, or blend a few into a puree she already likes."], "spinach": ["Earthy but mild once it's cooked down.", "Stir a little into a sweeter puree."], "kale": ["Strong and a bit bitter. Good practice for brave eating.", "Cook it very soft and blend it with sweet potato or apple."], "zucchini": ["Very mild and soft.", "Steam and mash, or blend into a puree."], "cauliflower": ["Mild and a little nutty.", "Steam until soft and mash it with a splash of milk or formula."], "beet": ["Earthy, sweet and very colorful.", "Roast and blend it. Wear an apron."], "parsnip": ["Like a sweeter, nuttier carrot.", "Roast or steam until soft, then mash."], "asparagus": ["Grassy and slightly bitter.", "Cook the tips very soft and blend into a puree."], "cherrytom": ["Tangy and juicy.", "Cook them down into a sauce, or cut small after cooking."], "corn": ["Sweet. Whole kernels aren't safe yet, but a puree is fine.", "Blend into a smooth puree or soup."], "avocado": ["Creamy, and no cooking needed.", "Mash it with a fork. It's lovely mixed with banana."], "banana": ["Naturally sweet and easy to mash.", "Mash it into oatmeal or yogurt."], "blueberry": ["Sweet-tart and easy to squish.", "Mash it and stir into oatmeal."], "apple": ["Sweet-tart. Cooked soft is best at this age.", "Cook it down into applesauce with a little cinnamon."], "pear": ["Soft, juicy and mild.", "Peel, cook until soft, then mash."], "mango": ["Very sweet and soft when ripe.", "Mash a very ripe one, or blend it with yogurt."], "peach": ["Soft, juicy and fragrant.", "Peel, cook gently and mash."], "strawberry": ["Sweet-tart and juicy.", "Mash well and swirl into yogurt."], "raspberry": ["Tart and seedy, so a fun change of flavor.", "Mash it, and strain out the seeds if you like."], "grape": ["Sweet and juicy, but never whole.", "Cut small or mash."], "kiwi": ["Tangy and bright.", "Mash a ripe one, or stir a little into yogurt."], "melon": ["Sweet and watery.", "Mash it or cut it small."], "beef": ["Meat is one of the iron and zinc foods the guidelines point to.", "Slow cook it and blend with a veggie she likes."], "chicken": ["Mild, so it takes on the flavor of whatever it's mixed with.", "Blend into a puree with squash or carrot."], "lamb": ["Richer and stronger than chicken, with lots of flavor to explore.", "Slow cook it and blend with sweet potato."], "salmon": ["Seafood counts as an iron food too, and it has a rich flavor.", "Flake it carefully, check for bones, and mash with avocado."], "cereal": ["A classic first iron food that mixes with almost anything.", "Stir into a fruit puree, or mix with breast milk or formula."], "blackbeans": ["Beans are on the guidelines' list for zinc. Soft and a little earthy.", "Mash them well and mix with sweet potato."], "lentils": ["Soft, earthy and quick to cook.", "Cook until very soft, then mash or blend into soup."], "oats": ["Mild and warm. A comforting one.", "Cook until very soft and stir in fruit."], "yogurt": ["Tangy, creamy and cool.", "Pick plain, and stir in mashed fruit to sweeten it."], "peanut": ["One of the big allergens, so it's worth planning with your pediatrician.", "Stir a little thinned peanut butter or peanut powder into a puree she already likes."], "egg": ["Another big allergen to plan with your pediatrician.", "Cook it fully, then mash into a puree or oatmeal."], "almond": ["Nut butters are thick and sticky, so thin them out.", "Stir a small amount into oatmeal or yogurt."], "tofu": ["Soft, mild and soaks up flavor.", "Mash it, or blend into a fruit puree."], "potato": ["Soft, mild and filling once cooked.", "Boil or bake, then mash with a splash of breast milk or formula."], "quinoa": ["Tiny, nutty grains that cook up soft.", "Cook until very soft and blend into a porridge with fruit."], "chickpeas": ["Beans are on the guidelines' list for zinc. Creamy once mashed.", "Mash very well, or blend with sweet potato."], "shrimp": ["A common allergen. Ask your pediatrician or allergist about timing, especially if shellfish allergy runs in a family.", ""]};
 FOODS.forEach(f=>{const x=LT[f.id]||["",""];f.lead=x[0];f.tip=x[1]});
+/* ============ ART: drawn food and UI icons (replaces emoji) ============ */
+const ART=(()=>{
+const K="#5a3a26";
+const face=(x,y,s=1)=>`<circle cx="${x-3.2*s}" cy="${y}" r="${s}" fill="${K}"/><circle cx="${x+3.2*s}" cy="${y}" r="${s}" fill="${K}"/><path d="M${x-1.6*s} ${y+2.2*s}q${1.6*s} ${1.5*s} ${3.2*s} 0" fill="none" stroke="${K}" stroke-width="${.9*s}" stroke-linecap="round"/><circle cx="${x-5.8*s}" cy="${y+2*s}" r="${1.4*s}" fill="#f4a58a" opacity=".65"/><circle cx="${x+5.8*s}" cy="${y+2*s}" r="${1.4*s}" fill="#f4a58a" opacity=".65"/>`;
+const leaf=(x,y,c="#7FA865",r=0)=>`<path d="M${x} ${y}q6-5 9-1q-3 5-9 1z" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`;
+const stem=(x=16,y=8)=>`<path d="M${x} ${y}q0-3 2-5" fill="none" stroke="#7a5a3a" stroke-width="1.5" stroke-linecap="round"/>`;
+const shine=(x=12,y=13)=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" fill="#fff" opacity=".28" transform="rotate(-30 ${x} ${y})"/>`;
+const round=(c,o={})=>`<circle cx="16" cy="18" r="${o.r||11}" fill="${c}"/>${shine()}${o.nostem?"":stem()+leaf(17,9)}${o.face===false?"":face(16,19)}`;
+const bowl=(inner,c="#E9C9A0")=>`<path d="M4 16h24a12 11 0 0 1-24 0z" fill="${c}"/>${inner}<path d="M4 16h24" stroke="#c9a070" stroke-width="1.2"/>`;
+const dots=(pts,c,r=1.6)=>pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}"/>`).join("");
+const bean=(x,y,c,rot=0)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.4" fill="${c}" transform="rotate(${rot} ${x} ${y})"/>`;
+const bone=(x,y,r=0)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-1.5}" y="${y}" width="3" height="9" rx="1.5" fill="#F6EBD6"/><circle cx="${x-2}" cy="${y+10}" r="2.2" fill="#F6EBD6"/><circle cx="${x+2}" cy="${y+10}" r="2.2" fill="#F6EBD6"/></g>`;
+const D={
+ apple:()=>round("#E5645A"),
+ tomato:()=>round("#E8583F",{nostem:true})+`<path d="M11 9l5 3 5-3-2 4-3-1-3 1z" fill="#6E9B4E"/>`.replace(/^/,""),
+ peach:()=>round("#F7A97A")+`<path d="M16 8q-3 8 0 20" fill="none" stroke="#e58a5e" stroke-width="1"/>`,
+ strawberry:()=>`<path d="M5 12q11-5 22 0q-2 12-11 17q-9-5-11-17z" fill="#E5495A"/>${dots([[11,15],[16,13],[21,15],[13,20],[19,20],[16,25]],"#FBE3A0",.9)}<path d="M8 11l4-3 4 2 4-2 4 3-4 1-4-1-4 1z" fill="#6E9B4E"/>`+face(16,19,.8),
+ mango:()=>`<ellipse cx="16" cy="18" rx="12" ry="10" fill="#F4A53B" transform="rotate(-25 16 18)"/><ellipse cx="16" cy="18" rx="12" ry="10" fill="#F2C94C" opacity=".5" transform="rotate(-25 16 18) translate(3 3)"/>${leaf(19,9)}`+face(15,19),
+ kiwi:()=>`<circle cx="16" cy="17" r="12" fill="#9B7B4F"/><circle cx="16" cy="17" r="10" fill="#8DC04A"/><circle cx="16" cy="17" r="3.2" fill="#F1F6D0"/>${[0,40,80,120,160,200,240,280,320].map(a=>`<ellipse cx="16" cy="9.800" rx=".7" ry="1.300" fill="#3b2a1a" transform="rotate(${a} 16 17)"/>`).join("")}`,
+ melon:()=>`<circle cx="16" cy="17" r="12" fill="#9ACB7A"/><path d="M16 5q-6 12 0 24M16 5q6 12 0 24M5 15q11-4 22 0" fill="none" stroke="#7BAF5A" stroke-width="1"/>`+face(16,18),
+ pear:()=>`<ellipse cx="16" cy="21" rx="9" ry="8.500" fill="#B9CB72"/><ellipse cx="16" cy="12" rx="5.500" ry="7" fill="#B9CB72"/>${shine(12,19)}${stem(16,5)}${leaf(17,6)}`+face(16,21),
+ banana:()=>`<path d="M5 20Q6 7 24 5l3 3Q15 11 13 26Q8 28 5 20z" fill="#F5D04A" stroke="#D9AE2E" stroke-width="1"/><path d="M24 5l3 3" stroke="#6B4A2A" stroke-width="2.200" stroke-linecap="round"/>`+face(12,19,.8),
+ blueberry:()=>[[11,20],[21,20],[16,11]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#5B6FB8"/><path d="M${p[0]-2} ${p[1]-2}l2 2 2-2" fill="none" stroke="#3B4A8A" stroke-width="1"/>`).join(""),
+ raspberry:()=>dots([[11,13],[16,12],[21,13],[9,19],[14,18],[19,18],[24,19],[12,24],[18,24],[16,29]].map(p=>[p[0],p[1]-1]),"#D6456B",3.6)+leaf(14,6),
+ grape:()=>dots([[10,12],[16,12],[22,12],[13,18],[19,18],[16,24]],"#8A5CB5",4.6)+stem(16,8)+leaf(17,8),
+ avocado:()=>`<path d="M16 3C9 3 6 13 6 20a10 9 0 0 0 20 0C26 13 23 3 16 3z" fill="#5E8A3A"/><path d="M16 6C11 6 9 14 9 20a7 7 0 0 0 14 0C23 14 21 6 16 6z" fill="#CFE08A"/><circle cx="16" cy="21" r="4.500" fill="#8A5A34"/>`+face(16,13,.8).replace(/#5a3a26/g,K),
+ pumpkin:()=>`<ellipse cx="16" cy="19" rx="12" ry="10" fill="#E98A4B"/><ellipse cx="16" cy="19" rx="6.500" ry="10" fill="#F0A06A"/><ellipse cx="16" cy="19" rx="2.500" ry="10" fill="#E98A4B"/><rect x="14.500" y="6" width="3" height="5" rx="1.500" fill="#7FA865"/>${leaf(17,8)}`+face(16,20),
+ squash:()=>`<ellipse cx="16" cy="22" rx="10" ry="8" fill="#E8B35A"/><path d="M11 18Q11 6 16 6Q21 6 21 18z" fill="#E8B35A"/><rect x="14.500" y="3" width="3" height="4" rx="1.500" fill="#7FA865"/>`+face(16,22),
+ carrot:()=>`<path d="M22 10Q27 14 14 28Q10 30 11 25Q12 18 22 10z" fill="#EE8A3A"/><path d="M17 17l2 1M14 22l2 1M20 14l2 1" stroke="#c96a1e" stroke-width="1" stroke-linecap="round"/><path d="M22 10l2-6M22 10l6-2M22 10l1-7" stroke="#7FA865" stroke-width="2" stroke-linecap="round"/>`,
+ parsnip:()=>`<path d="M22 10Q27 14 14 28Q10 30 11 25Q12 18 22 10z" fill="#EBDDB3"/><path d="M17 17l2 1M14 22l2 1" stroke="#c9b98a" stroke-width="1" stroke-linecap="round"/><path d="M22 10l2-6M22 10l6-2" stroke="#7FA865" stroke-width="2" stroke-linecap="round"/>`,
+ sweetpotato:()=>`<path d="M5 20Q5 11 15 11Q27 11 27 18Q27 25 17 25Q5 27 5 20z" fill="#B5654A"/><path d="M10 15q3 2 6 0M14 21q4 1 8-1" fill="none" stroke="#8f4a34" stroke-width="1" stroke-linecap="round"/>`+face(17,18,.8),
+ broccoli:()=>`<rect x="13.500" y="18" width="5" height="10" rx="2" fill="#9DBB6A"/>${dots([[10,14],[16,10],[22,14],[13,17],[19,17]],"#4F8A4A",6)}`,
+ cauliflower:()=>`<rect x="13.500" y="19" width="5" height="9" rx="2" fill="#9DBB6A"/>${dots([[10,14],[16,10],[22,14],[13,17],[19,17]],"#F1ECD9",6)}<path d="M6 20q10 8 20 0" fill="none" stroke="#7FA865" stroke-width="2.500" stroke-linecap="round"/>`,
+ spinach:()=>`<path d="M16 3Q29 12 16 29Q3 12 16 3z" fill="#4F8A4A"/><path d="M16 7v22M16 14l-4-3M16 19l5-4" stroke="#8DBB78" stroke-width="1.200" stroke-linecap="round" fill="none"/>`,
+ kale:()=>`<path d="M16 3q4 2 5 5q4 1 4 5q3 3 0 7q1 4-3 6q-2 3-6 3q-4 0-6-3q-4-2-3-6q-3-4 0-7q0-4 4-5q1-3 5-5z" fill="#3F7A44"/><path d="M16 7v21M16 14l-4-3M16 19l5-4" stroke="#7BAF72" stroke-width="1.200" stroke-linecap="round" fill="none"/>`,
+ asparagus:()=>[[9,0],[16,0],[23,0]].map((p,i)=>`<path d="M${p[0]} 28V${12+i%2*3}" stroke="#8DBB6A" stroke-width="4" stroke-linecap="round"/><path d="M${p[0]-2.500} ${14+i%2*3}q2.500-6 5 0z" fill="#5E8A3A"/>`).join(""),
+ zucchini:()=>`<rect x="4" y="12" width="24" height="9" rx="4.500" fill="#6FA85A" transform="rotate(-30 16 16)"/><path d="M9 17l14-8M11 22l14-8" stroke="#A7D08C" stroke-width="1" opacity=".7"/>`,
+ peas:()=>`<path d="M4 14q12-12 24 0q-12 14-24 0z" fill="#7FB05A"/>${dots([[10,14],[16,14],[22,14]],"#B9E08A",3.600)}`,
+ corn:()=>`<ellipse cx="16" cy="15" rx="6" ry="11" fill="#F6D24B"/>${dots([[14,8],[18,8],[14,13],[18,13],[14,18],[18,18],[14,23],[18,23]],"#E0AE2A",1)}<path d="M16 28Q6 26 8 12Q12 20 16 26zM16 28Q26 26 24 12Q20 20 16 26z" fill="#8DBB6A"/>`,
+ beet:()=>`<circle cx="16" cy="19" r="10" fill="#A23B72"/>${shine(12,15)}<path d="M16 9l-3-6M16 9l3-6" stroke="#5E8A3A" stroke-width="2.500" stroke-linecap="round"/>`+face(16,20),
+ potato:()=>`<path d="M4 18Q4 8 16 8Q28 8 28 18Q28 26 16 26Q4 27 4 18z" fill="#D9B77E"/>${dots([[10,14],[20,12],[22,20],[12,21],[17,17]],"#b8935a",1)}`+face(16,20,.8),
+ beef:()=>`<path d="M5 17Q5 7 16 7Q28 7 27 17Q26 27 15 26Q5 26 5 17z" fill="#C9564A"/><path d="M10 14q4 3 9 0M12 20q5 2 9-1" fill="none" stroke="#F0B5A5" stroke-width="1.500" stroke-linecap="round"/>`,
+ chicken:()=>`<ellipse cx="14" cy="13" rx="10" ry="8" fill="#D99A5A" transform="rotate(-25 14 13)"/><path d="M20 18l6 7" stroke="#F6EBD6" stroke-width="3.500" stroke-linecap="round"/><circle cx="26" cy="26" r="2.200" fill="#F6EBD6"/><circle cx="28" cy="24" r="2.200" fill="#F6EBD6"/>`,
+ lamb:()=>`<path d="M6 16Q6 6 16 6Q27 6 26 16Q25 24 15 24Q6 24 6 16z" fill="#B5584A"/>${bone(16,21).replace('y="21"','y="21"')}<circle cx="14" cy="14" r="3" fill="#F0B5A5" opacity=".7"/>`,
+ salmon:()=>`<path d="M3 16Q12 5 22 12L29 7V25L22 20Q12 27 3 16z" fill="#F28C6B"/><circle cx="9" cy="14" r="1.300" fill="${K}"/><path d="M12 12q2 4 0 8M16 11q2 5 0 10" fill="none" stroke="#e46d4b" stroke-width="1"/>`,
+ shrimp:()=>`<path d="M8 8Q26 6 26 18Q26 26 16 26Q12 26 12 22Q18 24 20 19Q22 12 8 12z" fill="#F29A8A"/><path d="M8 8L4 5M8 12L3 12" stroke="#F29A8A" stroke-width="1.500" stroke-linecap="round"/><circle cx="9" cy="10" r="1" fill="${K}"/>`,
+ cereal:()=>bowl(dots([[10,13],[15,11],[20,13],[24,12],[13,15],[19,16]],"#D9A441",3.200)),
+ oats:()=>bowl(dots([[11,13],[16,12],[21,13],[14,15],[19,15]],"#EAD9A8",2.800)+`<path d="M24 3q-4 6-4 10" stroke="#C9A24A" stroke-width="1.500" fill="none"/>`,"#F1D9B4"),
+ yogurt:()=>`<path d="M7 10h18l-2 17H9z" fill="#FFFFFF" stroke="#E2D8C6" stroke-width="1.200"/><path d="M7.800 16h16.400l-.5 5H8.300z" fill="#F4A5B5"/><rect x="6" y="7" width="20" height="4" rx="2" fill="#E8DFCF"/>`+face(16,13,.5),
+ egg:()=>`<path d="M16 4C9 4 6 14 6 19a10 9 0 0 0 20 0C26 14 23 4 16 4z" fill="#FBEFD9" stroke="#E6D3AE" stroke-width="1"/>`+face(16,19),
+ almond:()=>`<path d="M16 3Q27 11 22 23Q18 29 13 27Q6 23 8 14Q10 6 16 3z" fill="#C79A63"/><path d="M16 7Q12 15 15 23" fill="none" stroke="#a87a45" stroke-width="1" stroke-linecap="round"/>`,
+ peanut:()=>`<path d="M9 5a5 5 0 0 0-4 5c0 4 4 4 4 7s-4 4-4 7a5 5 0 0 0 5 4h6a5 5 0 0 0 5-4c0-3-4-4-4-7s4-3 4-7a5 5 0 0 0-4-5z" fill="#D9B27C" transform="rotate(25 16 16) translate(3 -2)"/>${dots([[14,10],[18,14],[14,20],[18,24]],"#b88f55",.9)}`,
+ tofu:()=>`<rect x="6" y="9" width="20" height="17" rx="4" fill="#EBD9A8" stroke="#D8C28A" stroke-width="1"/><rect x="6" y="9" width="20" height="6" rx="3" fill="#F6EACB"/>`+face(16,20),
+ chickpeas:()=>dots([[11,20],[21,20],[16,11]],"#E3C48A",7)+dots([[10,18],[19,18],[14,9]],"#fff",1.300).replace(/fill="#fff"/g,'fill="#fff" opacity=".4"'),
+ lentils:()=>dots([[8,22],[14,20],[20,22],[26,20],[11,15],[17,14],[23,15],[14,9],[20,9]],"#C9783A",3.400),
+ blackbeans:()=>bean(11,20,"#3A3036",-20)+bean(21,19,"#3A3036",20)+bean(16,11,"#3A3036",0)+`<ellipse cx="9.500" cy="18.800" rx="1.600" ry="1" fill="#fff" opacity=".25"/>`,
+ quinoa:()=>`<path d="M16 29V10" stroke="#B5A06A" stroke-width="1.800" stroke-linecap="round"/>${dots([[16,6],[13,10],[19,10],[13.500,15],[18.500,15],[12,20],[20,20]],"#E3C48A",2.800)}`
+};
+const alias={cherrytom:"tomato"};
+const UI={
+ "\u{1F37D}\uFE0F":'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',
+ "\u{1F501}":'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+ "\u{1F504}":'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+ "\u{1F372}":'<path d="M5 10h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M3 12h2M19 12h2M10 6.500h4"/>',
+ "\u{1F4C5}":'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ "\u{1F5FA}\uFE0F":'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+ "\u{1F95C}":'<path d="M9 4a3 3 0 0 0-3 3c0 2 2 2 2 4s-3 2-3 5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4c0-3-3-3-3-5s2-2 2-4a3 3 0 0 0-3-3z"/>',
+ "\u{1F9EA}":'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',
+ "\u{1F4DA}":'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+ "\u{1F944}":'<ellipse cx="12" cy="8" rx="4" ry="5.500"/><path d="M12 13.500V21"/>',
+ "\u{1F374}":'<path d="M6 3v6a3 3 0 0 0 6 0V3M9 3v18M18 21V3c-2.500 1-4 4-4 8h4"/>',
+ "\u{1F4AC}":'<path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 4v-4a3 3 0 0 1-2-3z"/>',
+ "\u2601\uFE0F":'<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500 4.500 4.500 0 0 1 17.500 18z"/>',
+ "\u{1F440}":'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ "\u{1F389}":'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ "\u{1F308}":'<path d="M3 18a9 9 0 0 1 18 0M7 18a5 5 0 0 1 10 0"/>',
+ "\u{1F4CD}":'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+ "\u2705":'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
+ "\u26A0\uFE0F":'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.500v.01"/>',
+ "\u{1F590}\uFE0F":'<path d="M8 12V6a1.500 1.500 0 0 1 3 0v5M11 11V4.500a1.500 1.500 0 0 1 3 0V11M14 11V6a1.500 1.500 0 0 1 3 0v8c0 4-2 6-5 6s-4-2-5-4l-2-4a1.500 1.500 0 0 1 3-1z"/>',
+ "\u{1F91D}":'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+ "\u{1F4CF}":'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3"/>',
+ "\u{1F34B}":'<ellipse cx="12" cy="12" rx="9" ry="6.500"/><path d="M3 12H1.500M22.500 12H21"/>',
+ "\u{1F500}":'<path d="M3 7h4c5 0 5 10 10 10h4M3 17h4c2 0 3-1 4-2M14 8c1-1 2-1 3-1h4M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+ "\u{1F6D2}":'<path d="M3 4h3l2 12h10l2-8H7"/><circle cx="10" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/>'
+};
+const FACE=(m)=>`<circle cx="12" cy="12" r="10" fill="#F7D36B" stroke="#D9AE2E" stroke-width="1"/>${m}`;
+const FACES={
+ "\u{1F60D}":FACE('<path d="M6 9.500q1.500-2.500 3 0q1.500 2.500-3 5.500M18 9.500q-1.500-2.500-3 0q-1.500 2.500 3 5.500" fill="#E5645A" stroke="#E5645A" stroke-width="1.200" transform="translate(0 -1) scale(1)"/><path d="M8 15q4 4 8 0" fill="none" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/>'),
+ "\u{1F642}":FACE('<circle cx="8.500" cy="10" r="1.300" fill="#5a3a26"/><circle cx="15.500" cy="10" r="1.300" fill="#5a3a26"/><path d="M8 14.500q4 3.500 8 0" fill="none" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/>'),
+ "\u{1F610}":FACE('<circle cx="8.500" cy="10" r="1.300" fill="#5a3a26"/><circle cx="15.500" cy="10" r="1.300" fill="#5a3a26"/><path d="M8.500 15.500h7" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/>'),
+ "\u{1F61D}":FACE('<path d="M6.500 9.500l3 1-3 1M17.500 9.500l-3 1 3 1" fill="none" stroke="#5a3a26" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14.500h8" stroke="#5a3a26" stroke-width="1.500" stroke-linecap="round"/><path d="M10 14.500v3a2 2 0 0 0 4 0v-3z" fill="#F08AA0"/>')
+};
+const svgFood=id=>{const f=D[alias[id]||id];return f?`<svg class="fa" viewBox="0 0 32 32" aria-hidden="true">${f()}</svg>`:""};
+const svgUI=ch=>UI[ch]?`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI[ch]}</svg>`:FACES[ch]?`<svg class="ic face" viewBox="0 0 24 24" aria-hidden="true">${FACES[ch]}</svg>`:ch==="\u{1F195}"?`<svg class="ic new" viewBox="0 0 28 16" aria-hidden="true"><rect x="0" y="1" width="28" height="14" rx="7" fill="#E07B5F"/><text x="14" y="11.500" font-size="8.500" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito,system-ui,sans-serif">new</text></svg>`:null;
+const chars=Object.keys(UI).concat(Object.keys(FACES),["\u{1F195}"]).map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
+const RE=new RegExp("\\u27E6(\\w+)\\u27E7|"+chars,"g");
+const tok=id=>"\u27E6"+id+"\u27E7";
+function fix(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return(p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA"||p==="OPTION"||p==="TITLE")?NodeFilter.FILTER_REJECT:(RE.lastIndex=0,RE.test(n.nodeValue))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ list.forEach(n=>{const s=n.nodeValue;const t=document.createElement("template");
+  t.innerHTML=s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(RE,(m,id)=>id?svgFood(id)||"":(svgUI(m)||m));
+  n.parentNode.replaceChild(t.content,n)});
+}
+let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{try{fix(document.body)}finally{busy=false}})});
+function start(){fix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+return {tok,svgFood,fix,start,foods:Object.keys(D)};
+})();
+function tokFix(){FOODS.forEach(f=>{if(!f.emoji||f.emoji.charAt(0)!=="\u27E6")f.emoji=ART.tok(f.id)});if(typeof MEALS!=="undefined")MEALS.forEach(m=>{if(m.emoji.charAt(0)!=="\u27E6")m.emoji=ART.tok(m.foods[0])})}
+
 const FOOD=Object.fromEntries(FOODS.map(f=>[f.id,f]));
 const ALLERGENS=[["peanut","Peanut"],["egg","Egg"],["treenut","Tree nuts"],["soy","Soy"],["shellfish","Shellfish"]];
 
@@ -364,6 +513,7 @@ let slideDir="";
 const TABS=[["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","🍲 Meals"],["plan","📅 Plan"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
 let tab=(location.hash||"#tried").slice(1);if(!TABS.some(t=>t[0]===tab))tab="tried";
 function render(){
+ tokFix();
  $("#agebit").innerHTML=ageText();
  $("#syncpill").textContent={local:"👀 review copy",connecting:"☁️ connecting…",slow:"☁️ can't reach shared journal yet",synced:"☁️ synced"}[syncState];
  $("#nav").innerHTML=TABS.map(t=>`<button class="${t[0]===tab?"on":""}" data-tab="${t[0]}">${t[1]}</button>`).join("");
@@ -900,6 +1050,7 @@ $("#openSettings").onclick=settings;
 window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==tab){tab=t;render()}});
 openDB().then(render);
 render();
+ART.start();
 </script>
 </body>
 </html>
