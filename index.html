@@ -73,6 +73,9 @@ img.ph{max-width:100%;border-radius:14px;border:2px solid var(--line);margin-top
 .ms{display:flex;gap:10px;margin:10px 0;align-items:flex-start}.ms .when{flex:0 0 108px;font-weight:800;color:var(--coral);font-size:14px}.ms .what{flex:1;font-size:15px}
 .foodrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fchip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:14px;cursor:pointer;font-weight:700}.fchip.done{background:#e6f5ea;border-color:var(--leaf)}
 .fab2{position:fixed;left:18px;bottom:18px;z-index:8;background:#fff;box-shadow:0 5px 0 var(--ink)}
+.ev.secondary{background:#9a8f80}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 4px;font-weight:800;cursor:pointer;font-size:14px}.seg button.on{background:var(--sun);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.meth{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff;margin:8px 0}
 textarea.big{min-height:150px;font:12px/1.3 monospace}
 @keyframes inR{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}@keyframes inL{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
 .slide-r{animation:inR .22s ease-out}.slide-l{animation:inL .22s ease-out}
@@ -168,9 +171,37 @@ const SOURCES = {
  KIDS12:{ev:"guideline",title:"KidsHealth (Nemours): toddler food",url:"https://kidshealth.org/en/parents/toddler-food.html",
   finding:"Suggests limiting milk to about 16 oz a day for 12\u201324 months, because too much milk can fill toddlers up and leave less room for iron-rich foods. Lists fruits, vegetables, beans, whole grains and lean proteins as key foods.",
   caveat:"A reputable children's-health site, but not a clinical guideline. Another KidsHealth page gives a 16\u201324 oz range, so the number is approximate. Your pediatrician can tailor it."},
+
+ BLISSG:{ev:"moderate",title:"Effect of a baby-led approach to complementary feeding on infant growth and overweight: a randomized clinical trial (BLISS)",url:"https://pubmed.ncbi.nlm.nih.gov/28692728/",
+  finding:"A baby-led approach (a modified version called BLISS) did not result in a healthier BMI than traditional spoon-feeding. Parents reported less food fussiness in the baby-led group.",
+  caveat:"One New Zealand trial of a modified approach, with some parent-reported outcomes. It says nothing about unmodified baby-led weaning."},
+ BLISSC:{ev:"moderate",title:"A baby-led approach to eating solids and risk of choking (BLISS trial)",url:"https://pubmed.ncbi.nlm.nih.gov/27647715/",
+  finding:"Babies in the baby-led group gagged more at 6 months and less at 8 months than spoon-fed babies. Choking rates did not differ between the groups.",
+  caveat:"Parents in the baby-led group were coached on safe foods. The authors noted that many babies in both groups were still offered foods that carry a choking risk, which they called concerning."},
+ BLISSI:{ev:"moderate",title:"BLISS trial, iron status (BMJ Open 2018), found via a search link",url:"https://pubmed.ncbi.nlm.nih.gov/?term=baby-led+introduction+to+solids+iron+status+randomised",
+  finding:"Parents were coached to offer an iron-rich food at every meal, and a baby-led approach did not appear to raise the risk of iron deficiency compared with spoon-feeding.",
+  caveat:"I found this through a search summary, so the link goes to a PubMed search and not the paper itself. The authors caution it can't speak to unmodified baby-led weaning. A pilot paper (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4549838/) describes how BLISS was modified for iron, growth and choking."},
+ BLWREV:{ev:"mixed",title:"Baby-led weaning: what a systematic review of the literature adds on",url:"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5934812/",
+  finding:"Reviewed the evidence on baby-led weaning and concluded that major questions are still unresolved, including whether it affects iron intake.",
+  caveat:"Mostly small and observational studies. Some later reviews found no difference in choking risk, but note possible bias."},
+ NHS6:{ev:"guideline",title:"NHS Start for Life: what to feed your baby from around 6 months",url:"https://www.nhs.uk/best-start-in-life/baby/weaning/what-to-feed-your-baby/from-around-6-months/",
+  finding:"Start around 6 months, and move from puréed or blended foods to mashed, lumpy or finger foods as soon as baby can manage. Baby-led weaning means offering finger-sized pieces for the baby to feed herself. Meat, fish, eggs and beans supply iron and zinc. Don't add salt.",
+  caveat:"UK guidance. A few details differ from US guidance. Summarised from search results."},
+ NCT:{ev:"secondary",title:"NCT: introducing solid foods",url:"https://www.nct.org.uk/parenting/introducing-solid-foods",
+  finding:"Says a combination of spoon-feeding and baby-led feeding is common. Gives examples like a stick of cooked broccoli or sweet potato to hold in the fist, and suggests vitamin C from fruit or vegetables alongside iron foods to help absorption.",
+  caveat:"A UK parenting charity, not a medical guideline. Summarised from a search, so check the page."},
+ HCBLW:{ev:"guideline",title:"AAP HealthyChildren: baby-led weaning, is it safe?",url:"https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Led-Weaning-Is-It-Safe.aspx",
+  finding:"Advises soft finger-shaped pieces (about like a small baby carrot) and avoiding round, coin-shaped slices that can block the airway. Watch for gagging versus choking and know how to respond.",
+  caveat:"Summarised from search results. Ask your pediatrician about choking first aid."},
+ SEATTLE:{ev:"guideline",title:"Seattle Children's: solid foods and baby foods",url:"https://www.seattlechildrens.org/conditions/a-z/solid-foods-baby-foods/",
+  finding:"Gagging is a protective reflex that helps keep food out of the airway. If she gags, slow down and offer smoother foods or smaller amounts.",
+  caveat:"Gagging is not the same as choking, so know the difference."},
+ SOLIDST:{ev:"secondary",title:"Solid Starts: safe food sizes and shapes for babies",url:"https://www.solidstarts.com/safe-food-sizes-shapes-for-babies/",
+  finding:"Argues that bigger, graspable shapes are safer for a baby just starting solids, and that small bite-sized pieces are not.",
+  caveat:"A parenting site, not a medical guideline, and it disagrees with the 'cut small' advice elsewhere. This is a real disagreement, so ask your pediatrician."},
  APP:{ev:"app",title:"App rule (not a study claim)",url:"",finding:"A choice built into this app, not a finding from the research.",caveat:"Questions about it are welcome. Edit the code if you disagree."}
 };
-const EVLABEL={strong:"Strong (RCT)",moderate:"Moderate",mixed:"Mixed",guideline:"Guideline",emerging:"Emerging",app:"App rule",review:"Review (title only)"};
+const EVLABEL={strong:"Strong (RCT)",moderate:"Moderate",mixed:"Mixed",guideline:"Guideline",emerging:"Emerging",app:"App rule",review:"Review (title only)",secondary:"Secondary source"};
 
 /* ============ FOOD LIBRARY ============
  [id,name,emoji,color,kind,tags,prepNote]
@@ -320,7 +351,7 @@ function isAskFirst(f){return f.tags.includes("shellfish")&&S.profile.shellfishF
 
 /* ============ VIEWS ============ */
 let slideDir="";
-const TABS=[["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","💡 Ideas"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
+const TABS=[["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","🍲 Meals"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
 let tab=(location.hash||"#tried").slice(1);if(!TABS.some(t=>t[0]===tab))tab="tried";
 function render(){
  $("#agebit").innerHTML=ageText();
@@ -337,7 +368,7 @@ function render(){
 }
 function viewTried(){
  const m=byFood();
- const hello=REVIEW?`<div class="banner" style="border-color:var(--sky);background:#eef7fd"><b>Hi! This is a review copy.</b> ${S.profile.birth?"":`First, <a href="#" data-act="opensettings" style="color:var(--blue)"><b>set her birthday</b></a> so her age and the Map are right.`}  Look around every tab. Tap <b>💬</b> on any food, or the <b>💬 Feedback</b> button, to jot a note. Then tap <b>Copy notes</b> and paste them into a message back to the sender. Nothing leaves this device.</div>`:"";
+ const hello=REVIEW?`<div class="banner" style="border-color:var(--sky);background:#eef7fd"><b>Hi! This is a review copy.</b> ${S.profile.birth?"":`First, <a href="#" data-act="opensettings" style="color:var(--blue)"><b>set her birthday</b></a> so her age and the Map are right.`}  Look around every tab. Tap <b>💬</b> on any meal or food, or the <b>💬 Feedback</b> button, to jot a note. Then tap <b>Copy notes</b> and paste them into a message back to the sender. Nothing leaves this device.</div>`:"";
 const keys=Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date));
  if(!keys.length){return hello+`<div class="empty">Nothing logged yet. Tap <b>🍴 Log a bite</b>, or add a few examples.<br><br><button class="btn" data-act="quickstart">Add a few example entries (pumpkin, squash, peas, banana, blueberry, apple)</button><div class="sub" style="margin-top:6px">This adds examples with today's date so you can see how the tabs fill in. You can edit or delete any entry.</div></div>`}
  const rb=rainbowHTML(m);
@@ -407,7 +438,7 @@ function viewTrying(){
   <div class="sub">${l.length} exposure${l.length===1?"":"s"} so far &middot; last offered ${d===0?"today":d+" day"+(d===1?"":"s")+" ago"}</div>
   <div class="row" style="margin-top:8px"><button class="btn sm" data-act="log" data-k="${esc(k)}">Offer again</button><button class="btn alt sm" data-act="detail" data-k="${esc(k)}">Details</button></div></div>`}).join("")+`</div>`;
 }
-function viewIdeas(){
+function viewFoods(){
  const m=byFood();const tried=new Set(Object.keys(m));
  const cand=FOODS.filter(f=>!tried.has(f.id));
  const lowColors=Object.keys(COLORS).sort((a,b)=>count(a)-count(b));
@@ -433,6 +464,150 @@ function ideaCard(f){
  <details><summary>Why this one</summary>${w.map(x=>`<div class="why">${x.k==="app"?'<span class="ev app">App rule</span> ':""}${esc(x.x)}${srcLinks(x.s)}</div>`).join("")}
  <div class="sub">Tap a [source] to see what it found and where it falls short.</div></details>
  <div class="row" style="margin-top:8px"><button class="btn sm" data-act="log" data-k="${esc(f.id)}">Log it</button>${REVIEW?`<button class="btn alt sm" data-act="fb" data-ctx="${esc(f.name)}">💬</button>`:""}</div></div>`;
+}
+
+/* ============ MEALS ============ */
+const FORMLABEL={puree:"Purée",mash:"Mash",strips:"Strips"};
+const FORMSERVED={puree:"Puree",mash:"Mashed",strips:"Soft finger food"};
+const FORMNOTE={
+ puree:["Smooth to start. Move on to mashed, lumpy and finger foods as soon as she can manage them.",["NHS6"]],
+ mash:["Thicker and lumpier than a purée, still easy to spoon. A good middle step toward lumps.",["NHS6"]],
+ strips:["Soft, finger-shaped pieces she can hold and feed herself. Avoid round, coin-shaped slices.",["HCBLW"]]};
+const IF={form:"all",meal:"all",need:"all"},MF={};
+const MEALS=[
+ {id:"m1",name:"Sweet potato & beef",emoji:"🍠",meal:"Dinner",foods:["sweetpotato","beef"],
+  puree:"Slow-cook diced beef with sweet potato until very tender. Blend with some of the cooking liquid until smooth.",
+  mash:"Fork-mash the sweet potato and stir in finely shredded or blended beef.",
+  strips:"Roast sweet potato wedges until soft inside. Press tender shredded beef into a soft, flat patty she can grab."},
+ {id:"m2",name:"Banana oatmeal",emoji:"🥣",meal:"Breakfast",foods:["oats","banana","blueberry"],
+  puree:"Cook oats until very soft and blend with banana for a smooth porridge. Swirl in a little blueberry.",
+  mash:"Stir mashed banana and squished blueberries into soft oatmeal.",
+  strips:"Mash banana into oats, bake as soft bars, and cut into finger-sized strips."},
+ {id:"m3",name:"Iron cereal with pear",emoji:"🍐",meal:"Breakfast",foods:["cereal","pear"],
+  puree:"Stir iron-fortified cereal into smooth pear puree, using breast milk or formula to thin.",
+  mash:"Mix the cereal with soft, mashed cooked pear.",
+  strips:"Offer cooked pear wedges soft enough to squish between your fingers, with the cereal on a pre-loaded spoon."},
+ {id:"m4",name:"Egg & avocado",emoji:"🥑",meal:"Breakfast",foods:["egg","avocado"],
+  puree:"Mash fully cooked egg with avocado and a splash of breast milk or formula until smooth.",
+  mash:"Mash cooked egg and avocado together and leave it a little lumpy.",
+  strips:"Make a thin omelette and cut it into finger-wide strips. Serve with ripe avocado strips."},
+ {id:"m5",name:"Peanut banana oatmeal",emoji:"🥜",meal:"Breakfast",foods:["peanut","oats","banana"],
+  puree:"Stir a small amount of thinned peanut butter or peanut powder into a smooth banana-oatmeal puree.",
+  mash:"Same idea, left lumpier. Mix the peanut butter in well so there are no thick blobs.",
+  strips:""},
+ {id:"m6",name:"Lentil & carrot",emoji:"🥕",meal:"Lunch",foods:["lentils","carrot"],
+  puree:"Simmer lentils and carrot until very soft, then blend smooth.",
+  mash:"Fork-mash the same mix into a thick, dal-like spoonful.",
+  strips:"Mash it into a soft patty, pan-fry lightly, and cut into strips."},
+ {id:"m7",name:"Chicken & squash",emoji:"🍗",meal:"Dinner",foods:["chicken","squash"],
+  puree:"Cook chicken and squash together and blend with cooking liquid.",
+  mash:"Mash the squash and fold in finely shredded chicken.",
+  strips:"Roast squash wedges. Press soft shredded chicken into a flat patty."},
+ {id:"m8",name:"Salmon & avocado",emoji:"🐟",meal:"Lunch",foods:["salmon","avocado"],
+  puree:"Flake cooked salmon (check carefully for bones) and blend it with avocado.",
+  mash:"Mash flaked salmon with avocado.",
+  strips:"Press flaked salmon into a soft cake and cut into strips. Serve with ripe avocado strips."},
+ {id:"m9",name:"Broccoli & peas",emoji:"🥦",meal:"Lunch",foods:["broccoli","peas"],
+  puree:"Steam both until very soft and blend smooth.",
+  mash:"Mash steamed peas and broccoli together.",
+  strips:"Offer soft steamed broccoli florets with a long stem to hold, with mashed peas on the side."},
+ {id:"m10",name:"Berry yogurt",emoji:"🍓",meal:"Snack",foods:["yogurt","strawberry","banana"],
+  puree:"Blend plain yogurt with strawberry and banana until smooth.",
+  mash:"Stir mashed strawberry and banana into plain yogurt.",
+  strips:"Put the yogurt on a pre-loaded spoon and offer soft banana strips alongside."},
+ {id:"m11",name:"Pumpkin banana pancakes",emoji:"🥞",meal:"Breakfast",foods:["pumpkin","banana","egg","oats"],
+  puree:"",
+  mash:"Mash a cooked pancake with a little breast milk or formula into a thick, soft mash.",
+  strips:"Blend banana, egg, oats and pumpkin, cook small pancakes, and cut into strips."},
+ {id:"m12",name:"Black bean & sweet potato",emoji:"🫘",meal:"Lunch",foods:["blackbeans","sweetpotato"],
+  puree:"Blend cooked beans and sweet potato smooth.",
+  mash:"Mash beans very well with the sweet potato. Whole beans are a choking hazard.",
+  strips:"Mash into soft patties, bake, and cut into strips."},
+ {id:"m13",name:"Tofu & zucchini",emoji:"🧈",meal:"Lunch",foods:["tofu","zucchini"],
+  puree:"Blend soft tofu with steamed zucchini until smooth.",
+  mash:"Mash soft tofu with cooked zucchini.",
+  strips:"Bake tofu into strips that are soft inside, and serve with soft zucchini sticks."},
+ {id:"m14",name:"Apple & pear compote",emoji:"🍎",meal:"Snack",foods:["apple","pear"],
+  puree:"Cook both until soft and blend smooth.",
+  mash:"Cook until soft and mash lightly.",
+  strips:"Offer cooked wedges soft enough to squish between your fingers."},
+ {id:"m15",name:"Chicken veggie porridge",emoji:"🍲",meal:"Dinner",foods:["chicken","oats","carrot"],
+  puree:"Simmer chicken, oats and carrot together until soft and blend.",
+  mash:"Same, mashed with a fork for a lumpier porridge.",
+  strips:""},
+ {id:"m16",name:"Cauliflower & lentil soup",emoji:"🥣",meal:"Dinner",foods:["cauliflower","lentils"],
+  puree:"Simmer until very soft and blend into a smooth soup.",
+  mash:"Leave the soup lumpy, or mash it thick.",
+  strips:"Offer steamed cauliflower florets to hold, with the soup on a pre-loaded spoon."},
+ {id:"m17",name:"Beef & zucchini patties",emoji:"🍖",meal:"Dinner",foods:["beef","zucchini","oats"],
+  puree:"Blend a cooked patty with some cooking liquid.",
+  mash:"Crumble a patty and mash it into a veggie puree.",
+  strips:"Mix minced beef with grated zucchini and oats, bake soft patties, and cut into strips."},
+ {id:"m18",name:"Banana oat dippers",emoji:"🍌",meal:"Snack",foods:["banana","oats","yogurt"],
+  puree:"",
+  mash:"Mash a soft banana-oat finger into plain yogurt.",
+  strips:"Bake banana-oat fingers. Dip in plain yogurt."},
+ {id:"m19",name:"Kale & sweet potato",emoji:"🥬",meal:"Dinner",foods:["kale","sweetpotato"],
+  puree:"Cook kale very soft and blend into sweet potato puree.",
+  mash:"Mash sweet potato and stir in finely chopped soft kale.",
+  strips:"Roast sweet potato wedges, with a small dab of kale mash to dip."}
+];
+function mealForms(m){return ["puree","mash","strips"].filter(k=>m[k])}
+function mealAllergens(m){return m.foods.map(id=>FOOD[id]).filter(f=>f.tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t)))}
+function mealCard(m,tried){
+ const fs=m.foods.map(id=>FOOD[id]);const forms=mealForms(m);
+ const cur=(MF[m.id]&&forms.includes(MF[m.id]))?MF[m.id]:(IF.form!=="all"&&forms.includes(IF.form)?IF.form:forms[0]);
+ const iron=fs.some(f=>f.tags.includes("iron")||f.tags.includes("zinc")),al=mealAllergens(m).length>0,choke=fs.filter(f=>f.prep);
+ const whys=[];const seen=new Set();fs.forEach(f=>whyFor(f).forEach(w=>{if(w.s[0]==="APP"||seen.has(w.x))return;seen.add(w.x);whys.push(w)}));
+ const fb=(typeof REVIEW!=="undefined"&&REVIEW)?`<button class="btn alt sm" data-act="fb" data-ctx="${esc(m.name)}">💬</button>`:"";
+ return `<div class="card"><h3><span class="em">${m.emoji}</span>${esc(m.name)}</h3>
+ <div><span class="chip">${m.meal}</span> ${iron?'<span class="chip iron">iron / zinc</span> ':""}${al?'<span class="chip allergen">allergen</span> ':""}${choke.length?'<span class="chip choke">prep matters</span>':""}</div>
+ <div class="sub" style="margin:6px 0">${fs.map(f=>(tried.has(f.id)?"✅ ":"🆕 ")+esc(f.name)).join(" · ")}</div>
+ <div class="seg">${forms.map(k=>`<button class="${k===cur?"on":""}" data-act="mform" data-id="${m.id}" data-f="${k}">${FORMLABEL[k]}</button>`).join("")}</div>
+ <div class="why">${esc(m[cur])}</div>
+ <div class="sub">${esc(FORMNOTE[cur][0])}${srcLinks(FORMNOTE[cur][1])}</div>
+ ${choke.map(f=>`<div class="why"><b>Prep:</b> ${esc(f.prep)}${srcLinks([f.prepSrc])}</div>`).join("")}
+ ${al?`<div class="sub">Contains ${[...new Set(mealAllergens(m).map(f=>f.name))].join(", ").toLowerCase()}. Talk to your pediatrician about timing.</div>`:""}
+ <details><summary>Why this meal</summary>${whys.map(w=>`<div class="why">${esc(w.x)}${srcLinks(w.s)}</div>`).join("")}<div class="sub">The recipes themselves are our suggestions, not research.</div></details>
+ <div class="row" style="margin-top:8px"><button class="btn sm" data-act="logmeal" data-id="${m.id}">Log this meal</button>${fb}</div></div>`;
+}
+function viewIdeas(){
+ const m=byFood();const tried=new Set(Object.keys(m));
+ const needOk=x=>{const fs=x.foods.map(id=>FOOD[id]);return IF.need==="all"||(IF.need==="iron"&&fs.some(f=>f.tags.includes("iron")||f.tags.includes("zinc")))||(IF.need==="allergen"&&fs.some(f=>f.tags.some(t=>["peanut","egg","treenut","soy"].includes(t))))||(IF.need==="veg"&&fs.some(f=>f.tags.includes("veg")))};
+ const list=MEALS.filter(x=>(IF.form==="all"||x[IF.form])&&(IF.meal==="all"||x.meal===IF.meal)&&needOk(x))
+  .sort((a,b)=>b.foods.filter(id=>!tried.has(id)).length-a.foods.filter(id=>!tried.has(id)).length);
+ const row=(g,label,opts)=>`<div class="row" style="margin:6px 0"><b class="sub" style="min-width:62px">${label}</b>${opts.map(([v,t])=>`<button class="fchip ${IF[g]===v?"done":""}" data-act="idf" data-g="${g}" data-v="${v}">${t}</button>`).join("")}</div>`;
+ const methods=`<div class="card"><h3>🍲 Purée or strips?</h3>
+ <div class="why"><b>The honest answer: the research doesn't crown a winner</b>, and lots of families do both. So every meal here has a purée, a mash and a strips version where it works. Pick whichever she's ready for.</div>
+ <details><summary>What the evidence says</summary>
+  <div class="meth"><b>🥄 Purée &amp; mash (spoon-fed).</b> Smooth to start, then mashed, lumpy and finger foods as soon as she can manage them ${srcLinks(["NHS6"])}.</div>
+  <div class="meth"><b>🖐️ Strips (self-feeding, "baby-led").</b> She holds finger-sized pieces and feeds herself ${srcLinks(["NHS6"])}. In a trial of a modified baby-led approach, babies gagged more at 6 months and less by 8, and choking didn't differ from spoon-feeding ${srcLinks(["BLISSC"])}. It didn't give a healthier BMI than spoon-feeding either ${srcLinks(["BLISSG"])}.</div>
+  <div class="meth"><b>🤝 A mix.</b> A combination is common ${srcLinks(["NCT"])}. The trial above coached parents to offer an iron-rich food at every meal, and iron deficiency wasn't more likely ${srcLinks(["BLISSI"])}. The trial can't speak for baby-led weaning done without that coaching, and a systematic review found major questions still open ${srcLinks(["BLWREV"])}.</div>
+  <div class="meth"><b>⚠️ Gagging isn't choking.</b> Gagging is a protective reflex. If she gags, slow down and offer smoother foods or smaller amounts ${srcLinks(["SEATTLE"])}.</div>
+  <div class="meth"><b>📏 Shape.</b> The AAP advises finger-shaped pieces and avoiding coin-shaped slices ${srcLinks(["HCBLW"])}. A parenting site argues bigger strips are safer than small bites at first ${srcLinks(["SOLIDST"])}. The sources disagree, so ask your pediatrician.</div>
+  <div class="meth"><b>🍋 Iron absorption.</b> Pair iron foods with some fruit or veg for vitamin C ${srcLinks(["NCT"])}.</div>
+ </details></div>`;
+ const filters=`<div class="card" style="padding:8px 12px">${row("form","Style",[["all","All"],["puree","Purée"],["mash","Mash"],["strips","Strips"]])}${row("meal","Meal",[["all","Any"],["Breakfast","Breakfast"],["Lunch","Lunch"],["Dinner","Dinner"],["Snack","Snack"]])}${row("need","Focus",[["all","Any"],["iron","Iron &amp; zinc"],["allergen","Allergens"],["veg","Veggies"]])}</div>`;
+ return `<div class="banner"><b>Safety basics.</b> No honey and no juice before 12 months, and cow's milk waits until 12 months as a drink ${srcLinks(["AVOID"])}. Make sure foods are soft and cut so they can't block the airway ${srcLinks(["CHOKE"])}. Don't add salt ${srcLinks(["NHS6"])}. Not medical advice.</div>`
+  +methods+filters
+  +(list.length?`<div class="sub">🆕 means a food she hasn't tried yet. Meals with the most new foods come first.</div><div class="grid" style="margin-top:8px">${list.map(x=>mealCard(x,tried)).join("")}</div>`:`<div class="empty">No meals match those filters.</div>`)
+  +`<details class="card"><summary style="font-size:17px;color:var(--ink)"><b>Browse single foods</b> <span class="sub">(ingredient by ingredient)</span></summary>${viewFoods()}</details>`;
+}
+function mealLog(id){
+ const m=MEALS.find(x=>x.id===id);const forms=mealForms(m);const cur=MF[id]&&forms.includes(MF[id])?MF[id]:forms[0];const al=mealAllergens(m).length>0;
+ openModal(`<h3>🍴 Log: ${esc(m.name)}</h3>
+ <div class="sub">This logs each food in it: ${m.foods.map(id=>esc(FOOD[id].name)).join(", ")}.</div>
+ <label>How was it served?</label><select id="mls">${forms.map(f=>`<option value="${f}" ${f===cur?"selected":""}>${FORMLABEL[f]}</option>`).join("")}</select>
+ <label>Date</label><input type="date" id="mld" value="${today()}">
+ <label>How did it go?</label><div class="acc">${Object.entries(ACC).map(([k,a])=>`<label><input type="radio" name="macc" value="${k}" ${k==="okay"?"checked":""}><span>${a.e}<br>${a.l}</span></label>`).join("")}</div>
+ <label>Note (optional)</label><textarea id="mln" rows="2"></textarea>
+ ${al?`<label style="color:var(--ink)"><input type="checkbox" id="mlu"> I noticed something unusual afterward (describe it in the note)</label><div class="sub">If she has hives, swelling, repeated vomiting or trouble breathing, seek medical care now.</div>`:""}
+ <div class="row spread" style="margin-top:14px"><span></span><div class="row"><button class="btn alt" data-act="close">Cancel</button><button class="btn" data-act="savemeal" data-id="${id}">Save</button></div></div>`);
+}
+async function saveMeal(id){
+ const m=MEALS.find(x=>x.id===id);const form=$("#mls").value,date=$("#mld").value||today(),acc=(document.querySelector("input[name=macc]:checked")||{}).value||"okay",note=$("#mln").value.trim(),unusual=!!($("#mlu")&&$("#mlu").checked);
+ const fresh=m.foods.map(fid=>({id:uid(),ts:Date.now(),name:FOOD[fid].name,foodId:fid,date,acc,served:FORMSERVED[form],note:(note?note+" \u00b7 ":"")+"Meal: "+m.name,unusual:unusual&&FOOD[fid].tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t))}));
+ fresh.forEach(e=>S.entries.push(e));save();closeModal();render();for(const e of fresh)await cloudEntry(e);
 }
 function viewAllergens(){
  const m=byFood();
@@ -575,6 +750,10 @@ document.addEventListener("click",async ev=>{
  if(ev.target.id==="modal"){closeModal();return}
  const b=ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,d=b.dataset;
  if(a==="close")closeModal();
+ else if(a==="idf"){IF[d.g]=d.v;render()}
+ else if(a==="mform"){MF[d.id]=d.f;render()}
+ else if(a==="logmeal")mealLog(d.id)
+ else if(a==="savemeal")await saveMeal(d.id)
  else if(a==="opensettings"){ev.preventDefault();settings()}
  else if(a==="fb")fbModal(d.ctx)
  else if(a==="fbadd"){const t=$("#fbtext").value.trim();if(!t){notify("Type a note first.");return}(S.feedback??=[]).push({id:uid(),ctx:$("#fbctx").value.trim()||"General",text:t,ts:Date.now()});save();fbModal($("#fbctx").value)}
