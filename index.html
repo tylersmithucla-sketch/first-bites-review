@@ -76,6 +76,10 @@ img.ph{max-width:100%;border-radius:14px;border:2px solid var(--line);margin-top
 .ev.secondary{background:#9a8f80}
 .seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 4px;font-weight:800;cursor:pointer;font-size:14px}.seg button.on{background:var(--sun);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .meth{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fff;margin:8px 0}
+input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;display:block;min-height:42px;line-height:1.2}
+label.shop{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:15px;margin:7px 0}
+label.shop input{margin-top:5px}
+details.card>summary{list-style:none}
 textarea.big{min-height:150px;font:12px/1.3 monospace}
 @keyframes inR{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}@keyframes inL{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
 .slide-r{animation:inR .22s ease-out}.slide-l{animation:inL .22s ease-out}
@@ -322,6 +326,7 @@ async function initSync(){
   },fail);
   DB.collection("experiments").onSnapshot(snap=>{if(snap.metadata.fromCache&&snap.size===0)return;S.experiments=snap.docs.map(d=>({...d.data()}));save();render()},fail);
   DB.doc("profile/main").onSnapshot(snap=>{if(snap.exists){S.profile=Object.assign(blank().profile,snap.data());save();render()}},fail);
+  DB.doc("plan/current").onSnapshot(snap=>{if(snap.exists){S.plan={...snap.data()};save();render()}},fail);
  }catch(e){fail()}
 }
 function syncBanner(){
@@ -333,9 +338,11 @@ function dlgShow(msg,buttons){return new Promise(res=>{$("#dlgmsg").textContent=
 function notify(m){return dlgShow(m,[["OK",true]])}
 function ask(m,danger){return dlgShow(m,[["Cancel",false,"alt"],["Yes",true,danger?"danger":""]])}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 const ACC={enjoyed:{e:"😍",l:"Enjoyed",n:3},okay:{e:"🙂",l:"Okay",n:2},meh:{e:"😐",l:"Not interested",n:1},spat:{e:"😝",l:"Spat out",n:0}};
+const AMT={taste:"A taste",few:"A few bites",some:"Some",most:"Most or all"};
+const amtText=e=>[e.amt?AMT[e.amt]:"",e.amtNote||""].filter(Boolean).join(", ");
 const SERVED=["Puree","Mashed","Soft finger food","Roasted","Steamed","Raw or grated","Mixed with a familiar food","Other"];
 function foodKey(e){return e.foodId||("c:"+e.name.trim().toLowerCase())}
 function foodOf(key){if(FOOD[key])return FOOD[key];const n=S.entries.find(e=>foodKey(e)===key);return {id:key,name:n?n.name:key,emoji:"🍽️",color:null,kind:"Custom",tags:[],prep:""}}
@@ -354,7 +361,7 @@ function isAskFirst(f){return f.tags.includes("shellfish")&&S.profile.shellfishF
 
 /* ============ VIEWS ============ */
 let slideDir="";
-const TABS=[["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","🍲 Meals"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
+const TABS=[["tried","🍽️ Tried"],["trying","🔁 Trying"],["ideas","🍲 Meals"],["plan","📅 Plan"],["map","🗺️ Map"],["allergens","🥜 Allergens"],["lab","🧪 Lab"],["sources","📚 Sources"]];
 let tab=(location.hash||"#tried").slice(1);if(!TABS.some(t=>t[0]===tab))tab="tried";
 function render(){
  $("#agebit").innerHTML=ageText();
@@ -364,7 +371,7 @@ function render(){
  const n=Object.keys(byFood()).length;
  const ms=[5,10,20,30,50,75,100].filter(x=>n>=x).pop();
  $("#milestone").innerHTML=ms?`<div class="milestone">🎉 ${n} different foods tried so far. Look at you go!</div>`:"";
- const v={tried:viewTried,trying:viewTrying,ideas:viewIdeas,map:viewMap,allergens:viewAllergens,lab:viewLab,sources:viewSources}[tab]();
+ const v={tried:viewTried,trying:viewTrying,ideas:viewIdeas,plan:viewPlan,map:viewMap,allergens:viewAllergens,lab:viewLab,sources:viewSources}[tab]();
  $("#view").innerHTML=syncBanner()+(storageOK?"":`<div class="banner">Browser storage isn't available here, so entries only last until you close this page. Use Export in Settings, or open the file directly from your computer.</div>`)+v;
  if(slideDir){const v=$("#view");v.className="";void v.offsetWidth;v.className="slide-"+slideDir;slideDir=""}
  if(tab==="sources"&&window.__goSrc){const el=document.getElementById("src-"+window.__goSrc);if(el){el.scrollIntoView({block:"center"});el.open=true}window.__goSrc=null}
@@ -377,7 +384,7 @@ const keys=Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1)
  const rb=rainbowHTML(m);
  return hello+rb+`<div class="grid">`+keys.map(k=>{const f=foodOf(k),l=m[k],last=l.at(-1);
   return `<div class="card"><div class="row spread"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3><span title="${ACC[last.acc].l}" style="font-size:22px">${ACC[last.acc].e}</span></div>
-  <div class="sub">${l.length} ${l.length===1?"time":"times"} &middot; last ${fmt(last.date)}${last.served?" &middot; "+esc(last.served):""}</div>${chips(f)}
+  <div class="sub">${l.length} ${l.length===1?"time":"times"} &middot; last ${fmt(last.date)}${last.served?" &middot; "+esc(last.served):""}${amtText(last)?" &middot; "+esc(amtText(last)):""}</div>${chips(f)}
   <div class="row" style="margin-top:8px"><button class="btn alt sm" data-act="detail" data-k="${esc(k)}">Details &amp; why</button><button class="btn sm" data-act="log" data-k="${esc(k)}">Log again</button></div></div>`}).join("")+`</div>`;
 }
 function rainbowHTML(m){
@@ -623,15 +630,60 @@ function mealLog(id){
  <div class="sub">This logs each food in it: ${m.foods.map(id=>esc(FOOD[id].name)).join(", ")}.</div>
  <label>How was it served?</label><select id="mls">${forms.map(f=>`<option value="${f}" ${f===cur?"selected":""}>${FORMLABEL[f]}</option>`).join("")}</select>
  <label>Date</label><input type="date" id="mld" value="${today()}">
- <label>How did it go?</label><div class="acc">${Object.entries(ACC).map(([k,a])=>`<label><input type="radio" name="macc" value="${k}" ${k==="okay"?"checked":""}><span>${a.e}<br>${a.l}</span></label>`).join("")}</div>
+ <label>How did it go overall?</label><div class="acc">${Object.entries(ACC).map(([k,a])=>`<label><input type="radio" name="macc" value="${k}" ${k==="okay"?"checked":""}><span>${a.e}<br>${a.l}</span></label>`).join("")}</div>
+ <label>How much did she have? (optional)</label><select id="mla"><option value="">(not specified)</option>${Object.entries(AMT).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><input type="text" id="mlan" placeholder="Exact amount, e.g. 2 tbsp or 1 oz (optional)" style="margin-top:6px">
+ <label>Reaction by ingredient (optional)</label>${m.foods.map(fid=>`<div class="row spread" style="margin:4px 0"><span>${esc(FOOD[fid].name)}</span><select class="ing" data-f="${fid}" style="width:auto"><option value="">Same as overall</option>${Object.entries(ACC).map(([k,a])=>`<option value="${k}">${a.e} ${a.l}</option>`).join("")}<option value="skip">Didn't try it</option></select></div>`).join("")}
  <label>Note (optional)</label><textarea id="mln" rows="2"></textarea>
  ${al?`<label style="color:var(--ink)"><input type="checkbox" id="mlu"> I noticed something unusual afterward (describe it in the note)</label><div class="sub">If she has hives, swelling, repeated vomiting or trouble breathing, seek medical care now.</div>`:""}
  <div class="row spread" style="margin-top:14px"><span></span><div class="row"><button class="btn alt" data-act="close">Cancel</button><button class="btn" data-act="savemeal" data-id="${id}">Save</button></div></div>`);
 }
 async function saveMeal(id){
- const m=MEALS.find(x=>x.id===id);const form=$("#mls").value,date=$("#mld").value||today(),acc=(document.querySelector("input[name=macc]:checked")||{}).value||"okay",note=$("#mln").value.trim(),unusual=!!($("#mlu")&&$("#mlu").checked);
- const fresh=m.foods.map(fid=>({id:uid(),ts:Date.now(),name:FOOD[fid].name,foodId:fid,date,acc,served:FORMSERVED[form],note:(note?note+" \u00b7 ":"")+"Meal: "+m.name,unusual:unusual&&FOOD[fid].tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t))}));
+ const m=MEALS.find(x=>x.id===id);const form=$("#mls").value,date=$("#mld").value||today(),overall=(document.querySelector("input[name=macc]:checked")||{}).value||"okay",note=$("#mln").value.trim(),unusual=!!($("#mlu")&&$("#mlu").checked),amt=$("#mla").value,amtNote=$("#mlan").value.trim();
+ const fresh=[];
+ m.foods.forEach(fid=>{const sel=(document.querySelector('.ing[data-f="'+fid+'"]')||{}).value||"";if(sel==="skip")return;
+  fresh.push({id:uid(),ts:Date.now(),name:FOOD[fid].name,foodId:fid,date,acc:sel||overall,served:FORMSERVED[form],amt,amtNote,note:(note?note+" \u00b7 ":"")+"Meal: "+m.name,unusual:unusual&&FOOD[fid].tags.some(t=>["peanut","egg","treenut","soy","shellfish"].includes(t))})});
+ if(!fresh.length){notify("Pick at least one ingredient she tried.");return}
  fresh.forEach(e=>S.entries.push(e));save();closeModal();render();for(const e of fresh)await cloudEntry(e);
+}
+/* ============ PLAN (daily idea, weekly plan, shopping list) ============ */
+const AISLES=["Produce","Meat & fish","Dairy & eggs","Pantry & other"];
+const AISLE_ID={beef:"Meat & fish",chicken:"Meat & fish",lamb:"Meat & fish",salmon:"Meat & fish",shrimp:"Meat & fish",egg:"Dairy & eggs",yogurt:"Dairy & eggs"};
+const aisleOf=f=>AISLE_ID[f.id]||((f.kind==="Vegetable"||f.kind==="Fruit")?"Produce":"Pantry & other");
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function localISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mondayOf(){const x=new Date();x.setDate(x.getDate()-((x.getDay()+6)%7));return localISO(x)}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function planPool(allergens){return MEALS.filter(m=>!m.foods.some(id=>isAskFirst(FOOD[id]))&&(allergens||!mealAllergens(m).length))}
+function savePlan(){save();cw(()=>DB.doc("plan/current").set(clean(S.plan)))}
+function genPlan(shuffle,allergens){
+ const tried=new Set(Object.keys(byFood()));const week=mondayOf();const r=rng(hashStr(week+":"+shuffle));
+ let pool=planPool(allergens);const used=new Set(),ids=[];
+ for(let k=0;k<7&&pool.length;k++){
+  const best=pool.map(m=>({m,s:m.foods.filter(id=>!tried.has(id)).length*2+(m.foods.some(id=>FOOD[id].tags.includes("iron")||FOOD[id].tags.includes("zinc"))?2:0)-m.foods.filter(id=>used.has(id)).length*1.5+r()*2})).sort((a,b)=>b.s-a.s)[0].m;
+  ids.push(best.id);best.foods.forEach(id=>used.add(id));pool=pool.filter(m=>m.id!==best.id)}
+ S.plan={week,shuffle,allergens:!!allergens,ids,checked:{}};savePlan();
+}
+function editPlan(fn){S.plan={...S.plan,ids:[...S.plan.ids],checked:{...(S.plan.checked||{})}};fn(S.plan);savePlan()}
+function shopNeed(){const need={};(S.plan.ids||[]).map(id=>MEALS.find(m=>m.id===id)).filter(Boolean).forEach(m=>m.foods.forEach(id=>{(need[id]??=[]).push(m.name)}));return need}
+function viewPlan(){
+ if((!S.plan||S.plan.week!==mondayOf())&&(!DB||syncState==="synced"))genPlan(0,S.plan&&S.plan.allergens);
+ if(!S.plan)return `<div class="empty">Loading the shared plan\u2026</div>`;
+ const tried=new Set(Object.keys(byFood()));const p=S.plan;const ti=(new Date().getDay()+6)%7;
+ const meals=p.ids.map(id=>MEALS.find(m=>m.id===id)).filter(Boolean);
+ const todayM=meals[ti];
+ const intro=`<div class="card"><h3>📅 Ideas, not a schedule</h3><div class="why">One meal idea a day, picked to include foods she hasn't tried yet and iron-rich foods first ${srcLinks(["DGA"])}. Skip, swap or ignore any day. Shellfish never shows up here.</div>
+ <label style="color:var(--ink)"><input type="checkbox" data-act="planopt" ${p.allergens?"checked":""}> Include meals with common allergens (talk to your pediatrician about timing first)</label>
+ <div class="row" style="margin-top:8px"><button class="btn alt sm" data-act="shuffle">🔀 Shuffle the week</button></div></div>`;
+ const today=todayM?`<h2>Today's idea</h2><div class="grid">${mealCard(todayM,tried)}</div>`:"";
+ const days=`<h2>This week</h2>`+meals.map((m,i)=>`<details class="card"><summary style="color:var(--ink);font-size:16px"><b>${DAYS[i]}${i===ti?" \u00b7 today":""}</b> ${m.emoji} ${esc(m.name)} <span class="sub">${m.foods.filter(id=>!tried.has(id)).length} new</span></summary>${mealCard(m,tried)}<div style="margin-top:6px"><button class="btn alt sm" data-act="swap" data-i="${i}">🔄 Swap this one</button></div></details>`).join("");
+ const need=shopNeed();
+ const groups=AISLES.map(a=>[a,Object.keys(need).filter(id=>aisleOf(FOOD[id])===a)]).filter(g=>g[1].length);
+ const shop=`<h2>🛒 Shopping list</h2><div class="card"><div class="sub">Everything for this week's meals. Tick things off as you buy them${DB&&syncState==="synced"?", and it syncs between you two":""}.</div>
+ ${groups.map(([a,ids])=>`<h3 style="margin-top:12px">${a}</h3>`+ids.map(id=>`<label class="shop"><input type="checkbox" data-act="chk" data-id="${id}" ${p.checked&&p.checked[id]?"checked":""}><span><b>${esc(FOOD[id].name)}</b> <span class="sub">for ${esc(need[id].join(", "))}</span></span></label>`).join("")).join("")}
+ <div class="row" style="margin-top:12px"><button class="btn sm" data-act="copylist">Copy list</button><button class="btn alt sm" data-act="clearchk">Clear ticks</button><span class="sub" id="shopmsg"></span></div>
+ <div class="sub" style="margin-top:6px">Seasonings, oils and the usual staples aren't listed.</div></div>`;
+ return intro+today+days+shop;
 }
 function viewAllergens(){
  const m=byFood();
@@ -689,6 +741,7 @@ function logForm(prefKey,editId){
  <label>Date</label><input type="date" id="ld" value="${e?e.date:today()}">
  <label>How did it go?</label><div class="acc">${Object.entries(ACC).map(([k,a])=>`<label><input type="radio" name="acc" value="${k}" ${(e?e.acc:"okay")===k?"checked":""}><span>${a.e}<br>${a.l}</span></label>`).join("")}</div>
  <label>How was it served?</label><select id="ls"><option value="">(not specified)</option>${SERVED.map(s=>`<option ${e&&e.served===s?"selected":""}>${s}</option>`).join("")}</select>
+ <label>How much did she have? (optional)</label><select id="la"><option value="">(not specified)</option>${Object.entries(AMT).map(([k,v])=>`<option value="${k}" ${e&&e.amt===k?"selected":""}>${v}</option>`).join("")}</select><input type="text" id="lan" placeholder="Exact amount, e.g. 2 tbsp or 1 oz (optional)" value="${e?esc(e.amtNote||""):""}" style="margin-top:6px">
  <label>Note (optional)</label><textarea id="ln" rows="2">${e?esc(e.note||""):""}</textarea>
  <div id="unusualbox"></div>
  <label>Photo (optional)</label><input type="file" id="lp" accept="image/*">
@@ -706,7 +759,7 @@ async function saveEntry(id){
  const name=$("#lf").value.trim();if(!name){notify("Please enter a food.");return}
  const hit=FOODS.find(x=>x.name.toLowerCase()===name.toLowerCase());
  const acc=(document.querySelector("input[name=acc]:checked")||{}).value||"okay";
- const rec={name:hit?hit.name:name,foodId:hit?hit.id:null,date:$("#ld").value||today(),acc,served:$("#ls").value,note:$("#ln").value.trim(),unusual:!!($("#lu")&&$("#lu").checked)};
+ const rec={name:hit?hit.name:name,foodId:hit?hit.id:null,date:$("#ld").value||today(),acc,served:$("#ls").value,amt:$("#la").value,amtNote:$("#lan").value.trim(),note:$("#ln").value.trim(),unusual:!!($("#lu")&&$("#lu").checked)};
  let e=id?S.entries.find(x=>x.id===id):null;
  if(e)Object.assign(e,rec);else{e=Object.assign({id:uid(),ts:Date.now()},rec);S.entries.push(e)}
  const file=$("#lp").files[0];if(file){const d=await compress(file);if(d){await putPhoto(e.id,d);e.photo=true}}
@@ -719,7 +772,7 @@ async function detail(k){
  openModal(`<div class="row spread"><h3><span class="em">${f.emoji}</span>${esc(f.name)}</h3><button class="btn alt sm" data-act="close">Close</button></div>${chips(f)}
  ${w.length?`<h2 style="font-size:17px">Why try it</h2>`+w.map(x=>`<div class="why">${x.k==="app"?'<span class="ev app">App rule</span> ':""}${esc(x.x)}${srcLinks(x.s)}</div>`).join(""):""}
  ${pf?`<div class="banner"><b>Prep:</b> ${esc(pf.text)} ${srcLinks(pf.s)}</div>`:""}
- <h2 style="font-size:17px">History</h2>${l.map(e=>`<div class="card"><div class="row spread"><span>${ACC[e.acc].e} <b>${fmt(e.date)}</b> &middot; ${ACC[e.acc].l}${e.served?" &middot; "+esc(e.served):""}</span><button class="btn alt sm" data-act="edit" data-id="${e.id}">Edit</button></div>${e.note?`<div class="sub">${esc(e.note)}</div>`:""}${e.unusual?`<div class="sub" style="color:var(--accent)">Unusual reaction noted</div>`:""}${photos[e.id]?`<img class="ph" src="${photos[e.id]}" alt="">`:""}</div>`).join("")||'<div class="empty">No entries yet.</div>'}`);
+ <h2 style="font-size:17px">History</h2>${l.map(e=>`<div class="card"><div class="row spread"><span>${ACC[e.acc].e} <b>${fmt(e.date)}</b> &middot; ${ACC[e.acc].l}${e.served?" &middot; "+esc(e.served):""}${amtText(e)?" &middot; "+esc(amtText(e)):""}</span><button class="btn alt sm" data-act="edit" data-id="${e.id}">Edit</button></div>${e.note?`<div class="sub">${esc(e.note)}</div>`:""}${e.unusual?`<div class="sub" style="color:var(--accent)">Unusual reaction noted</div>`:""}${photos[e.id]?`<img class="ph" src="${photos[e.id]}" alt="">`:""}</div>`).join("")||'<div class="empty">No entries yet.</div>'}`);
 }
 function settings(){
  openModal(`<h3>Settings</h3>
@@ -778,6 +831,12 @@ document.addEventListener("click",async ev=>{
  else if(a==="mform"){MF[d.id]=d.f;render()}
  else if(a==="logmeal")mealLog(d.id)
  else if(a==="savemeal")await saveMeal(d.id)
+ else if(a==="planopt"){genPlan((S.plan.shuffle||0),b.checked);render()}
+ else if(a==="shuffle"){genPlan((S.plan.shuffle||0)+1,S.plan.allergens);render()}
+ else if(a==="swap"){editPlan(pl=>{const pool=planPool(pl.allergens).filter(m=>!pl.ids.includes(m.id));if(pool.length)pl.ids[+d.i]=pool[Math.floor(Math.random()*pool.length)].id});render()}
+ else if(a==="chk"){editPlan(pl=>{pl.checked[d.id]=b.checked})}
+ else if(a==="clearchk"){editPlan(pl=>{pl.checked={}});render()}
+ else if(a==="copylist"){const need=shopNeed();const txt="Shopping list (week of "+S.plan.week+")\n"+AISLES.map(a=>{const ids=Object.keys(need).filter(id=>aisleOf(FOOD[id])===a);return ids.length?"\n"+a+"\n"+ids.map(id=>"- "+FOOD[id].name).join("\n"):""}).join("");try{await navigator.clipboard.writeText(txt);$("#shopmsg").textContent="Copied!"}catch(e){notify(txt)}}
  else if(a==="opensettings"){ev.preventDefault();settings()}
  else if(a==="fb")fbModal(d.ctx)
  else if(a==="fbadd"){const t=$("#fbtext").value.trim();if(!t){notify("Type a note first.");return}(S.feedback??=[]).push({id:uid(),ctx:$("#fbctx").value.trim()||"General",text:t,ts:Date.now()});save();fbModal($("#fbctx").value)}
