@@ -156,6 +156,27 @@ img.fa{width:1em;height:1em;object-fit:cover;border-radius:22%;background:#EADFC
 .bed{gap:14px}
 .lm{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font:inherit;color:var(--ink);margin:0}
 .ic.face{width:1.3em;height:1.3em;stroke-width:1.6}
+/* ---- v3: denser layout, less blank space ---- */
+.wrap{padding:0 16px 110px}
+header{padding:12px 0 0}
+h1{font-size:30px}
+h1 small{margin-top:2px;font-size:13px}
+nav{margin-top:6px;padding:6px 2px 8px}
+nav button{min-height:40px;padding:6px 14px}
+.card{padding:14px 16px;margin:12px 0}
+.grid{gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+h2{margin:22px 0 8px;font-size:22px}
+h3{margin:0 0 4px}
+.kick{margin-bottom:6px}
+.ings{margin:10px 0 4px}
+.seg{margin:10px 0 6px}
+.how{margin:10px 0 0}
+.banner{margin:8px 0;padding:8px 12px}
+.bed{gap:10px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.today{display:grid;grid-template-columns:1fr;gap:12px;align-items:start;margin-top:10px}
+.today>*{min-width:0}.today .card{margin:0}.today .grid{display:block}
+.today .col{display:flex;flex-direction:column;gap:12px}
+@media(min-width:720px){.today{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap">
 </head>
@@ -1243,10 +1264,10 @@ function tryCard(n){const l=tryThisWeek(n);if(!l.length)return "";
  return `<div class="card"><div class="kick">Try this week</div>${l.map(f=>`<div class="row spread" style="margin-top:12px;flex-wrap:nowrap"><div style="display:flex;gap:12px;align-items:center;min-width:0"><span class="em" style="font-size:44px;margin:0">${f.emoji}</span><div style="min-width:0"><b>${esc(f.name)}</b><div class="sub">${esc(f.lead||"")}</div></div></div><button class="btn sm" data-act="log" data-k="${esc(f.id)}">Log</button></div>`).join("")}</div>`}
 function viewToday(){
  const m=byFood();const tried=new Set(Object.keys(m));const n=tried.size;
- const hi=`<div style="margin:6px 0 4px"><h2 style="margin:0">Today</h2><div class="sub">${ageText()}${n?` &middot; ${n} ${n===1?"food":"foods"} tried`:""}</div></div>`;
- let meal="";if(ensurePlan()){const ti=(new Date().getDay()+6)%7;const mm=MEALS.find(x=>x.id===S.plan.ids[ti]);if(mm)meal=`<div class="kick" style="margin-top:24px">Today's meal idea</div><div class="grid">${mealCard(mm,tried)}</div>`}
+ const hi=`<div style="margin:2px 0 0"><h2 style="margin:0">Today</h2><div class="sub">${ageText()}${n?` &middot; ${n} ${n===1?"food":"foods"} tried`:""}</div></div>`;
+ let meal="";if(ensurePlan()){const ti=(new Date().getDay()+6)%7;const mm=MEALS.find(x=>x.id===S.plan.ids[ti]);if(mm)meal=`<div><div class="kick">Today's meal idea</div><div class="grid">${mealCard(mm,tried)}</div></div>`}
  const recent=n?`<h2>Her garden lately</h2><div class="bed">${Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date)).slice(0,6).map(k=>gardenTile(k,m)).join("")}</div>`:"";
- return hi+meal+factCard()+tryCard(1)+recent;
+ return hi+`<div class="today">${meal}<div class="col">${factCard()}${tryCard(1)}</div></div>`+recent;
 }
 function viewLearn(){
  if(!sub)return factCard()+focusCard()+`<h2>Explore</h2><div class="grid">${LEARN.map(x=>`<button class="card lm" data-act="sub" data-v="${x[0]}"><b>${x[1]} ${x[2]}</b><span class="sub">${x[3]}</span></button>`).join("")}</div>`;
@@ -1275,12 +1296,11 @@ function mealCard(m,tried){
  <div class="row" style="margin-top:16px"><button class="btn sm" data-act="logmeal" data-id="${m.id}">Log this meal</button><button class="btn alt sm" data-act="mealwhy" data-id="${m.id}">Why</button>${fb}</div></div>`;
 }
 function gardenHTML(m,keys){
- const G=[["red","Reds"],["orange","Oranges"],["yellow","Yellows"],["green","Greens"],["purple","Purples"],["neutral","Creams and browns"]];
- return `<div class="row spread" style="margin:14px 0 0"><span class="sub">A full ring is 8 tries.</span><button class="btn alt sm" data-act="gardenwhy">Why 8?</button></div>`
- +G.map(([c,l])=>{const ks=keys.filter(k=>{const col=foodOf(k).color;return col===c||(c==="neutral"&&!["red","orange","yellow","green","purple"].includes(col))});if(!ks.length)return "";
-  return `<h3 style="margin-top:28px">${l}</h3><div class="bed">${ks.map(k=>gardenTile(k,m)).join("")}</div>`}).join("");
+ const order=["red","orange","yellow","green","purple"];const rank=k=>{const c=foodOf(k).color;const x=order.indexOf(c);return x<0?order.length:x};
+ const ks=keys.slice().sort((a,b)=>rank(a)-rank(b)||foodOf(a).name.localeCompare(foodOf(b).name));
+ return `<div class="bed">${ks.map(k=>gardenTile(k,m)).join("")}</div>`;
 }
-function viewToggle(){return `<div class="seg" style="max-width:340px"><button data-act="gview" data-v="garden" class="${gmode==="garden"?"on":""}">Garden</button><button data-act="gview" data-v="list" class="${gmode==="list"?"on":""}">List</button><button data-act="gview" data-v="trying" class="${gmode==="trying"?"on":""}">Trying</button></div>`}
+function viewToggle(){return `<div class="row spread" style="margin:6px 0 10px;flex-wrap:nowrap"><div class="seg" style="margin:0;flex:1;max-width:340px"><button data-act="gview" data-v="garden" class="${gmode==="garden"?"on":""}">Garden</button><button data-act="gview" data-v="list" class="${gmode==="list"?"on":""}">List</button><button data-act="gview" data-v="trying" class="${gmode==="trying"?"on":""}">Trying</button></div>${gmode==="garden"?`<button class="btn alt sm" data-act="gardenwhy">Why 8?</button>`:""}</div>`}
 openDB().then(render);
 render();
 ART.start();
