@@ -1084,6 +1084,7 @@ function logForm(prefKey,editId){
  const f=prefKey?foodOf(prefKey):null;
  const name=e?e.name:(f?f.name:"");
  openModal(`<h3>${e?"Edit entry":"🍴 Log a bite"}</h3>
+ ${editId?"":`<button class="btn alt sm" data-act="scan">Scan a barcode</button>`}
  <label>Food</label><input type="text" id="lf" list="fl" value="${esc(name)}" placeholder="Start typing, or enter your own"><datalist id="fl">${FOODS.map(x=>`<option value="${esc(x.name)}">`).join("")}</datalist>
  <div id="foodnote"></div>
  <label>Date</label><input type="date" id="ld" value="${e?e.date:today()}">
@@ -1264,7 +1265,7 @@ function tryCard(n){const l=tryThisWeek(n);if(!l.length)return "";
  return `<div class="card"><div class="kick">Try this week</div>${l.map(f=>`<div class="row spread" style="margin-top:12px;flex-wrap:nowrap"><div style="display:flex;gap:12px;align-items:center;min-width:0"><span class="em" style="font-size:44px;margin:0">${f.emoji}</span><div style="min-width:0"><b>${esc(f.name)}</b><div class="sub">${esc(f.lead||"")}</div></div></div><button class="btn sm" data-act="log" data-k="${esc(f.id)}">Log</button></div>`).join("")}</div>`}
 function viewToday(){
  const m=byFood();const tried=new Set(Object.keys(m));const n=tried.size;
- const hi=`<div style="margin:2px 0 0"><h2 style="margin:0">Today</h2><div class="sub">${ageText()}${n?` &middot; ${n} ${n===1?"food":"foods"} tried`:""}</div></div>`;
+ const hi=`<div style="margin:2px 0 0"><h2 style="margin:0">Today</h2><div class="sub">${ageText()}${n?` &middot; ${n} ${n===1?"food":"foods"} tried`:""}</div><button class="btn alt sm" style="margin-top:8px" data-act="scan">Scan a barcode</button></div>`;
  let meal="";if(ensurePlan()){const ti=(new Date().getDay()+6)%7;const mm=MEALS.find(x=>x.id===S.plan.ids[ti]);if(mm)meal=`<div><div class="kick">Today's meal idea</div><div class="grid">${mealCard(mm,tried)}</div></div>`}
  const recent=n?`<h2>Her garden lately</h2><div class="bed">${Object.keys(m).sort((a,b)=>m[b].at(-1).date.localeCompare(m[a].at(-1).date)).slice(0,6).map(k=>gardenTile(k,m)).join("")}</div>`:"";
  return hi+`<div class="today">${meal}<div class="col">${factCard()}${tryCard(1)}</div></div>`+recent;
@@ -1301,6 +1302,92 @@ function gardenHTML(m,keys){
  return `<div class="bed">${ks.map(k=>gardenTile(k,m)).join("")}</div>`;
 }
 function viewToggle(){return `<div class="row spread" style="margin:6px 0 10px;flex-wrap:nowrap"><div class="seg" style="margin:0;flex:1;max-width:340px"><button data-act="gview" data-v="garden" class="${gmode==="garden"?"on":""}">Garden</button><button data-act="gview" data-v="list" class="${gmode==="list"?"on":""}">List</button><button data-act="gview" data-v="trying" class="${gmode==="trying"?"on":""}">Trying</button></div>${gmode==="garden"?`<button class="btn alt sm" data-act="gardenwhy">Why 8?</button>`:""}</div>`}
+/* ============ BARCODE SCANNER (test) ============ */
+const SCAN_LIB="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js";
+const SCAN_SRI="sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+";
+let scanCam=null,scanRun=0,scanProduct=null;
+function scanLib(){return new Promise((ok,no)=>{if(window.Html5Qrcode)return ok();const s=document.createElement("script");s.src=SCAN_LIB;s.integrity=SCAN_SRI;s.crossOrigin="anonymous";s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)})}
+function newReader(){const F=Html5QrcodeSupportedFormats;return new Html5Qrcode("reader",{formatsToSupport:[F.UPC_A,F.UPC_E,F.EAN_13,F.EAN_8],verbose:false})}
+async function stopCam(){scanRun++;const c=scanCam;scanCam=null;if(c){try{await c.stop()}catch(e){}try{c.clear()}catch(e){}}}
+const scanSay=t=>{const x=$("#scanmsg");if(x)x.textContent=t};
+function scanModal(){
+ stopCam();
+ openModal(`<div class="row spread"><h3>Scan a barcode</h3><button class="btn alt sm" data-act="close">Close</button></div>
+ <div id="reader" style="margin:8px 0"></div>
+ <div class="row"><button class="btn" data-act="scancam">Use camera</button><label class="btn alt" style="margin:0;cursor:pointer">Take a photo<input type="file" id="scanfile" accept="image/*" capture="environment" style="display:none"></label></div>
+ <label>Or type the number under the bars</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="scancode" inputmode="numeric" autocomplete="off"><button class="btn alt sm" data-act="scango">Look up</button></div>
+ <div class="sub" id="scanmsg" role="status" style="margin-top:8px">Only the barcode number is sent to Open Food Facts.</div>`);
+ $("#scanfile").onchange=async ev=>{const file=ev.target.files[0];if(!file)return;await stopCam();scanSay("Reading the photo\u2026");
+  try{await scanLib()}catch(e){return scanSay("The scanner didn't load. Type the number instead.")}
+  try{const code=await newReader().scanFile(file,false);lookupCode(code)}catch(e){scanSay("No barcode found. Try closer and flatter, or type the number.")}};
+}
+async function startCam(){
+ await stopCam();const run=scanRun;scanSay("Starting the camera\u2026");
+ try{await scanLib()}catch(e){return scanSay("The scanner didn't load. Type the number instead.")}
+ if(run!==scanRun||!$("#reader"))return;
+ const r=newReader();
+ try{await r.start({facingMode:"environment"},{fps:10,qrbox:{width:250,height:130}},code=>{if(run!==scanRun)return;lookupCode(code)},()=>{})}
+ catch(e){return scanSay("Couldn't open the camera. Take a photo or type the number.")}
+ if(run!==scanRun||!$("#reader")){try{await r.stop()}catch(e){}return}
+ scanCam=r;scanSay("Hold the barcode inside the box.");
+}
+async function lookupCode(raw){
+ const code=String(raw||"").replace(/\D/g,"");await stopCam();const run=scanRun;
+ if(code.length<8||code.length>14)return scanSay("That doesn't look like a barcode number (8 to 14 digits).");
+ scanSay("Looking up "+code+"\u2026");let j;
+ try{const res=await fetch("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,brands,ingredients_text_en,ingredients_text,allergens_tags,nutriments,serving_size",{referrerPolicy:"no-referrer"});j=await res.json()}
+ catch(e){return scanSay("Couldn't reach the food database from here. Check the connection and try again.")}
+ if(run!==scanRun||!$("#reader"))return;
+ if(!j||!j.product)return scanSay("Not in the database ("+code+"). Close this and use Log a bite.");
+ showProduct(code,j.product);
+}
+function labelParts(text){
+ const flat=String(text||"").toLowerCase().replace(/\([^()]*\)|\[[^\[\]]*\]/g," ").replace(/[*_.]/g," ");
+ return flat.split(/[,;:]/).map(s=>s.replace(/\s+/g," ").trim()).filter(Boolean);
+}
+function labelFoods(text){
+ const idx=aliasIndex(),found=new Map(),other=[];
+ labelParts(text).forEach(p=>{let hit=false;
+  if(!/starch|syrup|\boil\b|flavou?r|extract|vinegar|lecithin|colou?r/.test(p))for(const [a,f] of idx){if(new RegExp("(^|[^a-z])"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=[^a-z]|$)").test(p)){found.set(f.id,f);hit=true}}
+  if(!hit)other.push(p)});
+ return {foods:[...found.values()],other};
+}
+function showProduct(code,p){
+ const name=((p.brands?String(p.brands).split(",")[0]+" ":"")+(p.product_name||"Unnamed product")).trim();
+ const ing=p.ingredients_text_en||p.ingredients_text||"";const L=labelFoods(ing+(ing?"":", "+(p.product_name||"")));
+ scanProduct={name,foods:L.foods.map(f=>f.id)};
+ const n=p.nutriments||{};
+ const val=(k,mult,unit,zeroOk)=>{const v=Number(n[k+"_100g"]);return n[k+"_100g"]===undefined||!isFinite(v)||(!v&&!zeroOk)?"not listed":(Math.round(v*mult*10)/10)+" "+unit};
+ const rows=[["Energy",val("energy-kcal",1,"kcal")],["Protein",val("proteins",1,"g")],["Iron",val("iron",1000,"mg")],["Sugars",val("sugars",1,"g",true)],["Added sugars",val("added-sugars",1,"g",true)],["Sodium",val("sodium",1000,"mg",true)]];
+ const al=(p.allergens_tags||[]).map(a=>String(a).replace(/^[a-z]+:/,"").replace(/-/g," "));
+ const ask=L.foods.filter(isAskFirst).map(f=>f.name);if(S.profile.shellfishFamily&&al.some(a=>/crustacean|mollusc|shellfish/.test(a))&&!ask.length)ask.push("Shellfish");
+ openModal(`<div class="row spread"><h3>${esc(name)}</h3><button class="btn alt sm" data-act="close">Close</button></div>
+ ${ask.length?`<div class="banner"><b>Ask first:</b> ${esc(ask.join(", "))}</div>`:""}
+ <div class="sub">Allergens listed: ${al.length?esc(al.join(", ")):"none in the database. That does not mean there are none"}.</div>
+ <label>Tick what to log for her</label>${L.foods.length?L.foods.map(f=>`<label style="color:var(--ink)"><input type="checkbox" class="bf" value="${f.id}" checked> ${esc(f.name)}</label>`).join(""):`<div class="sub">No foods recognised. Type them below.</div>`}
+ <input type="text" id="bextra" placeholder="Add others, e.g. rice, cinnamon" style="margin-top:6px">
+ <details style="margin-top:8px"><summary>Label ingredients</summary><div class="sub">${esc(ing||"Not listed")}</div></details>
+ <details><summary>Nutrition per 100 g</summary>${rows.map(r=>`<div class="row spread sub"><span>${r[0]}</span><span>${esc(r[1])}</span></div>`).join("")}</details>
+ <div class="sub" style="margin-top:8px">Source: <a href="https://world.openfoodfacts.org/product/${code}" target="_blank" rel="noopener noreferrer">Open Food Facts</a>. Volunteers enter it, so check it against the label.</div>
+ <label>How did it go?</label><div class="acc">${Object.entries(ACC).map(([k,a])=>`<label><input type="radio" name="bacc" value="${k}" ${k==="okay"?"checked":""}><span>${a.e}<br>${a.l}</span></label>`).join("")}</div>
+ <label>How much? (optional)</label><select id="bamt"><option value="">(not specified)</option>${Object.entries(AMT).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+ <label>Date</label><input type="date" id="bdate" value="${today()}">
+ <div class="row spread" style="margin-top:12px"><button class="btn alt" data-act="scanagain">Scan another</button><button class="btn" data-act="scansave">Log it</button></div>`);
+}
+async function scanSave(){
+ if(!scanProduct)return;
+ const picks=[...document.querySelectorAll(".bf:checked")].map(x=>({food:FOOD[x.value]}));
+ const extra=$("#bextra").value.trim();if(extra)parseIngredients(extra).list.forEach(x=>{if(!picks.some(y=>y.food&&x.food&&y.food.id===x.food.id))picks.push(x)});
+ if(!picks.length)return notify("Tick or type at least one food.");
+ const acc=(document.querySelector("input[name=bacc]:checked")||{}).value||"okay",date=$("#bdate").value||today(),amt=$("#bamt").value,note="Product: "+scanProduct.name;
+ const fresh=picks.map(x=>({id:uid(),ts:Date.now(),name:x.food?x.food.name:x.name,foodId:x.food?x.food.id:null,date,acc,served:"",amt,amtNote:"",note,unusual:false}));
+ scanProduct=null;fresh.forEach(e=>S.entries.push(e));save();closeModal();render();for(const e of fresh)await cloudEntry(e);
+}
+document.addEventListener("click",ev=>{
+ const t=ev.target.closest("[data-act]"),a=t&&t.dataset.act;
+ if(a==="scan"||a==="scanagain")scanModal();else if(a==="scancam")startCam();else if(a==="scango")lookupCode($("#scancode").value);else if(a==="scansave")scanSave();else if(a==="close")stopCam();
+});
+new MutationObserver(()=>{if(!$("#modal").classList.contains("open"))stopCam()}).observe($("#modal"),{attributes:true,attributeFilter:["class"]});
 openDB().then(render);
 render();
 ART.start();
